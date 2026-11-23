@@ -35,7 +35,17 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能なスー・デ・コックの適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// スー・デ・コックの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// スー・デ・コックが適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // 基本的な考え方は、ブロックハウスと、それと交差するライン (行または列) ハウスの上で N 国同盟を作るというもの。
@@ -96,7 +106,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                         {
                             var row = SudokuBoardCellGeometry.GetRow(block, rowOffset);
                             var operations =
-                                MatchPatternByHouse(
+                                EnumerateMatchedPatternsByHouse(
                                     ws,
                                     block,
                                     SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
@@ -114,7 +124,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                         {
                             var column = SudokuBoardCellGeometry.GetColumn(block, columnOffset);
                             var operations =
-                                MatchPatternByHouse(
+                                EnumerateMatchedPatternsByHouse(
                                     ws,
                                     block,
                                     SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
@@ -139,7 +149,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
             }
 
-            static IEnumerable<SudokuBoardOperation> MatchPatternByHouse(
+            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse(
                 SudokuBoardWorkspace ws,
                 SudokuBoardCellBlock block,
                 UInt128 blockHouseMask,
@@ -152,25 +162,25 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 #if DEBUG
                 System.Diagnostics.Debug.Assert(block is >= SudokuBoardCellBlock.MinValue and <= SudokuBoardCellBlock.MaxValue);
 #endif
-                foreach (var operation in MatchPatternByHouse4(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse4(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse5(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse5(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse6(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse6(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse7(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse7(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse8(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse8(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse9(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse9(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse10(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse10(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse11(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse11(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse12(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse12(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
-                foreach (var operation in MatchPatternByHouse13(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
+                foreach (var operation in EnumerateMatchedPatternsByHouse13(ws, block, blockHouseMask, columnOrRowHouseMask, blockHouseName, columnOrRowHouseName, keyCellIIndexesBuffer, excludedCellNotesBuffer))
                     yield return operation;
             }
         }

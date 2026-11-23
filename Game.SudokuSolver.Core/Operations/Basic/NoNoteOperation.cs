@@ -6,7 +6,7 @@ using Game.GameSolver;
 namespace Game.SudokuSolver.Operations.Basic
 {
     /// <summary>
-    /// 数字の候補が存在しないセルが存在するパターン(失敗)のオペレーションのクラスです。
+    /// 数字の候補が存在しないセルが存在することにより数独の盤面が失敗で完了するオペレーションのクラスです。
     /// </summary>
     internal sealed class NoNoteOperation
         : SudokuBoardOperation

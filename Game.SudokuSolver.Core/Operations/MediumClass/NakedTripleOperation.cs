@@ -26,7 +26,17 @@ namespace Game.SudokuSolver.Operations.MediumClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能な三国同盟の適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// 三国同盟の適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// 三国同盟が適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // あるハウス H と ある三つの数字 D1, D2, D3 と H 内にある三つのセル C1, C2, C3 に対して、

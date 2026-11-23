@@ -4,7 +4,7 @@ using Game.GameSolver;
 namespace Game.SudokuSolver.Operations.Basic
 {
     /// <summary>
-    /// 数独の盤面が完了するパターン(成功)のオペレーションのクラスです。
+    /// 数独の盤面が成功で完了するオペレーションのクラスです。
     /// </summary>
     internal sealed class CompleteOperation
         : SudokuBoardOperation

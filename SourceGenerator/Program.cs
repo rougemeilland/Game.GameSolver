@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks.Dataflow;
-using System.Xml.Schema;
 
 namespace SourceGenerator
 {
@@ -706,10 +704,10 @@ namespace SourceGenerator
                             13 => "13個",
                             _ => throw new ApplicationException(),
                         };
-                    sourceWriter.WriteLine($"        #region MatchPatternByHouse{numberOfAlliance}");
+                    sourceWriter.WriteLine($"        #region EnumerateMatchedPatternsByHouse{numberOfAlliance}");
                     sourceWriter.WriteLine();
                     sourceWriter.WriteLine($"        /// <summary>");
-                    sourceWriter.WriteLine($"        /// キーとなるセルの数が {numberOfAlliance} のスー・デ・コックの適用を試みる。");
+                    sourceWriter.WriteLine($"        /// キーとなるセルの数が {numberOfAlliance} のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。");
                     sourceWriter.WriteLine($"        /// </summary>");
                     sourceWriter.WriteLine($"        /// <param name=\"ws\">");
                     sourceWriter.WriteLine($"        /// 盤面の状態を示す <see cref=\"SudokuBoardWorkspace\"/> オブジェクトです。");
@@ -736,7 +734,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"        /// 排除可能なセルの数字の候補を示す <see cref=\"SudokuBoardCellPositionDigit\"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)");
                     sourceWriter.WriteLine($"        /// </param>");
                     sourceWriter.WriteLine($"        /// <returns>");
-                    sourceWriter.WriteLine($"        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref=\"SueDeCoqOperation\"/> オブジェクトを返します。そうではない場合は <see langword=\"null\"/> を返します。");
+                    sourceWriter.WriteLine($"        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref=\"SueDeCoqOperation\"/> オブジェクトの列挙子を返します。");
                     sourceWriter.WriteLine($"        /// </returns>");
                     sourceWriter.WriteLine($"        /// <remarks>");
                     sourceWriter.WriteLine($"        /// <para>");
@@ -760,7 +758,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"        /// </list>");
                     sourceWriter.WriteLine($"        /// </para>");
                     sourceWriter.WriteLine($"        /// </remarks>");
-                    sourceWriter.WriteLine($"        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse{numberOfAlliance}(");
+                    sourceWriter.WriteLine($"        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse{numberOfAlliance}(");
                     sourceWriter.WriteLine($"            SudokuBoardWorkspace ws,");
                     sourceWriter.WriteLine($"            SudokuBoardCellBlock block,");
                     sourceWriter.WriteLine($"            UInt128 blockHouseMask,");

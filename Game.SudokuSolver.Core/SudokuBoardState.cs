@@ -244,26 +244,27 @@ namespace Game.SudokuSolver
                 operation =
                     (_highPriorityOperation switch
                     {
-                        SudokuBoardOperationType.FullHouse => FullHouseOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.HiddenSingle => HiddenSingleOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.NakedSingle => NakedSingleOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.BoxLineReduction => BoxLineReductionOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.NakedPair => NakedPairOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.NakedTriple => NakedTripleOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.Pointing => PointingOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.HiddenPair => HiddenPairOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.NakedQuad => NakedQuadOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.Skyscraper => SkyscraperOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.Swordfish => SwordfishOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.XWing => XWingOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.Jellyfish => JellyfishOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.FinnedXWing => FinnedXWingOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.FinnedSwordfish => FinnedSwordfishOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.FinnedJellyfish => FinnedJellyfishOperation.MatchPattern(workspace),
-                        SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.MatchPattern(workspace),
+                        SudokuBoardOperationType.FullHouse => FullHouseOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.HiddenSingle => HiddenSingleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.NakedSingle => NakedSingleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.BoxLineReduction => BoxLineReductionOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.NakedPair => NakedPairOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.NakedTriple => NakedTripleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.Pointing => PointingOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.HiddenPair => HiddenPairOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.NakedQuad => NakedQuadOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.Skyscraper => SkyscraperOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.Swordfish => SwordfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.Jellyfish => JellyfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedXWing => FinnedXWingOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.EmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.EnumerateMatchedPatterns(workspace),
                         _ => [],
                     })
                 .MaxBy(operation => operation.ExcludedCellNotes.Length);
@@ -276,7 +277,7 @@ namespace Game.SudokuSolver
             #region BeginnerClass
 
             operation =
-                FullHouseOperation.MatchPattern(workspace)
+                FullHouseOperation.EnumerateMatchedPatterns(workspace)
 #if DEBUG
                 .Select(operation =>
                 {
@@ -293,8 +294,8 @@ namespace Game.SudokuSolver
             #region EasyClass
 
             operation =
-                NakedSingleOperation.MatchPattern(workspace)
-                .Concat(HiddenSingleOperation.MatchPattern(workspace))
+                NakedSingleOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(HiddenSingleOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -311,10 +312,10 @@ namespace Game.SudokuSolver
             #region MediumClass
 
             operation =
-                PointingOperation.MatchPattern(workspace)
-                .Concat(BoxLineReductionOperation.MatchPattern(workspace))
-                .Concat(NakedPairOperation.MatchPattern(workspace))
-                .Concat(NakedTripleOperation.MatchPattern(workspace))
+                PointingOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(BoxLineReductionOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(NakedPairOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(NakedTripleOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -331,12 +332,12 @@ namespace Game.SudokuSolver
             #region HardClass
 
             operation =
-                NakedQuadOperation.MatchPattern(workspace)
-                .Concat(HiddenPairOperation.MatchPattern(workspace))
-                .Concat(XWingOperation.MatchPattern(workspace))
-                .Concat(SwordfishOperation.MatchPattern(workspace))
-                .Concat(SkyscraperOperation.MatchPattern(workspace))
-                .Concat(TwoStringKiteOperation.MatchPattern(workspace))
+                NakedQuadOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(HiddenPairOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(XWingOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(SwordfishOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(SkyscraperOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(TwoStringKiteOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -353,12 +354,13 @@ namespace Game.SudokuSolver
             #region ExtremeClass
 
             operation =
-                HiddenTripleOperation.MatchPattern(workspace)
-                .Concat(HiddenQuadOperation.MatchPattern(workspace))
-                .Concat(JellyfishOperation.MatchPattern(workspace))
-                .Concat(FinnedXWingOperation.MatchPattern(workspace))
-                .Concat(FinnedSwordfishOperation.MatchPattern(workspace))
-                .Concat(FinnedJellyfishOperation.MatchPattern(workspace))
+                HiddenTripleOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(HiddenQuadOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(JellyfishOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(FinnedXWingOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -375,7 +377,7 @@ namespace Game.SudokuSolver
             #region InsaneClass
 
             operation =
-                SueDeCoqOperation.MatchPattern(workspace)
+                SueDeCoqOperation.EnumerateMatchedPatterns(workspace)
 #if DEBUG
                 .Select(operation =>
                 {
@@ -392,7 +394,7 @@ namespace Game.SudokuSolver
             #region InsaneClass (Last resort)
 
             operation =
-                ForcingChainOperation.MatchPattern(workspace)
+                ForcingChainOperation.EnumerateMatchedPatterns(workspace)
 #if DEBUG
                 .Select(operation =>
                 {
@@ -407,7 +409,7 @@ namespace Game.SudokuSolver
 
             #endregion
 
-            return BruteForceOperation.MatchPattern(workspace);
+            return BruteForceOperation.EnumerateMatchedPatterns(workspace);
         }
 
         /// <inheritdoc/>

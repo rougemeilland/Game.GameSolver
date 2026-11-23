@@ -5,7 +5,7 @@ using System.Linq;
 namespace Game.SudokuSolver.Operations.BeginnerClass
 {
     /// <summary>
-    /// フルハウスパターンオペレーションのクラスです。
+    /// フルハウスのオペレーションのクラスです。
     /// </summary>
     internal sealed class FullHouseOperation
         : SudokuBoardDetermineCellOperation
@@ -25,7 +25,17 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能なフルハウスの適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// フルハウスの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// フルハウスが適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // あるハウス H において、あるセル C を除きすべてのセルが確定している場合

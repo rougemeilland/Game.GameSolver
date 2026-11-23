@@ -138,6 +138,16 @@
         /// </summary>
         SashimiJellyfish = FinnedJellyfish,
 
+        /// <summary>
+        /// Empty Rectangle
+        /// </summary>
+        EmptyRectangle,
+
+        /// <summary>
+        /// Dual Empty Rectangle
+        /// </summary>
+        DualEmptyRectangle = EmptyRectangle,
+
         #endregion
 
         #region InsaneClass

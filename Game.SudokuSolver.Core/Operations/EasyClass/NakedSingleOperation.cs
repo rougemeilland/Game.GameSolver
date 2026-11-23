@@ -25,7 +25,17 @@ namespace Game.SudokuSolver.Operations.EasyClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能な一択マスの適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// 一択マスの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// 一択マスが適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // あるセル C とある数字 D に対して、

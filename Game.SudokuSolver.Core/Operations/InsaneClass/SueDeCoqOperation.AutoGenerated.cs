@@ -6,10 +6,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 {
     internal partial class SueDeCoqOperation
     {
-        #region MatchPatternByHouse4
+        #region EnumerateMatchedPatternsByHouse4
 
         /// <summary>
-        /// キーとなるセルの数が 4 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 4 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -36,7 +36,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -60,7 +60,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse4(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse4(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -248,10 +248,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse5
+        #region EnumerateMatchedPatternsByHouse5
 
         /// <summary>
-        /// キーとなるセルの数が 5 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 5 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -278,7 +278,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -302,7 +302,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse5(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse5(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -494,10 +494,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse6
+        #region EnumerateMatchedPatternsByHouse6
 
         /// <summary>
-        /// キーとなるセルの数が 6 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 6 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -524,7 +524,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -548,7 +548,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse6(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse6(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -744,10 +744,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse7
+        #region EnumerateMatchedPatternsByHouse7
 
         /// <summary>
-        /// キーとなるセルの数が 7 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 7 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -774,7 +774,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -798,7 +798,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse7(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse7(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -998,10 +998,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse8
+        #region EnumerateMatchedPatternsByHouse8
 
         /// <summary>
-        /// キーとなるセルの数が 8 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 8 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -1028,7 +1028,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -1052,7 +1052,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse8(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse8(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -1256,10 +1256,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse9
+        #region EnumerateMatchedPatternsByHouse9
 
         /// <summary>
-        /// キーとなるセルの数が 9 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 9 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -1286,7 +1286,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -1310,7 +1310,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse9(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse9(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -1518,10 +1518,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse10
+        #region EnumerateMatchedPatternsByHouse10
 
         /// <summary>
-        /// キーとなるセルの数が 10 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 10 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -1548,7 +1548,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -1572,7 +1572,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse10(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse10(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -1784,10 +1784,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse11
+        #region EnumerateMatchedPatternsByHouse11
 
         /// <summary>
-        /// キーとなるセルの数が 11 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 11 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -1814,7 +1814,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -1838,7 +1838,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse11(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse11(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -2054,10 +2054,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse12
+        #region EnumerateMatchedPatternsByHouse12
 
         /// <summary>
-        /// キーとなるセルの数が 12 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 12 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -2084,7 +2084,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -2108,7 +2108,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse12(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse12(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,
@@ -2328,10 +2328,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 
         #endregion
 
-        #region MatchPatternByHouse13
+        #region EnumerateMatchedPatternsByHouse13
 
         /// <summary>
-        /// キーとなるセルの数が 13 のスー・デ・コックの適用を試みる。
+        /// キーとなるセルの数が 13 のスー・デ・コックの適用を試みて、成功した適用方法の詳細を列挙します。
         /// </summary>
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
@@ -2358,7 +2358,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 排除可能なセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用が可能である場合は適用結果を示す <see cref="SueDeCoqOperation"/> オブジェクトを返します。そうではない場合は <see langword="null"/> を返します。
+        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref="SueDeCoqOperation"/> オブジェクトの列挙子を返します。
         /// </returns>
         /// <remarks>
         /// <para>
@@ -2382,7 +2382,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// </list>
         /// </para>
         /// </remarks>
-        private static IEnumerable<SudokuBoardOperation> MatchPatternByHouse13(
+        private static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse13(
             SudokuBoardWorkspace ws,
             SudokuBoardCellBlock block,
             UInt128 blockHouseMask,

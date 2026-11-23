@@ -19,7 +19,7 @@ namespace Game.SudokuSolver
 
             internal CellNoteCollection(IEnumerable<SudokuBoardCellPositionDigit> source)
             {
-                _cellNotes = new HashSet<SudokuBoardCellPositionDigit>(source).ToArray();
+                _cellNotes = [.. source.Distinct()];
             }
 
             /// <inheritdoc/>

@@ -104,7 +104,17 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能なフィン付きX-ウィングまたはサシミX-ウィングの適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// フィン付きX-ウィングまたはサシミX-ウィングの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// フィン付きX-ウィングとサシミX-ウィングの何れも適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // ある数字 D とある重複しない行 Row1, Row2 とある重複しない列 Col1, Col2 について、
@@ -146,7 +156,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 {
                     for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
                     {
-                        foreach (var operation in MatchPatternByRowHouse(digit, ws.GetCellIndexBitSet(digit), keyRowsBuffer))
+                        foreach (var operation in EnumerateMatchedPatternsByRowHouse(digit, ws.GetCellIndexBitSet(digit), keyRowsBuffer))
                             yield return operation;
                     }
                 }
@@ -163,7 +173,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 {
                     for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
                     {
-                        foreach (var operation in MatchPatternByColumnHouse(digit, ws.GetCellIndexBitSet(digit), keyColumnsBuffer))
+                        foreach (var operation in EnumerateMatchedPatternsByColumnHouse(digit, ws.GetCellIndexBitSet(digit), keyColumnsBuffer))
                             yield return operation;
                     }
                 }
@@ -173,7 +183,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 }
             }
 
-            static IEnumerable<SudokuBoardOperation> MatchPatternByRowHouse(SudokuBoardCellDigit digit, UInt128 allCellIndexBitSet, Memory<(SudokuBoardCellRow row, ushort cellCount)> keyRowsBuffer)
+            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByRowHouse(SudokuBoardCellDigit digit, UInt128 allCellIndexBitSet, Memory<(SudokuBoardCellRow row, ushort cellCount)> keyRowsBuffer)
             {
                 // フィン付きX-ウィングを適用できる行を、digit を候補に持つセルがの数の範囲によって抽出する。
                 var keyRows = allCellIndexBitSet.ExtractRowsByCellCount(keyRowsBuffer, _MIN_BASE_LINE_CELLS, _MAX_BASE_LINE_CELLS);
@@ -285,7 +295,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 }
             }
 
-            static IEnumerable<SudokuBoardOperation> MatchPatternByColumnHouse(SudokuBoardCellDigit digit, UInt128 allCellIndexBitSet, Memory<(SudokuBoardCellColumn column, ushort cellCount)> keyColumnsBuffer)
+            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByColumnHouse(SudokuBoardCellDigit digit, UInt128 allCellIndexBitSet, Memory<(SudokuBoardCellColumn column, ushort cellCount)> keyColumnsBuffer)
             {
                 // フィン付きX-ウィングを適用できる列を、digit を候補に持つセルがの数の範囲によって抽出する。
                 var keyColumns = allCellIndexBitSet.ExtractColumnsByCellCount(keyColumnsBuffer, _MIN_BASE_LINE_CELLS, _MAX_BASE_LINE_CELLS);

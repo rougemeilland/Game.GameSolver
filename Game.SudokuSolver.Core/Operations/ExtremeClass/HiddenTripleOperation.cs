@@ -25,7 +25,17 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         {
         }
 
-        public static IEnumerable<SudokuBoardOperation> MatchPattern(SudokuBoardWorkspace ws)
+        /// <summary>
+        /// 指定された盤面に対して可能な隠れ三国同盟の適用方法の詳細を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <returns>
+        /// 隠れ三国同盟の適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
+        /// 隠れ三国同盟が適用可能ではない場合は、空の列挙子を返します。
+        /// </returns>
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
             // 【論拠】
             // あるハウス H と ある三つの数字 D1, D2, D3 とある三つのセル C1, C2, C3 に対して、
@@ -36,7 +46,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
             {
                 var operations =
-                    MatchPatternByHouse(
+                    EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
                         block.ToHouseName(),
@@ -49,7 +59,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             for (var row = SudokuBoardCellRow.MinValue; row <= SudokuBoardCellRow.MaxValue; ++row)
             {
                 var operations =
-                    MatchPatternByHouse(
+                    EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
                         row.ToHouseName(),
@@ -62,7 +72,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             for (var column = SudokuBoardCellColumn.MinValue; column <= SudokuBoardCellColumn.MaxValue; ++column)
             {
                 var operations =
-                    MatchPatternByHouse(
+                    EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
                         column.ToHouseName(),
@@ -71,7 +81,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     yield return operation;
             }
 
-            static IEnumerable<SudokuBoardOperation> MatchPatternByHouse(SudokuBoardWorkspace ws, UInt128 houseMask, string houseName, ReadOnlySpan<SudokuBoardCellIndex> houseCellIndexes)
+            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse(SudokuBoardWorkspace ws, UInt128 houseMask, string houseName, ReadOnlySpan<SudokuBoardCellIndex> houseCellIndexes)
             {
                 for (var keyCellDigitA = SudokuBoardCellDigit.MinValue; keyCellDigitA <= SudokuBoardCellDigit.MaxValue - 2; ++keyCellDigitA)
                 {

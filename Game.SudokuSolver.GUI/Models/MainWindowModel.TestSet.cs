@@ -6,7 +6,9 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_Hardr();
+            => CreateModelForTest_SudokuAppAdvertisement1();
+
+        #region Generic Example
 
         private static SudokuGameBoard CreateModelForTest_Beginner()
             => new(
@@ -46,6 +48,36 @@ namespace Game.SudokuSolver.GUI.Models
                     "000000700" +
                     "000000800" +
                     "000000900"));
+
+        // とある数独アプリの広告で「IQ 240 以上でないと解けない」と謳っている問題であるが、
+        // 実は 2 種類の解が存在するのでそもそも正しい数独の問題ではない。
+        private static SudokuGameBoard CreateModelForTest_SudokuAppAdvertisement1()
+            => new(
+                CreateBoardDigits(
+                    "780260000" +
+                    "324009500" +
+                    "160035402" +
+                    "010428009" +
+                    "403507000" +
+                    "200603704" +
+                    "900001805" +
+                    "001980637" +
+                    "870056901"));
+
+        private static SudokuGameBoard CreateModelForTest_SudokuAppAdvertisement2()
+            => new(
+                CreateBoardDigits(
+                    "600195300" +
+                    "530070010" +
+                    "098000067" +
+                    "809060003" +
+                    "703020006" +
+                    "420853001" +
+                    "000280079" +
+                    "060030280" +
+                    "007419005"));
+
+        #endregion
 
         #region Full House
 
@@ -988,6 +1020,88 @@ namespace Game.SudokuSolver.GUI.Models
                     "580064002" +
                     "206580400"),
                  SudokuBoardOperationType.TwoStringKite);
+
+        #endregion
+
+        #region Empty Rectangle
+
+        private static SudokuGameBoard CreateModelForTest_EmptyRectangle1()
+            => new(
+                CreateBoardDigits(
+                    "060000325" +
+                    "300001796" +
+                    "590030814" +
+                    "604093102" +
+                    "010002403" +
+                    "230000908" +
+                    "076300049" +
+                    "020004637" +
+                    "003000081"),
+                 SudokuBoardOperationType.EmptyRectangle,
+                 // 別の定石で 6行6列 の数字の候補 7 をあらかじめ消しておかないとエンプティ・レクタングルが適用されない。
+                 "667");
+
+        private static SudokuGameBoard CreateModelForTest_EmptyRectangle2()
+            => new(
+                CreateBoardDigits(
+                    "070106300" +
+                    "604020051" +
+                    "001000200" +
+                    "700600108" +
+                    "000007020" +
+                    "040010500" +
+                    "403051000" +
+                    "000900402" +
+                    "000400005"),
+                 SudokuBoardOperationType.EmptyRectangle);
+
+        private static SudokuGameBoard CreateModelForTest_EmptyRectangle3()
+            => new(
+                CreateBoardDigits(
+                    "750680009" +
+                    "360240800" +
+                    "400750061" +
+                    "016805000" +
+                    "500000090" +
+                    "004060500" +
+                    "025000000" +
+                    "040000703" +
+                    "000000980"),
+                 SudokuBoardOperationType.EmptyRectangle);
+
+        #endregion
+
+        #region Dual Empty Rectangle
+
+        private static SudokuGameBoard CreateModelForTest_DualEmptyRectangle1()
+            => new(
+                CreateBoardDigits(
+                    "030010000" +
+                    "600580003" +
+                    "980230007" +
+                    "508703912" +
+                    "329150000" +
+                    "170928305" +
+                    "853002001" +
+                    "400805230" +
+                    "000301580"),
+                 SudokuBoardOperationType.DualEmptyRectangle,
+                 // 別の定石で 1行9列 の数字の候補 4 をあらかじめ消しておかないと二重エンプティ・レクタングルが適用されない。
+                 "194");
+
+        private static SudokuGameBoard CreateModelForTest_DualEmptyRectangle2()
+            => new(
+                CreateBoardDigits(
+                    "400000650" +
+                    "019560007" +
+                    "765000001" +
+                    "501000206" +
+                    "040070005" +
+                    "006925004" +
+                    "034000062" +
+                    "000003000" +
+                    "050010403"),
+                 SudokuBoardOperationType.DualEmptyRectangle);
 
         #endregion
 
