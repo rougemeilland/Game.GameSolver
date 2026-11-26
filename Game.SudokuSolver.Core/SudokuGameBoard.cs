@@ -51,10 +51,14 @@ namespace Game.SudokuSolver
         /// 指定するセルの数字の候補が特にない場合には空文字列を指定します。
         /// </para>
         /// </param>
+        /// <param name="options">
+        /// 数独の盤面および解法に関するオプションを示す <see cref="SudokuGameBoardOptions"/> 値です。省略時の既定値は <see cref="SudokuGameBoardOptions.None"/> です。
+        /// </param>
         public SudokuGameBoard(ReadOnlySpan<string> initialCellDigits,
             SudokuBoardOperationType highPriorityOperation = SudokuBoardOperationType.None,
-            string initialExcludedCellNotes = "")
-            : base(CreateInitialState(initialCellDigits, highPriorityOperation, initialExcludedCellNotes))
+            string initialExcludedCellNotes = "",
+            SudokuGameBoardOptions options = SudokuGameBoardOptions.None)
+            : base(CreateInitialState(initialCellDigits, highPriorityOperation, initialExcludedCellNotes, options))
         {
         }
 
@@ -71,11 +75,12 @@ namespace Game.SudokuSolver
             => new(SolveCore(maxSolutionCount));
 
         private static Lazy<SudokuBoardState> CreateInitialState(ReadOnlySpan<string> initialCellDigits,
-            SudokuBoardOperationType highPriorityOperation = SudokuBoardOperationType.None,
-            string initialExcludedCellNotes = "")
+            SudokuBoardOperationType highPriorityOperation,
+            string initialExcludedCellNotes,
+            SudokuGameBoardOptions options)
         {
             var copyOfInitialCellDigits = initialCellDigits.ToArray();
-            return new Lazy<SudokuBoardState>(() => new SudokuBoardState(copyOfInitialCellDigits, highPriorityOperation, initialExcludedCellNotes));
+            return new Lazy<SudokuBoardState>(() => new SudokuBoardState(copyOfInitialCellDigits, highPriorityOperation, initialExcludedCellNotes, options));
         }
     }
 }

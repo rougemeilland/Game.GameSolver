@@ -52,6 +52,7 @@ namespace Game.SudokuSolver
         private readonly SudokuBoardCellsSet _cells;
         private readonly UInt128 _isInitialDigitsBitSet;
         private readonly SudokuBoardOperationType _highPriorityOperation;
+        private readonly SudokuGameBoardOptions _options;
 
         /// <summary>
         /// 指定されたセルの数字のコレクションによって数独の盤面の状態を初期化します。
@@ -95,13 +96,17 @@ namespace Game.SudokuSolver
         /// 指定するセルの数字の候補が特にない場合には空文字列を指定します。
         /// </para>
         /// </param>
+        /// <param name="options">
+        /// 数独の盤面および解法に関するオプションを示す <see cref="SudokuGameBoardOptions"/> 値です。省略時の既定値は <see cref="SudokuGameBoardOptions.None"/> です。
+        /// </param>
         /// <exception cref="ArgumentException">
         /// <paramref name="initialCellDigits"/> のサイズが 81 ではありません。
         /// </exception>
         internal SudokuBoardState(
             ReadOnlySpan<string> initialCellDigits,
             SudokuBoardOperationType highPriorityOperation = SudokuBoardOperationType.None,
-            string initialExcludedCellNotes = "")
+            string initialExcludedCellNotes = "",
+            SudokuGameBoardOptions options = SudokuGameBoardOptions.None)
         {
             const int TOTAL_NUMBER_OF_CELLS = SudokuBoardCellIndex.MaxValue - SudokuBoardCellIndex.MinValue + 1;
 
@@ -133,6 +138,7 @@ namespace Game.SudokuSolver
                 }
             }
 
+            _options = options;
 #if DEBUG
             System.Diagnostics.Debug.WriteLine($"SudokuBoardState: step={StepCount}, totalNoteCount={GetTotalCellNoteCount()}");
 #endif
@@ -144,6 +150,7 @@ namespace Game.SudokuSolver
             _cells = operation.Execute(state._cells);
             _isInitialDigitsBitSet = isInitialDigitsBitSet;
             _highPriorityOperation = state._highPriorityOperation;
+            _options = state._options;
 #if DEBUG
             System.Diagnostics.Debug.WriteLine($"SudokuBoardState: step={StepCount}, totalNoteCount={GetTotalCellNoteCount()}");
 #endif
@@ -230,6 +237,7 @@ namespace Game.SudokuSolver
         protected override IEnumerable<SudokuBoardOperation> EnumerateNextOperations()
         {
             var workspace = new SudokuBoardWorkspace(_cells);
+            var doNotUseMethodsAssumingUniqueSolution = (_options & SudokuGameBoardOptions.DoNotUseMethodsAssumingSolutionUniqueness) != SudokuGameBoardOptions.None;
 
             var operation =
                 CompleteOperation.MatchPattern(workspace)
@@ -256,6 +264,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.Skyscraper => SkyscraperOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Swordfish => SwordfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.UniqueRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.EnumerateMatchedPatterns(workspace),
@@ -338,6 +347,7 @@ namespace Game.SudokuSolver
                 .Concat(SwordfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(SkyscraperOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(TwoStringKiteOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {

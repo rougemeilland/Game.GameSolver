@@ -85,6 +85,11 @@
         TwoStringKite,
 
         /// <summary>
+        /// Unique Rectangle Type 1
+        /// </summary>
+        UniqueRectangleTypeOne,
+
+        /// <summary>
         /// X-Wing
         /// </summary>
         XWing,

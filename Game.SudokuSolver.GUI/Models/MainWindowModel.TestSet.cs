@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_SudokuAppAdvertisement1();
+            => CreateModelForTest_UniqueRectangleTypeOne2();
 
         #region Generic Example
 
@@ -76,6 +76,20 @@ namespace Game.SudokuSolver.GUI.Models
                     "000280079" +
                     "060030280" +
                     "007419005"));
+
+        // BUG+n (n > 1) の実装は本当に必要かどうかの確認用
+        private static SudokuGameBoard CreateModelForTest_BugPlus29()
+            => new(
+                CreateBoardDigits(
+                    "090000005" +
+                    "025609000" +
+                    "610075009" +
+                    "870056002" +
+                    "069002050" +
+                    "152094003" +
+                    "537400006" +
+                    "241967538" +
+                    "986523741"));
 
         #endregion
 
@@ -1105,6 +1119,84 @@ namespace Game.SudokuSolver.GUI.Models
 
         #endregion
 
+        #region Unique Rectangle Type 1
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeOne1_Rotated0()
+            => new(
+                CreateBoardDigits(
+                    "010542369" +
+                    "639871000" +
+                    "245963187" +
+                    "080136000" +
+                    "090428000" +
+                    "060759008" +
+                    "070214500" +
+                    "020305001" +
+                    "351607024",
+                    rotationCount: 0),
+                 SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeOne1_Rotated1()
+            => new(
+                CreateBoardDigits(
+                    "010542369" +
+                    "639871000" +
+                    "245963187" +
+                    "080136000" +
+                    "090428000" +
+                    "060759008" +
+                    "070214500" +
+                    "020305001" +
+                    "351607024",
+                    rotationCount: 1),
+                 SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeOne1_Rotated2()
+            => new(
+                CreateBoardDigits(
+                    "010542369" +
+                    "639871000" +
+                    "245963187" +
+                    "080136000" +
+                    "090428000" +
+                    "060759008" +
+                    "070214500" +
+                    "020305001" +
+                    "351607024",
+                    rotationCount: 2),
+                 SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeOne1_Rotated3()
+            => new(
+                CreateBoardDigits(
+                    "010542369" +
+                    "639871000" +
+                    "245963187" +
+                    "080136000" +
+                    "090428000" +
+                    "060759008" +
+                    "070214500" +
+                    "020305001" +
+                    "351607024",
+                    rotationCount: 3),
+                 SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeOne2()
+            => new(
+                CreateBoardDigits(
+                    "702045600" +
+                    "548610270" +
+                    "609278450" +
+                    "051760840" +
+                    "007584106" +
+                    "486090507" +
+                    "863427915" +
+                    "105830704" +
+                    "074050300"),
+                 SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        #endregion
+
         #region Sue de Coq
 
         private static SudokuGameBoard CreateModelForTest_SueDeCoq1()
@@ -1209,7 +1301,7 @@ namespace Game.SudokuSolver.GUI.Models
 
         #endregion
 
-        private static string[] CreateBoardDigits(string s)
-            => [.. s.Select(c => c is < '0' or > '9' ? throw new ApplicationException() : c == '0' ? string.Empty : c.ToString())];
+        private static string[] CreateBoardDigits(string s, uint rotationCount = 0)
+            => [.. s.RotateSudokuBoardLayout(rotationCount).Select(c => c is < '0' or > '9' ? throw new ApplicationException() : c == '0' ? string.Empty : c.ToString())];
     }
 }

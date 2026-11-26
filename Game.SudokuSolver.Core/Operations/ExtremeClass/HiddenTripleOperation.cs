@@ -49,8 +49,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
-                        block.ToHouseName(),
-                        SudokuBoardCellGeometry.GetCellIndexes(block).Span);
+                        block.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
             }
@@ -62,8 +61,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
-                        row.ToHouseName(),
-                        SudokuBoardCellGeometry.GetCellIndexes(row).Span);
+                        row.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
             }
@@ -75,13 +73,12 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     EnumerateMatchedPatternsByHouse(
                         ws,
                         SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
-                        column.ToHouseName(),
-                        SudokuBoardCellGeometry.GetCellIndexes(column).Span);
+                        column.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
             }
 
-            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse(SudokuBoardWorkspace ws, UInt128 houseMask, string houseName, ReadOnlySpan<SudokuBoardCellIndex> houseCellIndexes)
+            static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatternsByHouse(SudokuBoardWorkspace ws, UInt128 houseMask, string houseName)
             {
                 for (var keyCellDigitA = SudokuBoardCellDigit.MinValue; keyCellDigitA <= SudokuBoardCellDigit.MaxValue - 2; ++keyCellDigitA)
                 {
