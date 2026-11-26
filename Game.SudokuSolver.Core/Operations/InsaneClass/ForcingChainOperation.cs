@@ -31,11 +31,14 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// <param name="ws">
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </param>
+        /// <param name="newGameBoardGetter">
+        /// 仮に数字を確定して新たな解決を開始する <see cref="SudokuGameBoard"/> オブジェクトを取得するデリゲータです。
+        /// </param>
         /// <returns>
         /// 強制チェーンの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
         /// 強制チェーンが適用可能ではない場合は、空の列挙子を返します。
         /// </returns>
-        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
+        public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws, Func<SudokuBoardCellIndex, SudokuBoardCellDigit, SudokuGameBoard> newGameBoardGetter)
         {
             // 【論拠】
             // あるセル C と C の数字の候補のひとつ D において、
@@ -54,7 +57,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                 (~ws.DeterminedCellBitSet & SudokuBoardCellGeometry.AllCellIndexBitSet)
                 .EnumerateAsCellIndexes()
                 .Select(cellIndex => (cellIndex, visibleCellsBitSet: SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex), notes: ws.GetCellNoteDigitBitSet(cellIndex)))
-                .SelectMany(cell => cell.notes.EnumerateAsCellDigits(), (cell, cellNoteDigit) => (cell.cellIndex, cellNoteDigit, cellNoteCount: cell.notes.GetPopCount(), excludedCellNoteCount: (ws.GetCellIndexBitSet(cellNoteDigit) & cell.visibleCellsBitSet).GetPopCount()))
+                .SelectMany(cell => cell.notes.EnumerateAsCellDigits(), (cell, cellNoteDigit) => (cell.cellIndex, cellNoteDigit, cellNoteCount: cell.notes.GetPopCount(), excludedCellNoteCount: (ws.GetUndeterminedCellIndexBitSet(cellNoteDigit) & cell.visibleCellsBitSet).GetPopCount()))
                 .OrderBy(item => item.cellNoteCount)
                 .ThenByDescending(item => item.excludedCellNoteCount)
                 .ThenBy(item => item.cellIndex)
@@ -68,26 +71,11 @@ namespace Game.SudokuSolver.Operations.InsaneClass
 #endif
                 .Select(item => (item.cellIndex, item.cellNoteDigit));
 
-            // 現在の盤面を文字列の配列に変換する
-            var gameBoardSource = new string[SudokuBoardCellIndex.MaxValue - SudokuBoardCellIndex.MinValue + 1];
-            for (var index = 0; index < gameBoardSource.Length; ++index)
-            {
-                gameBoardSource[index] =
-                    ws.IsDetermined(index + SudokuBoardCellIndex.FirstValue)
-                    ? ws.GetDeterminedCellDigit(index + SudokuBoardCellIndex.FirstValue).ToCellDigitText(false)
-                    : string.Empty;
-            }
-
             // 現在の盤面のすべての未確定セルの位置と数字の候補の組み合わせに対して仮確定を行った上で論証を試みる
             foreach (var (cellIndex, cellNoteDigit) in targetItems)
             {
-                // あるセルとある数字の候補を仮に確定する
-                var copyOfGameBoardSource = new string[gameBoardSource.Length];
-                gameBoardSource.AsSpan().CopyTo(copyOfGameBoardSource);
-                copyOfGameBoardSource[cellIndex - SudokuBoardCellIndex.FirstValue] = cellNoteDigit.ToCellDigitText(false);
-
                 // 現在の盤面に仮に数字を確定させた盤面を元に新たに数独の盤面を作成して、論証を試みる
-                var gameBoard = new SudokuGameBoard(copyOfGameBoardSource);
+                var gameBoard = newGameBoardGetter(cellIndex, cellNoteDigit);
                 var solutions = gameBoard.Solve(1);
                 if (solutions.ActualSolutionCount > 0)
                 {

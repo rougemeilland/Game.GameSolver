@@ -169,7 +169,7 @@ namespace Game.SudokuSolver
                     if (cellNoteDigitBitSet13.GetPopCount() == 2)
                     {
                         var (digit1, digit2) = cellNoteDigitBitSet13.SplitAsPairCellDigits();
-                        var targetCellBitSet = ws.GetCellIndexBitSet(digit1) & ws.GetCellIndexBitSet(digit2);
+                        var targetCellBitSet = ws.GetUndeterminedCellIndexBitSet(digit1) & ws.GetUndeterminedCellIndexBitSet(digit2);
                         var row1 = SudokuBoardCellGeometry.GetRow(cellIndex13);
                         var rowHouseBitMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
                         var rowHouseBitSet1 = targetCellBitSet & rowHouseBitMask1 & ~cellIndex13.ToCellIndexBitSet();

@@ -136,8 +136,8 @@ namespace Game.SudokuSolver.Operations.MediumClass
 
                             // 二国同盟によって排除可能なセルの数字の候補を求める
                             var keyCellIndexBitSet = keyCellIndex1.ToCellIndexBitSet() | keyCellIndex2.ToCellIndexBitSet();
-                            var excludedCellNoteBitSetA = houseMask & ws.GetCellIndexBitSet(keyCellDigitA) & ~keyCellIndexBitSet;
-                            var excludedCellNoteBitSetB = houseMask & ws.GetCellIndexBitSet(keyCellDigitB) & ~keyCellIndexBitSet;
+                            var excludedCellNoteBitSetA = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & ~keyCellIndexBitSet;
+                            var excludedCellNoteBitSetB = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & ~keyCellIndexBitSet;
 
                             var excludedCellNoteBitSet = excludedCellNoteBitSetA | excludedCellNoteBitSetB;
                             if (excludedCellNoteBitSet != 0)
@@ -145,8 +145,8 @@ namespace Game.SudokuSolver.Operations.MediumClass
                                 // この時点で、二国同盟によって排除可能なセルの候補が存在する
 
                                 // 二国同盟に含まれるセルの位置と数字を求める
-                                var highlightedCellNoteBitSetA = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitA) & keyCellIndexBitSet;
-                                var highlightedCellNoteBitSetB = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitB) & keyCellIndexBitSet;
+                                var highlightedCellNoteBitSetA = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & keyCellIndexBitSet;
+                                var highlightedCellNoteBitSetB = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & keyCellIndexBitSet;
                                 var highlightedCellNotes =
                                     highlightedCellNoteBitSetA.EnumerateAsCellNotes(keyCellDigitA)
                                     .Concat(highlightedCellNoteBitSetB.EnumerateAsCellNotes(keyCellDigitB));

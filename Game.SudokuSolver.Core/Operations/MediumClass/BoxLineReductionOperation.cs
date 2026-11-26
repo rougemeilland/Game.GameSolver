@@ -44,7 +44,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
 
             for (var cellDigit = SudokuBoardCellDigit.MinValue; cellDigit <= SudokuBoardCellDigit.MaxValue; cellDigit++)
             {
-                var allCellIndexBitSet = ws.GetCellIndexBitSet(cellDigit);
+                var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellDigit);
                 for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                 {
                     var blockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);

@@ -144,10 +144,10 @@ namespace Game.SudokuSolver.Operations.HardClass
 
                                     // 四国同盟によって排除されるセルの数字の候補を求める
                                     var keyCellIndexBitSet = keyCellIndex1.ToCellIndexBitSet() | keyCellIndex2.ToCellIndexBitSet() | keyCellIndex3.ToCellIndexBitSet() | keyCellIndex4.ToCellIndexBitSet();
-                                    var excludedCellIndexBitSetA = houseMask & ws.GetCellIndexBitSet(keyCellDigitA) & ~keyCellIndexBitSet;
-                                    var excludedCellIndexBitSetB = houseMask & ws.GetCellIndexBitSet(keyCellDigitB) & ~keyCellIndexBitSet;
-                                    var excludedCellIndexBitSetC = houseMask & ws.GetCellIndexBitSet(keyCellDigitC) & ~keyCellIndexBitSet;
-                                    var excludedCellIndexBitSetD = houseMask & ws.GetCellIndexBitSet(keyCellDigitD) & ~keyCellIndexBitSet;
+                                    var excludedCellIndexBitSetA = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & ~keyCellIndexBitSet;
+                                    var excludedCellIndexBitSetB = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & ~keyCellIndexBitSet;
+                                    var excludedCellIndexBitSetC = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitC) & ~keyCellIndexBitSet;
+                                    var excludedCellIndexBitSetD = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitD) & ~keyCellIndexBitSet;
 
                                     var excludedCellNoteBitSet = excludedCellIndexBitSetA | excludedCellIndexBitSetB | excludedCellIndexBitSetC | excludedCellIndexBitSetD;
                                     if (excludedCellNoteBitSet != 0)
@@ -155,10 +155,10 @@ namespace Game.SudokuSolver.Operations.HardClass
                                         // この時点で、四国同盟によって排除されるセルの数字の候補が存在する
 
                                         // 四国同盟に含まれるセルの位置と数字を求める
-                                        var highlightedCellNoteBitSetA = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitA) & keyCellIndexBitSet;
-                                        var highlightedCellNoteBitSetB = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitB) & keyCellIndexBitSet;
-                                        var highlightedCellNoteBitSetC = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitC) & keyCellIndexBitSet;
-                                        var highlightedCellNoteBitSetD = houseNoteMask & ws.GetCellIndexBitSet(keyCellDigitD) & keyCellIndexBitSet;
+                                        var highlightedCellNoteBitSetA = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & keyCellIndexBitSet;
+                                        var highlightedCellNoteBitSetB = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & keyCellIndexBitSet;
+                                        var highlightedCellNoteBitSetC = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitC) & keyCellIndexBitSet;
+                                        var highlightedCellNoteBitSetD = houseNoteMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitD) & keyCellIndexBitSet;
                                         var highlightedCellNotes =
                                             highlightedCellNoteBitSetA.EnumerateAsCellNotes(keyCellDigitA)
                                             .Concat(highlightedCellNoteBitSetB.EnumerateAsCellNotes(keyCellDigitB))

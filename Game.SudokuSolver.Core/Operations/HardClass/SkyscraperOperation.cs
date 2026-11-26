@@ -82,7 +82,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 {
                     for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
                     {
-                        foreach (var operation in EnumerateMatchedPatternsByRowHouse(digit, ws.GetCellIndexBitSet(digit), keyRowsBuffer))
+                        foreach (var operation in EnumerateMatchedPatternsByRowHouse(digit, ws.GetUndeterminedCellIndexBitSet(digit), keyRowsBuffer))
                             yield return operation;
                     }
                 }
@@ -99,7 +99,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 {
                     for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
                     {
-                        foreach (var operation in EnumerateMatchedPatternsByColumnHouse(digit, ws.GetCellIndexBitSet(digit), keyColumnsBuffer))
+                        foreach (var operation in EnumerateMatchedPatternsByColumnHouse(digit, ws.GetUndeterminedCellIndexBitSet(digit), keyColumnsBuffer))
                             yield return operation;
                     }
                 }

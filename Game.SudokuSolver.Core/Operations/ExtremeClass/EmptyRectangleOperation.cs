@@ -64,7 +64,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
             for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
             {
-                var allCellIndexBitSet = ws.GetCellIndexBitSet(digit);
+                var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(digit);
                 for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                 {
                     var blockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);

@@ -51,7 +51,8 @@ namespace Game.SudokuSolver.GUI.Models
         public SudokuBoardCellModel()
         {
             _determinedDigit = "";
-            ForegroundEffect = SudokuBoardCellForegroundEffect.NotDetermined;
+            _backgroundEffect = SudokuBoardCellBackgroundEffect.Normal;
+            _foregroundEffect = SudokuBoardCellForegroundEffect.NotDetermined;
             _notes =
                 new CellNoteCollection(
                 [

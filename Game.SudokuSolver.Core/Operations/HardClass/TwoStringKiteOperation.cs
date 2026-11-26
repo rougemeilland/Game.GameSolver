@@ -51,7 +51,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 
             for (var digit = SudokuBoardCellDigit.MinValue; digit <= SudokuBoardCellDigit.MaxValue; ++digit)
             {
-                var allCellIndexBitSet = ws.GetCellIndexBitSet(digit);
+                var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(digit);
                 for (var row = SudokuBoardCellRow.MinValue; row <= SudokuBoardCellRow.MaxValue; ++row)
                 {
                     var rowHouse = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row);

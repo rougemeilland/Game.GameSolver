@@ -82,19 +82,19 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             {
                 for (var keyCellDigitA = SudokuBoardCellDigit.MinValue; keyCellDigitA <= SudokuBoardCellDigit.MaxValue - 2; ++keyCellDigitA)
                 {
-                    var keyCellIndexBitSetA = ws.GetCellIndexBitSet(keyCellDigitA) & houseMask;
+                    var keyCellIndexBitSetA = ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & houseMask;
                     if (keyCellIndexBitSetA != 0)
                     {
                         // 指定されたハウスにおいて、keyCellDigitA が何れかのセルの数字の候補に存在する
                         for (var keyCellDigitB = keyCellDigitA + 1; keyCellDigitB <= SudokuBoardCellDigit.MaxValue - 1; ++keyCellDigitB)
                         {
-                            var keyCellIndexBitSetB = ws.GetCellIndexBitSet(keyCellDigitB) & houseMask;
+                            var keyCellIndexBitSetB = ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & houseMask;
                             if (keyCellIndexBitSetB != 0)
                             {
                                 // 指定されたハウスにおいて、keyCellDigitB が何れかのセルの数字の候補に存在する
                                 for (var keyCellDigitC = keyCellDigitB + 1; keyCellDigitC <= SudokuBoardCellDigit.MaxValue; ++keyCellDigitC)
                                 {
-                                    var keyCellIndexBitSetC = ws.GetCellIndexBitSet(keyCellDigitC) & houseMask;
+                                    var keyCellIndexBitSetC = ws.GetUndeterminedCellIndexBitSet(keyCellDigitC) & houseMask;
                                     if (keyCellIndexBitSetC != 0)
                                     {
                                         // 指定されたハウスにおいて、keyCellDigitC が何れかのセルの数字の候補に存在する

@@ -9,24 +9,41 @@ namespace Game.SudokuSolver
     internal sealed class SudokuBoardWorkspace
     {
         private readonly SudokuBoardCellsSet _cellsSource;
-        private readonly UInt128[] _cellIndexBittSetByDigit;
+        private readonly UInt128[] _allCellSetCellIndexBittSetByDigit;
+        private readonly UInt128[] _exceptInitialCellSetCellIndexBittSetByDigit;
+        private readonly UInt128[] _notDeterminedCellSetCellIndexBittSetByDigit;
 
         public SudokuBoardWorkspace(SudokuBoardCellsSet cells)
         {
             _cellsSource = cells;
             DeterminedCellBitSet = 0;
-            _cellIndexBittSetByDigit = new UInt128[9];
+            _allCellSetCellIndexBittSetByDigit = new UInt128[9];
+            _exceptInitialCellSetCellIndexBittSetByDigit = new UInt128[9];
+            _notDeterminedCellSetCellIndexBittSetByDigit = new UInt128[9];
             for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
             {
                 var cellIndexBitSet = cellIndex.ToCellIndexBitSet();
-                if (cells.IsDetermined(cellIndex))
+                if (cells.IsInitiallyDetermined(cellIndex))
+                {
+                    InitiallyDeterminedCellBitSet |= cellIndexBitSet;
+                    DeterminedCellBitSet |= cellIndexBitSet;
+                    _allCellSetCellIndexBittSetByDigit[cells.GetDeterminedCellDigit(cellIndex) - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                }
+                else if (cells.IsDetermined(cellIndex))
                 {
                     DeterminedCellBitSet |= cellIndexBitSet;
+                    var cellDigit = cells.GetDeterminedCellDigit(cellIndex);
+                    _allCellSetCellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                    _exceptInitialCellSetCellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
                 }
                 else
                 {
                     foreach (var cellDigit in cells.GetCellNoteDigitBitSet(cellIndex).EnumerateAsCellDigits())
-                        _cellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                    {
+                        _allCellSetCellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                        _exceptInitialCellSetCellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                        _notDeterminedCellSetCellIndexBittSetByDigit[cellDigit - SudokuBoardCellDigit.One] |= cellIndexBitSet;
+                    }
                 }
             }
         }
@@ -39,6 +56,19 @@ namespace Game.SudokuSolver
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsCompleted() => DeterminedCellBitSet == SudokuBoardCellGeometry.AllCellIndexBitSet;
+
+        /// <summary>
+        /// 最初の盤面から確定済みのセルのビット集合を取得します。
+        /// </summary>
+        /// <value>
+        /// セルのビット集合を示す <see cref="UInt128"/> 値です。
+        /// </value>
+        public UInt128 InitiallyDeterminedCellBitSet
+        {
+            [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+            get;
+            private set;
+        } = 0;
 
         /// <summary>
         /// 確定済みのセルのビット集合を取得します。
@@ -87,7 +117,7 @@ namespace Game.SudokuSolver
             => _cellsSource.GetDeterminedCellDigit(cellIndex);
 
         /// <summary>
-        /// 指定された数字を候補に持つセルのビット集合を取得します。
+        /// 確定/未確定によらず全てのセルのビット集合を取得します。
         /// </summary>
         /// <param name="digit">
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値です。
@@ -95,14 +125,69 @@ namespace Game.SudokuSolver
         /// <value>
         /// セルのビット集合を示す <see cref="UInt128"/> 値です。
         /// </value>
+        /// <remarks>
+        /// このメソッドは以下のビット集合の和集合を返します。
+        /// <list type="bullet">
+        /// <item><paramref name="digit"/> で指定された数字の候補を持つセルの集合</item>
+        /// <item>数字 <paramref name="digit"/> で確定しているセルの集合</item>
+        /// </list>
+        /// </remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public UInt128 GetCellIndexBitSet(SudokuBoardCellDigit digit)
+        public UInt128 GetAllCellIndexBitSet(SudokuBoardCellDigit digit)
         {
 #if DEBUG
             if (digit is < SudokuBoardCellDigit.MinValue or > SudokuBoardCellDigit.MaxValue)
                 throw new ArgumentOutOfRangeException(nameof(digit));
 #endif
-            return _cellIndexBittSetByDigit[digit - SudokuBoardCellDigit.One];
+            return _exceptInitialCellSetCellIndexBittSetByDigit[digit - SudokuBoardCellDigit.One];
+        }
+
+        /// <summary>
+        /// 確定/未確定によらず最初の盤面から更新されたセルのビット集合を取得します。
+        /// </summary>
+        /// <param name="digit">
+        /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値です。
+        /// </param>
+        /// <value>
+        /// セルのビット集合を示す <see cref="UInt128"/> 値です。
+        /// </value>
+        /// <remarks>
+        /// このメソッドは以下のビット集合の和集合を返します。
+        /// <list type="bullet">
+        /// <item><paramref name="digit"/> で指定された数字の候補を持つセルの集合</item>
+        /// <item>問題の解決中に数字 <paramref name="digit"/> で確定したセルの集合</item>
+        /// </list>
+        /// </remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public UInt128 GetUpdatedCellIndexBitSet(SudokuBoardCellDigit digit)
+        {
+#if DEBUG
+            if (digit is < SudokuBoardCellDigit.MinValue or > SudokuBoardCellDigit.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(digit));
+#endif
+            return _exceptInitialCellSetCellIndexBittSetByDigit[digit - SudokuBoardCellDigit.One];
+        }
+
+        /// <summary>
+        /// 指定された数字を候補に持つ未確定セルのビット集合を取得します。
+        /// </summary>
+        /// <param name="digit">
+        /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値です。
+        /// </param>
+        /// <value>
+        /// セルのビット集合を示す <see cref="UInt128"/> 値です。
+        /// </value>
+        /// <remarks>
+        /// このメソッドは<paramref name="digit"/> で指定された数字の候補を持つ未確定セルの集合を返します。
+        /// </remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public UInt128 GetUndeterminedCellIndexBitSet(SudokuBoardCellDigit digit)
+        {
+#if DEBUG
+            if (digit is < SudokuBoardCellDigit.MinValue or > SudokuBoardCellDigit.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(digit));
+#endif
+            return _notDeterminedCellSetCellIndexBittSetByDigit[digit - SudokuBoardCellDigit.One];
         }
 
         /// <summary>
@@ -149,7 +234,7 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt128 GetCellIndexBitSetForExcludedNoteDigit(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit cellNoteDigit)
             => ~DeterminedCellBitSet
-                & GetCellIndexBitSet(cellNoteDigit)
+                & GetUndeterminedCellIndexBitSet(cellNoteDigit)
                 & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex)
                 & ~cellIndex.ToCellIndexBitSet();
 

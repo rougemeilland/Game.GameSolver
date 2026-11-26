@@ -50,7 +50,6 @@ namespace Game.SudokuSolver
         }
 
         private readonly SudokuBoardCellsSet _cells;
-        private readonly UInt128 _isInitialDigitsBitSet;
         private readonly SudokuBoardOperationType _highPriorityOperation;
         private readonly SudokuGameBoardOptions _options;
 
@@ -118,13 +117,6 @@ namespace Game.SudokuSolver
                 throw new ArgumentException($"The size of the Sudoku cell array must be {TOTAL_NUMBER_OF_CELLS}.", nameof(initialCellDigits));
 
             _cells = new SudokuBoardCellsSet(initialCellDigits);
-            _isInitialDigitsBitSet = UInt128.Zero;
-            for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
-            {
-                if (_cells.IsDetermined(cellIndex))
-                    _isInitialDigitsBitSet |= cellIndex.ToCellIndexBitSet();
-            }
-
             if (initialExcludedCellNotes.Length > 0)
             {
                 foreach (var term in initialExcludedCellNotes.Split(';', StringSplitOptions.RemoveEmptyEntries))
@@ -144,11 +136,44 @@ namespace Game.SudokuSolver
 #endif
         }
 
-        internal SudokuBoardState(SudokuBoardState state, UInt128 isInitialDigitsBitSet, SudokuBoardOperation operation)
+        /// <summary>
+        /// 指定された数独の解決の状況を一手進めた状態にするコンストラクタです。
+        /// </summary>
+        /// <param name="state">
+        /// 数独の盤面の解決の元の状況を示す <see cref="SudokuBoardState"/> オブジェクトです。
+        /// </param>
+        /// <param name="operation">
+        /// 数独の盤面に適用する定石を示す <see cref="SudokuBoardOperation"/> オブジェクトです。
+        /// </param>
+        internal SudokuBoardState(SudokuBoardState state, SudokuBoardOperation operation)
             : base(state, operation)
         {
             _cells = operation.Execute(state._cells);
-            _isInitialDigitsBitSet = isInitialDigitsBitSet;
+            _highPriorityOperation = state._highPriorityOperation;
+            _options = state._options;
+#if DEBUG
+            System.Diagnostics.Debug.WriteLine($"SudokuBoardState: step={StepCount}, totalNoteCount={GetTotalCellNoteCount()}");
+#endif
+        }
+
+        /// <summary>
+        /// 指定された数独の盤面に対して指定されたセルに指定された数字を強制的に確定した状態にするコンストラクタです。
+        /// </summary>
+        /// <param name="state">
+        /// 数独の盤面の解決の元の状況を示す <see cref="SudokuBoardState"/> オブジェクトです。
+        /// </param>
+        /// <param name="determinedCellIndex">
+        /// 確定するセルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
+        /// </param>
+        /// <param name="determinedCellDigit">
+        /// 確定するセルの数字を示す <see cref="SudokuBoardCellDigit"/> 値です。
+        /// </param>
+        /// <exception cref="ApplicationException"></exception>
+        internal SudokuBoardState(SudokuBoardState state, SudokuBoardCellIndex determinedCellIndex, SudokuBoardCellDigit determinedCellDigit)
+        {
+            _cells = state._cells.Clone();
+            if (!_cells.DetermineCell(determinedCellIndex, determinedCellDigit))
+                throw new ApplicationException();
             _highPriorityOperation = state._highPriorityOperation;
             _options = state._options;
 #if DEBUG
@@ -170,7 +195,6 @@ namespace Game.SudokuSolver
 
             for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
             {
-                var cellIndexBitSet = cellIndex.ToCellIndexBitSet();
                 if (!cellBackgroundEffects.TryGetValue(cellIndex, out var backgroundEffect))
                     backgroundEffect = SudokuBoardCellBackgroundEffect.Normal;
                 if (_cells.IsDetermined(cellIndex))
@@ -183,7 +207,7 @@ namespace Game.SudokuSolver
                     var foregroundEffect =
                         latestDeterminedCellIndex is not null && latestDeterminedCellIndex.Value == cellIndex
                         ? SudokuBoardCellForegroundEffect.PositivelyHighlighted
-                        : (_isInitialDigitsBitSet & cellIndexBitSet) != 0
+                        : _cells.IsInitiallyDetermined(cellIndex)
                         ? SudokuBoardCellForegroundEffect.Normal
                         : SudokuBoardCellForegroundEffect.Updated;
 
@@ -404,7 +428,7 @@ namespace Game.SudokuSolver
             #region InsaneClass (Last resort)
 
             operation =
-                ForcingChainOperation.EnumerateMatchedPatterns(workspace)
+                ForcingChainOperation.EnumerateMatchedPatterns(workspace, (determinedCellIndex, determinedCellDigit) => new SudokuGameBoard(this, determinedCellIndex, determinedCellDigit))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -423,6 +447,6 @@ namespace Game.SudokuSolver
         }
 
         /// <inheritdoc/>
-        protected override SudokuBoardState GenerateNextState(SudokuBoardOperation operation) => new(this, _isInitialDigitsBitSet, operation);
+        protected override SudokuBoardState GenerateNextState(SudokuBoardOperation operation) => new(this, operation);
     }
 }

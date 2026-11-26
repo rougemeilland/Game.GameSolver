@@ -48,6 +48,8 @@ namespace Game.SudokuSolver.Operations.HardClass
             //   b) C1, C2 の両方と交差するブロックが存在する。
             // このような状況において、Cp に Da の何れも入らないと仮定すると禁じ手パターンが成立してしまい複数解が存在してしまうので、Cp には必ず Da の何れかが入る。 
             // したがって、Cp から D1, D2 を排除できる。
+            // ※ 禁じ手パターンの詳細については以下の URL を参照。
+            //    https://github.com/rougemeilland/Game.GameSolver/blob/main/Docs/About-Deadly-Pattern.txt
 
             // 禁じ手パターンの候補を列挙する。
             foreach (var (row1, row2, column3, column4, cell13, cell14, cell23, cell24) in ws.EnumerateUniqueRectanglePatterns())

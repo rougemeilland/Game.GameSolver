@@ -115,15 +115,7 @@ namespace Game.SudokuSolver.GUI.Models
                         {
                             BackgroundEffect = determinedCell.BackgroundEffect,
                             DeterminedDigit = determinedCell.DeterminedDigit.ToCellDigitText(false),
-                            ForegroundEffect =
-                                determinedCell.ForegroundEffect switch
-                                {
-                                    SudokuBoardCellForegroundEffect.Normal => SudokuBoardCellForegroundEffect.Normal,
-                                    SudokuBoardCellForegroundEffect.PositivelyHighlighted => SudokuBoardCellForegroundEffect.PositivelyHighlighted,
-                                    SudokuBoardCellForegroundEffect.NegativelyHighlighted => SudokuBoardCellForegroundEffect.NegativelyHighlighted,
-                                    SudokuBoardCellForegroundEffect.Updated => SudokuBoardCellForegroundEffect.Updated,
-                                    _ => throw new ApplicationException(),
-                                },
+                            ForegroundEffect = determinedCell.ForegroundEffect,
                         };
                 }
                 else if (sourceCell is SudokuBoardNotDeterminedCell notDeterminedCell)

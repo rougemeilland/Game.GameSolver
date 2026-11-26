@@ -14,6 +14,7 @@ namespace Game.SudokuSolver
         private const ushort _ALL_NOTE_BIT_MASK = (1 << 9) - 1;
         private const ushort _ALL_BIT_MASK = _IS_DETERMINED | _ALL_NOTE_BIT_MASK;
 
+        private readonly UInt128 _initialDigitsBitSet;
         private readonly ushort[] _cells = new ushort[_CELL_COUNT];
 
         public SudokuBoardCellsSet(ReadOnlySpan<string> cellDigits)
@@ -21,6 +22,7 @@ namespace Game.SudokuSolver
             if (cellDigits.Length != _cells.Length)
                 throw new ArgumentException($"The size of the cell array must be {_cells.Length}.", nameof(cellDigits));
 
+            _initialDigitsBitSet = 0;
             _cells.AsSpan().Fill(_ALL_NOTE_BIT_MASK);
 
 #if DEBUG
@@ -39,6 +41,7 @@ namespace Game.SudokuSolver
                             throw new ApplicationException();
                         if (!DetermineCellCore(cellIndex, cellDigitString[0].ToCellDigit()))
                             throw new ApplicationException("Failed to initialize the board. There is likely a duplicate digit in one of the houses (row, column, or block).");
+                        _initialDigitsBitSet |= cellIndex.ToCellIndexBitSet();
                     }
                 }
 #if DEBUG
@@ -56,7 +59,7 @@ namespace Game.SudokuSolver
 #endif
         }
 
-        private SudokuBoardCellsSet(ushort[] cells)
+        private SudokuBoardCellsSet(UInt128 isInitialDigitsBitSet, ushort[] cells)
         {
             ArgumentNullException.ThrowIfNull(cells);
             if (cells.Length != _CELL_COUNT)
@@ -67,6 +70,7 @@ namespace Game.SudokuSolver
             try
             {
 #endif
+                _initialDigitsBitSet = isInitialDigitsBitSet;
                 cells.CopyTo(_cells, 0);
 #if DEBUG
             }
@@ -100,6 +104,25 @@ namespace Game.SudokuSolver
                 throw new ArgumentOutOfRangeException(nameof(cellIndex));
 #endif
             return (_cells[cellIndex - SudokuBoardCellIndex.FirstValue] & _IS_DETERMINED) != 0;
+        }
+
+        /// <summary>
+        /// 指定されたセルの数字が最初の盤面で確定されているかどうかを調べます。
+        /// </summary>
+        /// <param name="cellIndex">
+        /// 指定されたセルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
+        /// </param>
+        /// <returns>
+        /// 指定されたセルの数字が最初の盤面で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)
+        {
+#if DEBUG
+            if (cellIndex is < SudokuBoardCellIndex.MinValue or > SudokuBoardCellIndex.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(cellIndex));
+#endif
+            return (_initialDigitsBitSet & cellIndex.ToCellIndexBitSet()) != 0;
         }
 
         /// <summary>
@@ -316,7 +339,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 複製された <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </returns>
-        public SudokuBoardCellsSet Clone() => new(_cells);
+        public SudokuBoardCellsSet Clone() => new(_initialDigitsBitSet, _cells);
 
         private bool DetermineCellCore(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit digit)
         {
@@ -475,6 +498,17 @@ namespace Game.SudokuSolver
                         System.Diagnostics.Debug.Assert((otherCellValue & _IS_DETERMINED) != 0 || (otherCellValue & (1u << cellValue)) == 0);
                     }
                 }
+            }
+
+            // _isInitialDigitsBitSet の整合性の確認
+            for (var cellIndexBitSet = _initialDigitsBitSet; cellIndexBitSet != 0;)
+            {
+                var cellIndex = cellIndexBitSet.GetOneCellIndex();
+                System.Diagnostics.Debug.Assert(cellIndex is >= SudokuBoardCellIndex.MinValue and <= SudokuBoardCellIndex.MaxValue);
+                var isDetermined = (_cells[cellIndex - SudokuBoardCellIndex.FirstValue] & _IS_DETERMINED) != 0;
+                var isInitiallyDetermined = (_initialDigitsBitSet & cellIndex.ToCellIndexBitSet()) != 0;
+                System.Diagnostics.Debug.Assert(!(isInitiallyDetermined && !isDetermined));
+                cellIndexBitSet &= ~cellIndex.ToCellIndexBitSet();
             }
 #endif
         }

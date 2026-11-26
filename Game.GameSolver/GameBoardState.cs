@@ -97,7 +97,8 @@ namespace Game.GameSolver
         }
 
         /// <summary>
-        /// <typeparamref name="STATE_T"/> オブジェクトをコピーするコンストラクタです。ただし <see cref="StepCount"/> プロパティの値が 1 だけ加算され、オペレーションのログにオペレーションが新たに追加されます。ます。
+        /// <typeparamref name="STATE_T"/> オブジェクトをコピーするコンストラクタです。
+        /// ただし <see cref="StepCount"/> プロパティの値が 1 だけ加算され、オペレーションのログにオペレーションが新たに追加されます。
         /// </summary>
         /// <param name="source">
         /// コピー元となる <typeparamref name="STATE_T"/> オブジェクトです。

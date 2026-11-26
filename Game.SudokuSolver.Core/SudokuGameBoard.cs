@@ -62,6 +62,11 @@ namespace Game.SudokuSolver
         {
         }
 
+        internal SudokuGameBoard(SudokuBoardState sourceState, SudokuBoardCellIndex determinedCellIndex, SudokuBoardCellDigit determinedCellDigit)
+            : base(CreateInitialState(sourceState, determinedCellIndex, determinedCellDigit))
+        {
+        }
+
         /// <summary>
         /// 数独の盤面の解を求めます。
         /// </summary>
@@ -82,5 +87,8 @@ namespace Game.SudokuSolver
             var copyOfInitialCellDigits = initialCellDigits.ToArray();
             return new Lazy<SudokuBoardState>(() => new SudokuBoardState(copyOfInitialCellDigits, highPriorityOperation, initialExcludedCellNotes, options));
         }
+
+        private static Lazy<SudokuBoardState> CreateInitialState(SudokuBoardState source, SudokuBoardCellIndex determinedCellIndex, SudokuBoardCellDigit determinedCellDigit)
+            => new(() => new SudokuBoardState(source, determinedCellIndex, determinedCellDigit));
     }
 }

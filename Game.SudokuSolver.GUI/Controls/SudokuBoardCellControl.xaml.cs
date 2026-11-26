@@ -97,25 +97,33 @@ namespace Game.SudokuSolver.GUI.Controls
                 case SudokuBoardCellForegroundEffect.Normal:
                     c.CellNotesContainer.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitContainer.Visibility = Visibility.Visible;
-                    c.CellDeterminedDigitTextBlock.Foreground = Brushes.Black;
+                    c.NormalCellDeterminedDigitTextBlock.Visibility = Visibility.Visible;
+                    c.UpdatedCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.EffectedCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitBackgroundRectangle.Fill = Brushes.Transparent;
                     break;
                 case SudokuBoardCellForegroundEffect.Updated:
                     c.CellNotesContainer.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitContainer.Visibility = Visibility.Visible;
-                    c.CellDeterminedDigitTextBlock.Foreground = Brushes.Blue;
+                    c.NormalCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.UpdatedCellDeterminedDigitTextBlock.Visibility = Visibility.Visible;
+                    c.EffectedCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitBackgroundRectangle.Fill = Brushes.Transparent;
                     break;
                 case SudokuBoardCellForegroundEffect.PositivelyHighlighted:
                     c.CellNotesContainer.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitContainer.Visibility = Visibility.Visible;
-                    c.CellDeterminedDigitTextBlock.Foreground = Brushes.White;
+                    c.NormalCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.UpdatedCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.EffectedCellDeterminedDigitTextBlock.Visibility = Visibility.Visible;
                     c.CellDeterminedDigitBackgroundRectangle.Fill = Brushes.Green;
                     break;
                 case SudokuBoardCellForegroundEffect.NegativelyHighlighted:
                     c.CellNotesContainer.Visibility = Visibility.Hidden;
                     c.CellDeterminedDigitContainer.Visibility = Visibility.Visible;
-                    c.CellDeterminedDigitTextBlock.Foreground = Brushes.White;
+                    c.NormalCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.UpdatedCellDeterminedDigitTextBlock.Visibility = Visibility.Hidden;
+                    c.EffectedCellDeterminedDigitTextBlock.Visibility = Visibility.Visible;
                     c.CellDeterminedDigitBackgroundRectangle.Fill = Brushes.Red;
                     break;
                 default:

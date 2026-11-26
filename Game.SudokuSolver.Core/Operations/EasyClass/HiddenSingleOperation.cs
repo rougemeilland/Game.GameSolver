@@ -44,7 +44,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
 
             for (var cellDigit = SudokuBoardCellDigit.MinValue; cellDigit <= SudokuBoardCellDigit.MaxValue; ++cellDigit)
             {
-                var cellIndexBitSet = ws.GetCellIndexBitSet(cellDigit);
+                var cellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellDigit);
 
                 for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                 {

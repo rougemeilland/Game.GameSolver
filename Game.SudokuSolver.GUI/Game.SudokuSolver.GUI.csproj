@@ -28,6 +28,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\HuiFontP29.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\HuiFontP29.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Game.GameSolver\Game.GameSolver.csproj" />
     <ProjectReference Include="..\Game.SudokuSolver.Core\Game.SudokuSolver.Core.csproj" />
   </ItemGroup>
