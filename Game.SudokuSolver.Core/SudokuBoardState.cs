@@ -289,6 +289,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.Swordfish => SwordfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.UniqueRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.UniqueRectangleTypeTwo => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.EnumerateMatchedPatterns(workspace),
@@ -372,6 +373,7 @@ namespace Game.SudokuSolver
                 .Concat(SkyscraperOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(TwoStringKiteOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {

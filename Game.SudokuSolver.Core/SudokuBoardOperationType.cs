@@ -90,6 +90,11 @@
         UniqueRectangleTypeOne,
 
         /// <summary>
+        /// Unique Rectangle Type 2
+        /// </summary>
+        UniqueRectangleTypeTwo,
+
+        /// <summary>
         /// X-Wing
         /// </summary>
         XWing,

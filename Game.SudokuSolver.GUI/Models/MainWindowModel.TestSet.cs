@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeOne2();
+            => CreateModelForTest_UniqueRectangleTypeTwo1();
 
         #region Generic Example
 
@@ -1194,6 +1194,38 @@ namespace Game.SudokuSolver.GUI.Models
                     "105830704" +
                     "074050300"),
                  SudokuBoardOperationType.UniqueRectangleTypeOne);
+
+        #endregion
+
+        #region Unique Rectangle Type 2
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeTwo1()
+            => new(
+                CreateBoardDigits(
+                    "000186207" +
+                    "800025000" +
+                    "102004080" +
+                    "020817000" +
+                    "381602070" +
+                    "600053812" +
+                    "213069708" +
+                    "700238090" +
+                    "908001623"),
+                 SudokuBoardOperationType.UniqueRectangleTypeTwo);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeTwo2()
+            => new(
+                CreateBoardDigits(
+                    "120004853" +
+                    "005201746" +
+                    "000058921" +
+                    "004005312" +
+                    "591823467" +
+                    "263417589" +
+                    "008106205" +
+                    "050082104" +
+                    "312549678"),
+                 SudokuBoardOperationType.UniqueRectangleTypeTwo);
 
         #endregion
 

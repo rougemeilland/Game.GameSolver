@@ -249,12 +249,12 @@ namespace Game.SudokuSolver.Operations.HardClass
                                 $"これは、解が一つしかない数独の盤面でのみ利用できる手法です。\n" +
                                 $"\n" +
                                 $"以下の条件が成立しているので、ユニーク・レクタングル タイプ1が成立しています。\n" +
-                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点にあるマスの数字の候補は{executableCellPositionText}のマスを除いて全て二つの数字 {rectangleDigitsText} のみであり、かつ\n" +
+                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点のマスの数字の候補は{executableCellPositionText}のマスを除いて全て二つの数字 {rectangleDigitsText} のみであり、かつ\n" +
                                 $"2) {executableCellPositionText}のマスの数字の候補には二つの数字 {rectangleDigitsText} に加えてそれ以外の数字 ({otherDigitsText}) も存在し、かつ\n" +
-                                $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点にある四つのマスは二つのブロック内に収まっている。\n" +
+                                $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっている。\n" +
                                 $"\n" +
                                 $"ここで、「{executableCellPositionText}のマスの数字が {rectangleDigitsText} の何れかである」という仮定をしてみます。\n" +
-                                $"すると、{rowHouseNamesText} と {columnHouseNamesText} の交差点にある四つのマスには二つの数字 {rectangleDigitsText} の何れかのみしか入り得なくなります。\n" +
+                                $"すると、{rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスには二つの数字 {rectangleDigitsText} の何れかのみしか入り得なくなります。\n" +
                                 $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
                                 $"解が一つしかない数独の盤面ではこの状況はあり得ないので、" +
                                 $"「{executableCellPositionText}のマスの数字が {rectangleDigitsText} の何れかである」という仮定が誤っていることになります。\n" +
