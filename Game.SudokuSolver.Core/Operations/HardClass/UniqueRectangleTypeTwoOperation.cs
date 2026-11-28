@@ -198,8 +198,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                             .Concat((blockHouseMask & ~linkHouseMask & ~rectangleCellIndexBitSet & ~excludableRegionBitMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4))
                             .Concat(excludableRegionBitMask.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
                         rectangleCellIndexBitSet
-                            .EnumerateAsCellIndexes()
-                            .SelectMany(cellIndex => rectangleDigitBitSet.EnumerateAsCellDigits(), (cellIndex, cellNoteDigit) => (new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit), SudokuBoardCellNoteEffect.PositivelyHilightedType1))
+                            .EnumerateAsCellNoteEffects(rectangleDigitBitSet, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
                             .Concat((rectangleCellIndexBitSet & baseLineHouseBitMask).EnumerateAsCellNoteEffects(excludableDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType2)),
                         GetDescriptionBuilder(
                             rectangleDigitBitSet,

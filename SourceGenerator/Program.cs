@@ -794,9 +794,9 @@ namespace SourceGenerator
                     for (var n = 1; n <= numberOfAlliance - 1; ++n)
                         sourceWriter.WriteLine($"{indent}            {(n > 1 ? "| " : "")}allianceMemBerCellIndex{n}.ToCellIndexBitSet(){(n >= numberOfAlliance - 1 ? ";" : "")}");
                     sourceWriter.WriteLine($"{indent}        var excludableCellNotes =");
-                    sourceWriter.WriteLine($"{indent}            (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)");
-                    sourceWriter.WriteLine($"{indent}            .EnumerateAsCellIndexes()");
-                    sourceWriter.WriteLine($"{indent}            .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))");
+                    sourceWriter.WriteLine($"{indent}            ws.EnumerateCellNotes(");
+                    sourceWriter.WriteLine($"{indent}                allianceHouseBitSet & ~allianceMemberCellBitSet,");
+                    sourceWriter.WriteLine($"{indent}                allianceMemBerCellNoteBitSet)");
                     sourceWriter.WriteLine($"{indent}            .ToArray();");
                     sourceWriter.WriteLine($"{indent}        if (excludableCellNotes.Length > 0)");
                     sourceWriter.WriteLine($"{indent}        {{");

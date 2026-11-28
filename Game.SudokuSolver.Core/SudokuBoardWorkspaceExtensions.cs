@@ -53,6 +53,38 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
+        /// 指定されたセルの集合から各セルの数字の候補を列挙します。
+        /// </summary>
+        /// <param name="ws">
+        /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
+        /// </param>
+        /// <param name="cellIndexBitSet">
+        /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
+        /// </param>
+        /// <param name="cellNoteDigitBitMask">
+        /// セルの数字の候補に適用するビットマスクを示す <see cref="SudokuBoardCellDigitBitSet"/> 値です。
+        /// </param>
+        /// <returns></returns>
+        internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateCellNotes(this SudokuBoardWorkspace ws, UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteDigitBitMask)
+        {
+            for (var scanningCellIndexBitSet = cellIndexBitSet; scanningCellIndexBitSet != 0;)
+            {
+                var cellIndex = scanningCellIndexBitSet.GetOneCellIndex();
+                if (!ws.IsDetermined(cellIndex))
+                {
+                    for (var scanningCellDigitBitSet = ws.GetCellNoteDigitBitSet(cellIndex) & cellNoteDigitBitMask; scanningCellDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                    {
+                        var cellNoteDigit = scanningCellDigitBitSet.GetOneCellDigit();
+                        yield return new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit);
+                        scanningCellDigitBitSet &= ~cellNoteDigit.ToCellDigitBitSet();
+                    }
+                }
+
+                scanningCellIndexBitSet &= ~cellIndex.ToCellIndexBitSet();
+            }
+        }
+
+        /// <summary>
         /// 指定されたセル位置のビット集合と数字のマスクからセルの文字の数字の候補を抽出して、セルの数字の候補の表示効果とのペアのシーケンスを取得します。
         /// </summary>
         /// <param name="ws">

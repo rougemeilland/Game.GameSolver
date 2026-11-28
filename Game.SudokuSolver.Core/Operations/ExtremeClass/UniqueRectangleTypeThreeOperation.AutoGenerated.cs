@@ -78,9 +78,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     var allianceMemberCellBitSet =
                         allianceMemBerCellIndex1.ToCellIndexBitSet();
                     var excludableCellNotes =
-                        (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                        .EnumerateAsCellIndexes()
-                        .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                        ws.EnumerateCellNotes(
+                            allianceHouseBitSet & ~allianceMemberCellBitSet,
+                            allianceMemBerCellNoteBitSet)
                         .ToArray();
                     if (excludableCellNotes.Length > 0)
                     {
@@ -176,9 +176,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 allianceMemBerCellIndex1.ToCellIndexBitSet()
                                 | allianceMemBerCellIndex2.ToCellIndexBitSet();
                             var excludableCellNotes =
-                                (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                                .EnumerateAsCellIndexes()
-                                .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                                ws.EnumerateCellNotes(
+                                    allianceHouseBitSet & ~allianceMemberCellBitSet,
+                                    allianceMemBerCellNoteBitSet)
                                 .ToArray();
                             if (excludableCellNotes.Length > 0)
                             {
@@ -286,9 +286,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                         | allianceMemBerCellIndex2.ToCellIndexBitSet()
                                         | allianceMemBerCellIndex3.ToCellIndexBitSet();
                                     var excludableCellNotes =
-                                        (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                                        .EnumerateAsCellIndexes()
-                                        .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                                        ws.EnumerateCellNotes(
+                                            allianceHouseBitSet & ~allianceMemberCellBitSet,
+                                            allianceMemBerCellNoteBitSet)
                                         .ToArray();
                                     if (excludableCellNotes.Length > 0)
                                     {
@@ -408,9 +408,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                 | allianceMemBerCellIndex3.ToCellIndexBitSet()
                                                 | allianceMemBerCellIndex4.ToCellIndexBitSet();
                                             var excludableCellNotes =
-                                                (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                                                .EnumerateAsCellIndexes()
-                                                .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                                                ws.EnumerateCellNotes(
+                                                    allianceHouseBitSet & ~allianceMemberCellBitSet,
+                                                    allianceMemBerCellNoteBitSet)
                                                 .ToArray();
                                             if (excludableCellNotes.Length > 0)
                                             {
@@ -542,9 +542,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                         | allianceMemBerCellIndex4.ToCellIndexBitSet()
                                                         | allianceMemBerCellIndex5.ToCellIndexBitSet();
                                                     var excludableCellNotes =
-                                                        (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                                                        .EnumerateAsCellIndexes()
-                                                        .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                                                        ws.EnumerateCellNotes(
+                                                            allianceHouseBitSet & ~allianceMemberCellBitSet,
+                                                            allianceMemBerCellNoteBitSet)
                                                         .ToArray();
                                                     if (excludableCellNotes.Length > 0)
                                                     {
@@ -688,9 +688,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                                 | allianceMemBerCellIndex5.ToCellIndexBitSet()
                                                                 | allianceMemBerCellIndex6.ToCellIndexBitSet();
                                                             var excludableCellNotes =
-                                                                (allianceHouseBitSet & ~ws.DeterminedCellBitSet & ~allianceMemberCellBitSet)
-                                                                .EnumerateAsCellIndexes()
-                                                                .SelectMany(cellIndex => (ws.GetCellNoteDigitBitSet(cellIndex) & allianceMemBerCellNoteBitSet).EnumerateAsCellNotes(cellIndex))
+                                                                ws.EnumerateCellNotes(
+                                                                    allianceHouseBitSet & ~allianceMemberCellBitSet,
+                                                                    allianceMemBerCellNoteBitSet)
                                                                 .ToArray();
                                                             if (excludableCellNotes.Length > 0)
                                                             {

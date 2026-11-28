@@ -685,6 +685,36 @@ namespace Game.SudokuSolver
             }
         }
 
+        /// <summary>
+        /// 指定されたセル位置のビット集合と数字のビット集合から、セルの数字の候補の表示効果とのペアのシーケンスを取得します。
+        /// </summary>
+        /// <param name="cellIndexBitSet">
+        /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
+        /// </param>
+        /// <param name="cellNoteDigitBitSet">
+        /// セルの数字の候補のビット集合を示す <see cref="SudokuBoardCellDigitBitSet"/> 値です。
+        /// </param>
+        /// <param name="effect"></param>
+        /// セルの数字の表示効果を示す <see cref="SudokuBoardCellNoteEffect"/> 値です。
+        /// <returns>
+        /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値とセルの数字の候補の表示効果を示す <see cref="SudokuBoardCellNoteEffect"/> のペアのシーケンスを返します。
+        /// </returns>
+        internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> EnumerateAsCellNoteEffects(this UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteDigitBitSet, SudokuBoardCellNoteEffect effect)
+        {
+            while (cellIndexBitSet != 0)
+            {
+                var cellIndex = cellIndexBitSet.GetOneCellIndex();
+                for (var digitBitSet = cellNoteDigitBitSet; digitBitSet != SudokuBoardCellDigitBitSet.None;)
+                {
+                    var cellDigit = digitBitSet.GetOneCellDigit();
+                    yield return (new SudokuBoardCellPositionDigit(cellIndex, cellDigit), effect);
+                    digitBitSet &= ~cellDigit.ToCellDigitBitSet();
+                }
+
+                cellIndexBitSet &= ~cellIndex.ToCellIndexBitSet();
+            }
+        }
+
 #if DEBUG
 
         internal static void PrintToDebugConsole(this UInt128 cellIndexBitSet, string title)

@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeThree2();
+            => CreateModelForTest_UniqueRectangleTypeThree1_Rotated0();
 
         #region Generic Example
 

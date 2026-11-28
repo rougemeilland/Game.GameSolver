@@ -135,9 +135,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                 | (blockHouseMask13 & blockHouseMask23)
                                                 | (blockHouseMask14 & blockHouseMask24),
                                             rowHouseMask2,
-                                            (((rowHouseMask2 & columnHouseMask) | allianceMemberCellBitSet) & ~ws.DeterminedCellBitSet)
-                                                .EnumerateAsCellIndexes()
-                                                .SelectMany(cellIndex => ws.GetCellNoteDigitBitSet(cellIndex).EnumerateAsCellNotes(cellIndex))
+                                            ws.EnumerateCellNotes(rowHouseMask2 & columnHouseMask, additionalDigitBitSet)
+                                                .Concat(ws.EnumerateCellNotes(allianceMemberCellBitSet, allianceCellNoteDigitBitSet))
                                                 .ToArray(),
                                             excludableCellNotes,
                                             (row2.ToHouseName(), row2 - SudokuBoardCellRow.One),
@@ -174,9 +173,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                     | (blockHouseMask13 & blockHouseMask23)
                                                     | (blockHouseMask14 & blockHouseMask24),
                                                 blockHouseMask23,
-                                                (((rowHouseMask2 & columnHouseMask) | allianceMemberCellBitSet) & ~ws.DeterminedCellBitSet)
-                                                    .EnumerateAsCellIndexes()
-                                                    .SelectMany(cellIndex => ws.GetCellNoteDigitBitSet(cellIndex).EnumerateAsCellNotes(cellIndex))
+                                                ws.EnumerateCellNotes(rowHouseMask2 & columnHouseMask, additionalDigitBitSet)
+                                                    .Concat(ws.EnumerateCellNotes(allianceMemberCellBitSet, allianceCellNoteDigitBitSet))
                                                     .ToArray(),
                                                 excludableCellNotes,
                                                 (row2.ToHouseName(), row2 - SudokuBoardCellRow.One),
@@ -241,9 +239,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                 | (blockHouseMask13 & blockHouseMask23)
                                                 | (blockHouseMask14 & blockHouseMask24),
                                             columnHouseMask4,
-                                            (((columnHouseMask4 & rowHouseMask) | allianceMemberCellBitSet) & ~ws.DeterminedCellBitSet)
-                                                .EnumerateAsCellIndexes()
-                                                .SelectMany(cellIndex => ws.GetCellNoteDigitBitSet(cellIndex).EnumerateAsCellNotes(cellIndex))
+                                            ws.EnumerateCellNotes(columnHouseMask4 & rowHouseMask, additionalDigitBitSet)
+                                                .Concat(ws.EnumerateCellNotes(allianceMemberCellBitSet, allianceCellNoteDigitBitSet))
                                                 .ToArray(),
                                             excludableCellNotes,
                                             (column4.ToHouseName(), column4 - SudokuBoardCellColumn.One),
@@ -280,9 +277,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                     | (blockHouseMask13 & blockHouseMask23)
                                                     | (blockHouseMask14 & blockHouseMask24),
                                                 blockHouseMask14,
-                                                (((columnHouseMask4 & rowHouseMask) | allianceMemberCellBitSet) & ~ws.DeterminedCellBitSet)
-                                                    .EnumerateAsCellIndexes()
-                                                    .SelectMany(cellIndex => ws.GetCellNoteDigitBitSet(cellIndex).EnumerateAsCellNotes(cellIndex))
+                                                ws.EnumerateCellNotes(columnHouseMask4 & rowHouseMask, additionalDigitBitSet)
+                                                    .Concat(ws.EnumerateCellNotes(allianceMemberCellBitSet, allianceCellNoteDigitBitSet))
                                                     .ToArray(),
                                                 excludableCellNotes,
                                                 (column4.ToHouseName(), column4 - SudokuBoardCellColumn.One),
@@ -366,7 +362,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                         .Concat((linkHouseMask & ~rectangleCellIndexBitSet & ~excludableCellRegionBitMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType3))
                         .Concat((blockHouseMask & ~linkHouseMask & ~rectangleCellIndexBitSet & ~excludableCellRegionBitMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4))
                         .Concat(excludableCellRegionBitMask.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
-                    rectangleCellIndexBitSet.EnumerateAsCellIndexes().SelectMany(cellIndex => rectangleDigitBitSet.EnumerateAsCellDigits(), (cellIndex, cellNoteDigit) => (new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit), SudokuBoardCellNoteEffect.PositivelyHilightedType1))
+                    rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(rectangleDigitBitSet, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
                         .Concat(allianceMemberCellNotes.AsEnumerable().Select(note => (note, SudokuBoardCellNoteEffect.PositivelyHilightedType2))),
                     GetDescriptionBuilder(
                         rectangleDigitBitSet,
