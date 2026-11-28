@@ -158,6 +158,11 @@
         /// </summary>
         DualEmptyRectangle = EmptyRectangle,
 
+        /// <summary>
+        /// Unique Rectangle Type 3
+        /// </summary>
+        UniqueRectangleTypeThree,
+
         #endregion
 
         #region InsaneClass

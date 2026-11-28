@@ -188,7 +188,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 (string houseName, int order) baseLine,
                 (string houseName, int order) parallelLineToBaseline,
                 (string houseName, int order) coverLine1,
-                (string houseName, int order) coverLibe2)
+                (string houseName, int order) coverLine2)
             {
                 return
                     new UniqueRectangleTypeTwoOperation(
@@ -209,7 +209,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                             baseLine,
                             parallelLineToBaseline,
                             coverLine1,
-                            coverLibe2));
+                            coverLine2));
 
                 static Func<string> GetDescriptionBuilder(
                     SudokuBoardCellDigitBitSet rectangleDigitBitSet,

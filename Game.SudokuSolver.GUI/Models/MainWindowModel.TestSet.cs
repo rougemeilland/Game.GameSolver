@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeTwo1();
+            => CreateModelForTest_UniqueRectangleTypeThree2();
 
         #region Generic Example
 
@@ -1226,6 +1226,84 @@ namespace Game.SudokuSolver.GUI.Models
                     "050082104" +
                     "312549678"),
                  SudokuBoardOperationType.UniqueRectangleTypeTwo);
+
+        #endregion
+
+        #region Unique Rectangle Type 3
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeThree1_Rotated0()
+            => new(
+                CreateBoardDigits(
+                    "450003092" +
+                    "302059047" +
+                    "009402536" +
+                    "230004089" +
+                    "690300204" +
+                    "040920305" +
+                    "500241903" +
+                    "123090458" +
+                    "904030021",
+                    rotationCount: 0),
+                 SudokuBoardOperationType.UniqueRectangleTypeThree);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeThree1_Rotated1()
+            => new(
+                CreateBoardDigits(
+                    "450003092" +
+                    "302059047" +
+                    "009402536" +
+                    "230004089" +
+                    "690300204" +
+                    "040920305" +
+                    "500241903" +
+                    "123090458" +
+                    "904030021",
+                    rotationCount: 1),
+                 SudokuBoardOperationType.UniqueRectangleTypeThree);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeThree1_Rotated2()
+            => new(
+                CreateBoardDigits(
+                    "450003092" +
+                    "302059047" +
+                    "009402536" +
+                    "230004089" +
+                    "690300204" +
+                    "040920305" +
+                    "500241903" +
+                    "123090458" +
+                    "904030021",
+                    rotationCount: 2),
+                 SudokuBoardOperationType.UniqueRectangleTypeThree);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeThree1_Rotated3()
+            => new(
+                CreateBoardDigits(
+                    "450003092" +
+                    "302059047" +
+                    "009402536" +
+                    "230004089" +
+                    "690300204" +
+                    "040920305" +
+                    "500241903" +
+                    "123090458" +
+                    "904030021",
+                    rotationCount: 3),
+                 SudokuBoardOperationType.UniqueRectangleTypeThree);
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeThree2()
+            => new(
+                CreateBoardDigits(
+                    "002048709" +
+                    "900200438" +
+                    "048039201" +
+                    "100082546" +
+                    "285364197" +
+                    "400005382" +
+                    "020890670" +
+                    "800000920" +
+                    "090020813"),
+                 SudokuBoardOperationType.UniqueRectangleTypeThree);
 
         #endregion
 

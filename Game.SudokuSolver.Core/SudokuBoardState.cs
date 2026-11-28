@@ -298,6 +298,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.FinnedSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.EmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.UniqueRectangleTypeThree => UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.EnumerateMatchedPatterns(workspace),
                         _ => [],
                     })
@@ -397,6 +398,7 @@ namespace Game.SudokuSolver
                 .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
