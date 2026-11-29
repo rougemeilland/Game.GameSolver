@@ -254,7 +254,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                 $"ここで、「{executableCellPositionText}のマスの数字が {rectangleDigitsText} の何れかである」という仮定をしてみます。\n" +
                                 $"すると、{rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスには二つの数字 {rectangleDigitsText} の何れかのみしか入り得なくなります。\n" +
                                 $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
-                                $"解が一つしかない数独の盤面ではこの状況はあり得ないので、" +
+                                $"解が一つしかない数独の盤面ではこの状況はあってはならないので、" +
                                 $"「{executableCellPositionText}のマスの数字が {rectangleDigitsText} の何れかである」という仮定が誤っていることになります。\n" +
                                 $"\n" +
                                 $"したがって、{executableCellPositionText}のマスの数字は {rectangleDigitsText} の何れでもあり得ないので、" +

@@ -64,11 +64,11 @@ namespace Game.SudokuSolver.Operations.HardClass
 #endif
                 if (cell14.cellNoteDigitBitSet.GetPopCount() == 2)
                 {
-                    // Row1 の Column3, Column4 との交点のセルの数字の候補には追加の数字はない。
+                    // row1 の column3, column4 との交点のセルの数字の候補には追加の数字はない。
 
                     if (cell23.cellNoteDigitBitSet == cell24.cellNoteDigitBitSet && cell23.cellNoteDigitBitSet.GetPopCount() == 3)
                     {
-                        // Row2 の Column3, Column4 との交点のセルの数字の候補は同じであり、その個数は 3 である。
+                        // row2 の column3, column4 との交点のセルの数字の候補は同じであり、その個数は 3 である。
                         // => ユニーク・レクタングル タイプ2 が成立している。
 
                         var excludableDigitBitSet = cell23.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet;
@@ -118,11 +118,11 @@ namespace Game.SudokuSolver.Operations.HardClass
                 }
                 else if (cell23.cellNoteDigitBitSet.GetPopCount() == 2)
                 {
-                    // Column3 の Row1, Row2 との交点のセルの数字の候補には追加の数字はない。
+                    // column3 の row1, row2 との交点のセルの数字の候補には追加の数字はない。
 
                     if (cell14.cellNoteDigitBitSet == cell24.cellNoteDigitBitSet && cell14.cellNoteDigitBitSet.GetPopCount() == 3)
                     {
-                        // Column4 の Row1, Row2 との交点のセルの数字の候補は同じであり、その個数は 3 である。
+                        // column4 の row1, row2 との交点のセルの数字の候補は同じであり、その個数は 3 である。
                         // => ユニーク・レクタングル タイプ2 が成立している。
 
                         var excludableDigitBitSet = cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet;
@@ -254,7 +254,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                 $"ここで、「{baseLineCornerCellPositionsText}の何れのマスの数字も {excludableDigitText} ではない」という仮定をしてみます。\n" +
                                 $"すると、{baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点にある四つのマスには二つの数字 {rectangleDigitsText} の何れかのみしか入り得なくなります。\n" +
                                 $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
-                                $"解が一つしかない数独の盤面ではこの状況はあり得ないので、" +
+                                $"解が一つしかない数独の盤面ではこの状況はあってはならないので、" +
                                 $"「{baseLineCornerCellPositionsText}の何れのマスの数字も {excludableDigitText} ではない」という仮定が誤っていることになります。\n" +
                                 $"\n" +
                                 $"したがって、{baseLineCornerCellPositionsText}の何れかのマスには {excludableDigitText} が入るので、" +

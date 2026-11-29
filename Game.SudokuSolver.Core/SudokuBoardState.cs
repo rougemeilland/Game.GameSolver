@@ -290,6 +290,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.UniqueRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeTwo => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.UniqueRectangleTypeFour => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.EnumerateMatchedPatterns(workspace),
@@ -375,6 +376,7 @@ namespace Game.SudokuSolver
                 .Concat(TwoStringKiteOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -398,7 +400,7 @@ namespace Game.SudokuSolver
                 .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
