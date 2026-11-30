@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeFour1_Rotated0();
+            => CreateModelForTest_UniqueRectangleTypeFive2();
 
         #region Generic Example
 
@@ -1382,6 +1382,42 @@ namespace Game.SudokuSolver.GUI.Models
                     "047356820" +
                     "008794006"),
                  SudokuBoardOperationType.UniqueRectangleTypeFour);
+
+        #endregion
+
+        #region Unique Rectangle Type 5
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeFive1()
+            => new(
+                CreateBoardDigits(
+                    "300740052" +
+                    "542030807" +
+                    "007250034" +
+                    "200005093" +
+                    "039402005" +
+                    "075300206" +
+                    "756814329" +
+                    "983527001" +
+                    "020003578"),
+                 SudokuBoardOperationType.UniqueRectangleTypeFive,
+                 // 別の定石で 1行7列 の数字の候補 1 をあらかじめ消しておかないと Unique Rectangle Type 5 が適用されない。
+                 "171");
+
+        private static SudokuGameBoard CreateModelForTest_UniqueRectangleTypeFive2()
+            => new(
+                CreateBoardDigits(
+                    "034007860" +
+                    "800600437" +
+                    "070834120" +
+                    "400083716" +
+                    "061470583" +
+                    "387516942" +
+                    "000348271" +
+                    "008765394" +
+                    "743090658"),
+                 SudokuBoardOperationType.UniqueRectangleTypeFive,
+                 // 別の定石で 7行3列 の数字の候補 5 をあらかじめ消しておかないと Unique Rectangle Type 5 が適用されない。
+                 "735");
 
         #endregion
 

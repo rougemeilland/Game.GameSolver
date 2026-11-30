@@ -97,7 +97,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                             var rowHouseBitMask = rowHouseBitMask1 | rowHouseBitMask2;
                             var columnHouseBitMask = columnHouseBitMask3 | columnHouseBitMask4;
                             yield return
-                                MatchPatternByLayout(
+                                GetOperationObject(
                                     cell13.cellNoteDigitBitSet,
                                     excludableDigit,
                                     rowHouseBitMask & columnHouseBitMask,
@@ -151,7 +151,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                             var rowHouseBitMask = rowHouseBitMask1 | rowHouseBitMask2;
                             var columnHouseBitMask = columnHouseBitMask3 | columnHouseBitMask4;
                             yield return
-                                MatchPatternByLayout(
+                                GetOperationObject(
                                     cell13.cellNoteDigitBitSet,
                                     excludableDigit,
                                     rowHouseBitMask & columnHouseBitMask,
@@ -176,7 +176,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 }
             }
 
-            static SudokuBoardOperation MatchPatternByLayout(
+            static SudokuBoardOperation GetOperationObject(
                 SudokuBoardCellDigitBitSet rectangleDigitBitSet,
                 SudokuBoardCellDigit excludableDigit,
                 UInt128 rectangleCellIndexBitSet,

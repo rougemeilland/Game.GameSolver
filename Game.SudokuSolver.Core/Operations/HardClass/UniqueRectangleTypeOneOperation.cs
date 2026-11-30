@@ -82,7 +82,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                         var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell23.cellIndex));
                         var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell24.cellIndex));
                         yield return
-                            MatchPatternByLayout(
+                            GetOperationObject(
                                 cell13.cellNoteDigitBitSet,
                                 cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet,
                                 (rowHouseBitMask1 | rowHouseBitMask2) & (columnHouseBitMask3 | columnHouseBitMask4) & ~cell14.cellIndex.ToCellIndexBitSet(),
@@ -120,7 +120,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                         var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell23.cellIndex));
                         var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell24.cellIndex));
                         yield return
-                            MatchPatternByLayout(
+                            GetOperationObject(
                                 cell13.cellNoteDigitBitSet,
                                 cell23.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet,
                                 (rowHouseBitMask1 | rowHouseBitMask2) & (columnHouseBitMask3 | columnHouseBitMask4) & ~cell23.cellIndex.ToCellIndexBitSet(),
@@ -158,7 +158,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                         var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell23.cellIndex));
                         var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell24.cellIndex));
                         yield return
-                            MatchPatternByLayout(
+                            GetOperationObject(
                                 cell13.cellNoteDigitBitSet,
                                 cell24.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet,
                                 (rowHouseBitMask1 | rowHouseBitMask2) & (columnHouseBitMask3 | columnHouseBitMask4) & ~cell24.cellIndex.ToCellIndexBitSet(),
@@ -180,7 +180,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 }
             }
 
-            static SudokuBoardOperation MatchPatternByLayout(
+            static SudokuBoardOperation GetOperationObject(
                 SudokuBoardCellDigitBitSet rectangleDigitBitSet,
                 SudokuBoardCellDigitBitSet otherDigitBitSet,
                 UInt128 allKeyCellIndexBitSet,

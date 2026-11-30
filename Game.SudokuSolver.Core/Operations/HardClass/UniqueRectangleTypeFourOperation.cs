@@ -63,33 +63,14 @@ namespace Game.SudokuSolver.Operations.HardClass
                 System.Diagnostics.Debug.Assert(cell23.cellNoteDigitBitSet.GetPopCount() >= 2);
                 System.Diagnostics.Debug.Assert(cell24.cellNoteDigitBitSet.GetPopCount() >= 2);
 #endif
-                var block13 = SudokuBoardCellGeometry.GetBlock(cell13.cellIndex);
-                var block14 = SudokuBoardCellGeometry.GetBlock(cell14.cellIndex);
-                var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
-                var block24 = SudokuBoardCellGeometry.GetBlock(cell24.cellIndex);
-                var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
-                var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
-                var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
-                var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block13);
-                var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
-                var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
-                var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block24);
-                var rowHouseMask = rowHouseMask1 | rowHouseMask2;
-                var columnHouseMask = columnHouseMask3 | columnHouseMask4;
-                var rectangleCellIndexBitSet = rowHouseMask & columnHouseMask;
-                var linkHouseMask = rowHouseMask | columnHouseMask;
-                var blockHouseMask =
-                    (blockHouseMask13 & blockHouseMask14)
-                    | (blockHouseMask23 & blockHouseMask24)
-                    | (blockHouseMask13 & blockHouseMask23)
-                    | (blockHouseMask14 & blockHouseMask24);
                 for (var scanningLockedRectangleDigit = cell13.cellNoteDigitBitSet; scanningLockedRectangleDigit != SudokuBoardCellDigitBitSet.None;)
                 {
                     var lockedRectangleDigit = scanningLockedRectangleDigit.GetOneCellDigit();
                     var excludableRectangleDigit = (cell13.cellNoteDigitBitSet & ~lockedRectangleDigit.ToCellDigitBitSet()).AsSingleCellDigit();
                     var lockedRectangleDigitCellBitSet = ws.GetUndeterminedCellIndexBitSet(lockedRectangleDigit);
 
+                    var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
+                    var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
                     if (cell14.cellNoteDigitBitSet.GetPopCount() == 2 && (lockedRectangleDigitCellBitSet & rowHouseMask2).GetPopCount() == 2)
                     {
                         // 1) row1 の column3, column4 との交点のセル (cell13, cell14) の数字の候補には追加の数字はなく、かつ
@@ -99,14 +80,29 @@ namespace Game.SudokuSolver.Operations.HardClass
                         // ※ 厳密には cell23 と cell24 が同一ブロックにある場合にそのブロック上で数字 lockedRectangleDigit を候補に持つセルが cell23 と cell24 のみである場合に excludableRectangleDigit を排除することもできるが、
                         //    その条件判断を省略してもより発見が容易な他の手法 (ボックスライン・リダクション) によって row2 上のユニーク・レクタングル タイプ4に帰結し結論も同じであるので、本実装ではブロックハウスでのチェックは行わない。
 
+                        var block13 = SudokuBoardCellGeometry.GetBlock(cell13.cellIndex);
+                        var block14 = SudokuBoardCellGeometry.GetBlock(cell14.cellIndex);
+                        var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
+                        var block24 = SudokuBoardCellGeometry.GetBlock(cell24.cellIndex);
+                        var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
+                        var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
+                        var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block13);
+                        var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
+                        var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
+                        var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block24);
+                        var rowHouseMask = rowHouseMask1 | rowHouseMask2;
+                        var columnHouseMask = columnHouseMask3 | columnHouseMask4;
                         yield return
                             GetOperationObject(
                                 lockedRectangleDigit,
                                 excludableRectangleDigit,
-                                rectangleCellIndexBitSet,
+                                rowHouseMask & columnHouseMask,
                                 rowHouseMask2,
-                                linkHouseMask,
-                                blockHouseMask,
+                                rowHouseMask | columnHouseMask,
+                                (blockHouseMask13 & blockHouseMask14)
+                                    | (blockHouseMask23 & blockHouseMask24)
+                                    | (blockHouseMask13 & blockHouseMask23)
+                                    | (blockHouseMask14 & blockHouseMask24),
                                 (row2.ToHouseName(), row2 - SudokuBoardCellRow.One),
                                 (row1.ToHouseName(), row1 - SudokuBoardCellRow.One),
                                 (column3.ToHouseName(), column3 - SudokuBoardCellColumn.One),
@@ -122,14 +118,29 @@ namespace Game.SudokuSolver.Operations.HardClass
                         // ※ 厳密には cell14 と cell24 が同一ブロックにある場合にそのブロック上で数字 lockedRectangleDigit を候補に持つセルが cell13 と cell24 のみである場合に excludableRectangleDigit を排除することもできるが、
                         //    その条件判断を省略してもより発見が容易な他の手法 (ボックスライン・リダクション) によって column4 上のユニーク・レクタングル タイプ4に帰結し結論も同じであるので、本実装ではブロックハウスでのチェックは行わない。
 
+                        var block13 = SudokuBoardCellGeometry.GetBlock(cell13.cellIndex);
+                        var block14 = SudokuBoardCellGeometry.GetBlock(cell14.cellIndex);
+                        var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
+                        var block24 = SudokuBoardCellGeometry.GetBlock(cell24.cellIndex);
+                        var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
+                        var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
+                        var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block13);
+                        var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
+                        var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
+                        var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block24);
+                        var rowHouseMask = rowHouseMask1 | rowHouseMask2;
+                        var columnHouseMask = columnHouseMask3 | columnHouseMask4;
                         yield return
                             GetOperationObject(
                                 lockedRectangleDigit,
                                 excludableRectangleDigit,
-                                rectangleCellIndexBitSet,
+                                rowHouseMask & columnHouseMask,
                                 columnHouseMask4,
-                                linkHouseMask,
-                                blockHouseMask,
+                                rowHouseMask | columnHouseMask,
+                                (blockHouseMask13 & blockHouseMask14)
+                                    | (blockHouseMask23 & blockHouseMask24)
+                                    | (blockHouseMask13 & blockHouseMask23)
+                                    | (blockHouseMask14 & blockHouseMask24),
                                 (column4.ToHouseName(), column4 - SudokuBoardCellColumn.One),
                                 (column3.ToHouseName(), column3 - SudokuBoardCellColumn.One),
                                 (row1.ToHouseName(), row1 - SudokuBoardCellRow.One),

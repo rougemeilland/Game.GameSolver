@@ -168,6 +168,11 @@
         /// </summary>
         UniqueRectangleTypeThree,
 
+        /// <summary>
+        /// Unique Rectangle Type 5
+        /// </summary>
+        UniqueRectangleTypeFive,
+
         #endregion
 
         #region InsaneClass
