@@ -299,8 +299,9 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.FinnedSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.EmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.UniqueRectangleTypeThree => UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.UniqueRectangleTypeFive => UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.UniqueRectangleTypeThree => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.UniqueRectangleTypeFive => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.UniqueRectangleTypeSix => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.EnumerateMatchedPatterns(workspace),
                         _ => [],
                     })
@@ -403,6 +404,7 @@ namespace Game.SudokuSolver
                 .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
