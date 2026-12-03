@@ -85,6 +85,11 @@
         TwoStringKite,
 
         /// <summary>
+        /// Unique Rectangle Type 4
+        /// </summary>
+        UniqueRectangleTypeFour,
+
+        /// <summary>
         /// Unique Rectangle Type 1
         /// </summary>
         UniqueRectangleTypeOne,
@@ -93,11 +98,6 @@
         /// Unique Rectangle Type 2
         /// </summary>
         UniqueRectangleTypeTwo,
-
-        /// <summary>
-        /// Unique Rectangle Type 4
-        /// </summary>
-        UniqueRectangleTypeFour,
 
         /// <summary>
         /// X-Wing
@@ -109,9 +109,39 @@
         #region ExtremeClass
 
         /// <summary>
+        /// Dual Empty Rectangle
+        /// </summary>
+        DualEmptyRectangle,
+
+        /// <summary>
+        /// Empty Rectangle
+        /// </summary>
+        EmptyRectangle,
+
+        /// <summary>
+        /// Finned Jellyfish
+        /// </summary>
+        FinnedJellyfish,
+
+        /// <summary>
+        /// Finned Swordfish
+        /// </summary>
+        FinnedSwordfish,
+
+        /// <summary>
+        /// Finned X-Wing
+        /// </summary>
+        FinnedXWing,
+
+        /// <summary>
         /// Hidden Quad
         /// </summary>
         HiddenQuad,
+
+        /// <summary>
+        /// Hidden Rectangle
+        /// </summary>
+        HiddenRectangle,
 
         /// <summary>
         /// Hidden Triple
@@ -124,49 +154,19 @@
         Jellyfish,
 
         /// <summary>
-        /// Finned X-Wing
+        /// Sashimi Jellyfish
         /// </summary>
-        FinnedXWing,
-
-        /// <summary>
-        /// Sashimi X-Wing
-        /// </summary>
-        SashimiXWing = FinnedXWing,
-
-        /// <summary>
-        /// Finned Swordfish
-        /// </summary>
-        FinnedSwordfish,
+        SashimiJellyfish,
 
         /// <summary>
         /// Sashimi Swordfish
         /// </summary>
-        SashimiSwordfish = FinnedSwordfish,
+        SashimiSwordfish,
 
         /// <summary>
-        /// Finned Jellyfish
+        /// Sashimi X-Wing
         /// </summary>
-        FinnedJellyfish,
-
-        /// <summary>
-        /// Sashimi Jellyfish
-        /// </summary>
-        SashimiJellyfish = FinnedJellyfish,
-
-        /// <summary>
-        /// Empty Rectangle
-        /// </summary>
-        EmptyRectangle,
-
-        /// <summary>
-        /// Dual Empty Rectangle
-        /// </summary>
-        DualEmptyRectangle = EmptyRectangle,
-
-        /// <summary>
-        /// Unique Rectangle Type 3
-        /// </summary>
-        UniqueRectangleTypeThree,
+        SashimiXWing,
 
         /// <summary>
         /// Unique Rectangle Type 5
@@ -177,6 +177,11 @@
         /// Unique Rectangle Type 6
         /// </summary>
         UniqueRectangleTypeSix,
+
+        /// <summary>
+        /// Unique Rectangle Type 3
+        /// </summary>
+        UniqueRectangleTypeThree,
 
         #endregion
 

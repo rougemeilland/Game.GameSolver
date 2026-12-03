@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeSix2();
+            => CreateModelForTest_HiddenRectangle1();
 
         #region Generic Example
 
@@ -1450,6 +1450,24 @@ namespace Game.SudokuSolver.GUI.Models
                     "923685417" +
                     "768914235"),
                  SudokuBoardOperationType.UniqueRectangleTypeSix);
+
+        #endregion
+
+        #region Hidden Rectangle
+
+        private static SudokuGameBoard CreateModelForTest_HiddenRectangle1()
+            => new(
+                CreateBoardDigits(
+                    "184725009" +
+                    "356498001" +
+                    "972613854" +
+                    "017539408" +
+                    "439862517" +
+                    "508174093" +
+                    "005040082" +
+                    "041080005" +
+                    "803050046"),
+                 SudokuBoardOperationType.HiddenRectangle);
 
         #endregion
 

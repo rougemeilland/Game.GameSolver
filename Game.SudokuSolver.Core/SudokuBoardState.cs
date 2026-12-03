@@ -276,33 +276,46 @@ namespace Game.SudokuSolver
                 operation =
                     (_highPriorityOperation switch
                     {
+                        #region BeginnerClass
                         SudokuBoardOperationType.FullHouse => FullHouseOperation.EnumerateMatchedPatterns(workspace),
+                        #endregion
+                        #region EasyClass
                         SudokuBoardOperationType.HiddenSingle => HiddenSingleOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.NakedSingle => NakedSingleOperation.EnumerateMatchedPatterns(workspace),
+                        #endregion
+                        #region MediumClass
                         SudokuBoardOperationType.BoxLineReduction => BoxLineReductionOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.NakedPair => NakedPairOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.NakedTriple => NakedTripleOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Pointing => PointingOperation.EnumerateMatchedPatterns(workspace),
+                        #endregion
+                        #region HardClass
                         SudokuBoardOperationType.HiddenPair => HiddenPairOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.NakedQuad => NakedQuadOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Skyscraper => SkyscraperOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Swordfish => SwordfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.TwoStringKite => TwoStringKiteOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.UniqueRectangleTypeFour => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeTwo => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace) : [],
-                        SudokuBoardOperationType.UniqueRectangleTypeFour => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
+                        #endregion
+                        #region ExtremeClass
+                        SudokuBoardOperationType.EmptyRectangle or SudokuBoardOperationType.DualEmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedJellyfish or SudokuBoardOperationType.SashimiJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedSwordfish or SudokuBoardOperationType.SashimiSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.FinnedXWing or SudokuBoardOperationType.SashimiXWing => FinnedXWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenQuad => HiddenQuadOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.HiddenRectangle => !doNotUseMethodsAssumingUniqueSolution ? HiddenRectangleOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.HiddenTriple => HiddenTripleOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Jellyfish => JellyfishOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.FinnedXWing => FinnedXWingOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.FinnedSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.FinnedJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.EmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
-                        SudokuBoardOperationType.UniqueRectangleTypeThree => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeFive => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeSix => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.UniqueRectangleTypeThree => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace) : [],
+                        #endregion
+                        #region InsaneClass
                         SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.EnumerateMatchedPatterns(workspace),
+                        #endregion
                         _ => [],
                     })
                 .MaxBy(operation => operation.ExcludedCellNotes.Length);
@@ -332,8 +345,8 @@ namespace Game.SudokuSolver
             #region EasyClass
 
             operation =
-                NakedSingleOperation.EnumerateMatchedPatterns(workspace)
-                .Concat(HiddenSingleOperation.EnumerateMatchedPatterns(workspace))
+                HiddenSingleOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(NakedSingleOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -350,10 +363,10 @@ namespace Game.SudokuSolver
             #region MediumClass
 
             operation =
-                PointingOperation.EnumerateMatchedPatterns(workspace)
-                .Concat(BoxLineReductionOperation.EnumerateMatchedPatterns(workspace))
+                BoxLineReductionOperation.EnumerateMatchedPatterns(workspace)
                 .Concat(NakedPairOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(NakedTripleOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(PointingOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -370,15 +383,15 @@ namespace Game.SudokuSolver
             #region HardClass
 
             operation =
-                NakedQuadOperation.EnumerateMatchedPatterns(workspace)
-                .Concat(HiddenPairOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(XWingOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(SwordfishOperation.EnumerateMatchedPatterns(workspace))
+                HiddenPairOperation.EnumerateMatchedPatterns(workspace)
+                .Concat(NakedQuadOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(SkyscraperOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(SwordfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(TwoStringKiteOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace))
-                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFourOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(XWingOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -395,16 +408,17 @@ namespace Game.SudokuSolver
             #region ExtremeClass
 
             operation =
-                HiddenTripleOperation.EnumerateMatchedPatterns(workspace)
-                .Concat(HiddenQuadOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(JellyfishOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(FinnedXWingOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
+                EmptyRectangleOperation.EnumerateMatchedPatterns(workspace)
                 .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
-                .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
-                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(FinnedXWingOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(HiddenQuadOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, HiddenRectangleOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(HiddenTripleOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(JellyfishOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace))
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {

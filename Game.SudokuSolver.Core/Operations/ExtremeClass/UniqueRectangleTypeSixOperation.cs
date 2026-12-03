@@ -37,7 +37,6 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// </returns>
         public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {
-
             // 【論拠】
             // ある盤面上で、以下の条件が成立する状況が存在するとする。
             // 1) 盤面に唯一解の存在が保証されており、かつ
@@ -84,7 +83,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                         var lineHouseMask = rowHouseMask | columnHouseMask;
                         if ((lockedRectangleDigitCellBitSet & lineHouseMask).GetPopCount() == 4)
                         {
-                            // row1, row2, column3, column4 の四つの何れかのハウスにおいて、lockedRectangleDigit を数字の候補として含むセルが 合計 4 個しかない。
+                            // row1, row2, column3, column4 の四つの何れかのハウスにおいて、lockedRectangleDigit を数字の候補として含むセルが合計 4 個しかない。
                             // => ユニーク・レクタングル タイプ6 が成立している。
                             // => cell14 と cell23 の数字の候補から lockedRectangleDigit を排除可能である。
 
@@ -96,8 +95,10 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 GetOperationObject(
                                     lockedRectangleDigit,
                                     (cell13.cellNoteDigitBitSet & ~lockedRectangleDigit.ToCellDigitBitSet()).AsSingleCellDigit(),
-                                    rowHouseMask & columnHouseMask,
-                                    cell14.cellIndex.ToCellIndexBitSet() | cell23.cellIndex.ToCellIndexBitSet(),
+                                    cell13.cellIndex,
+                                    cell24.cellIndex,
+                                    cell14.cellIndex,
+                                    cell23.cellIndex,
                                     rowHouseMask | columnHouseMask,
                                     (blockHouseMask13 & blockHouseMask14)
                                         | (blockHouseMask23 & blockHouseMask24)
@@ -117,42 +118,57 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             static SudokuBoardOperation GetOperationObject(
                 SudokuBoardCellDigit lockedRectangleDigit,
                 SudokuBoardCellDigit anotherRectangleDigit,
-                UInt128 rectangleCellIndexBitSet,
-                UInt128 additionalDigitCellRectangleCellIndexBitSet,
+                SudokuBoardCellIndex noAdditionalDigitCellRectangleCellIndex13,
+                SudokuBoardCellIndex noAdditionalDigitCellRectangleCellIndex24,
+                SudokuBoardCellIndex additionalDigitCellRectangleCellIndex14,
+                SudokuBoardCellIndex additionalDigitCellRectangleCellIndex23,
                 UInt128 linkHouseMask,
                 UInt128 blockHouseMask,
-                (string houseName, int order) baseLine1,
-                (string houseName, int order) baseLine2,
-                (string houseName, int order) coverLine1,
-                (string houseName, int order) coverLine2)
+                (string houseName, int order) rowHouse1,
+                (string houseName, int order) rowHouse2,
+                (string houseName, int order) columnHouse3,
+                (string houseName, int order) columnHouse4)
             {
+                var noAdditionalDigitCellRectangleCellIndexBitSet =
+                    noAdditionalDigitCellRectangleCellIndex13.ToCellIndexBitSet()
+                    | noAdditionalDigitCellRectangleCellIndex24.ToCellIndexBitSet();
+                var additionalDigitCellRectangleCellIndexBitSet =
+                    additionalDigitCellRectangleCellIndex14.ToCellIndexBitSet()
+                    | additionalDigitCellRectangleCellIndex23.ToCellIndexBitSet();
+                var rectangleCellIndexBitSet =
+                    noAdditionalDigitCellRectangleCellIndexBitSet
+                    | additionalDigitCellRectangleCellIndexBitSet;
                 return
                     new UniqueRectangleTypeSixOperation(
                         additionalDigitCellRectangleCellIndexBitSet.EnumerateAsCellNotes(lockedRectangleDigit),
                         rectangleCellIndexBitSet.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType1)
                             .Concat((linkHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType2))
                             .Concat((blockHouseMask & ~linkHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
-                        (rectangleCellIndexBitSet & ~additionalDigitCellRectangleCellIndexBitSet).EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
+                        noAdditionalDigitCellRectangleCellIndexBitSet.EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
                             .Concat(rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(anotherRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType2)),
                         GetDescriptionBuilder(
                             lockedRectangleDigit,
                             anotherRectangleDigit,
-                            rectangleCellIndexBitSet,
-                            additionalDigitCellRectangleCellIndexBitSet,
-                            baseLine1,
-                            baseLine2,
-                            coverLine1,
-                            coverLine2));
+                            noAdditionalDigitCellRectangleCellIndex13,
+                            noAdditionalDigitCellRectangleCellIndex24,
+                            additionalDigitCellRectangleCellIndex14,
+                            additionalDigitCellRectangleCellIndex23,
+                            rowHouse1,
+                            rowHouse2,
+                            columnHouse3,
+                            columnHouse4));
 
                 static Func<string> GetDescriptionBuilder(
                     SudokuBoardCellDigit lockedRectangleDigit,
                     SudokuBoardCellDigit anotherRectangleDigit,
-                    UInt128 rectangleCellIndexBitSet,
-                    UInt128 additionalDigitCellRectangleCellIndexBitSet,
-                    (string houseName, int order) baseLine1,
-                    (string houseName, int order) baseLine2,
-                    (string houseName, int order) coverLine1,
-                    (string houseName, int order) coverLine2)
+                    SudokuBoardCellIndex noAdditionalDigitCellRectangleCellIndex13,
+                    SudokuBoardCellIndex noAdditionalDigitCellRectangleCellIndex24,
+                    SudokuBoardCellIndex additionalDigitCellRectangleCellIndex14,
+                    SudokuBoardCellIndex additionalDigitCellRectangleCellIndex23,
+                    (string houseName, int order) rowHouse1,
+                    (string houseName, int order) rowHouse2,
+                    (string houseName, int order) columnHouse3,
+                    (string houseName, int order) columnHouse4)
                 {
                     return
                         () =>
@@ -167,45 +183,58 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     .Select(digit => digit.ToCellDigitText()));
                             var lockedRectangleDigitText = lockedRectangleDigit.ToCellDigitText();
                             var anotherRectangleDigitText = anotherRectangleDigit.ToCellDigitText();
-                            var additionalDigitCellRectangleCellPositionsText = string.Join(", ", additionalDigitCellRectangleCellIndexBitSet.EnumerateAsCellPositionTexts());
-                            var noAdditionalDigitCellRectangleCellPositionsText = string.Join(", ", (rectangleCellIndexBitSet & ~additionalDigitCellRectangleCellIndexBitSet).EnumerateAsCellPositionTexts());
-                            var (additionalDigitCellRectangleCellIndex1, additionalDigitCellRectangleCellIndex2) = additionalDigitCellRectangleCellIndexBitSet.SplitAsPairCellIndexes();
-                            var additionalDigitCellRectangleCellPositionText1 = additionalDigitCellRectangleCellIndex1.ToFriendlyString();
-                            var additionalDigitCellRectangleCellPositionText2 = additionalDigitCellRectangleCellIndex2.ToFriendlyString();
-                            var baseLineHouseNamesText =
+                            var additionalDigitCellRectangleCellPositionsText =
+                                string.Join(
+                                    ", ",
+                                    Enumerable.Empty<SudokuBoardCellIndex>()
+                                    .Append(additionalDigitCellRectangleCellIndex14)
+                                    .Append(additionalDigitCellRectangleCellIndex23)
+                                    .OrderBy(cellIndex => cellIndex)
+                                    .Select(cellIndex => cellIndex.ToFriendlyString()));
+                            var noAdditionalDigitCellRectangleCellPositionsText =
+                                string.Join(
+                                    ", ",
+                                    Enumerable.Empty<SudokuBoardCellIndex>()
+                                    .Append(noAdditionalDigitCellRectangleCellIndex13)
+                                    .Append(noAdditionalDigitCellRectangleCellIndex24)
+                                    .OrderBy(cellIndex => cellIndex)
+                                    .Select(cellIndex => cellIndex.ToFriendlyString()));
+                            var additionalDigitCellRectangleCellPositionText14 = additionalDigitCellRectangleCellIndex14.ToFriendlyString();
+                            var additionalDigitCellRectangleCellPositionText23 = additionalDigitCellRectangleCellIndex23.ToFriendlyString();
+                            var rowHouseNamesText =
                                 string.Join(
                                     ", ",
                                     Enumerable.Empty<(string houseName, int order)>()
-                                    .Append(baseLine1)
-                                    .Append(baseLine2)
+                                    .Append(rowHouse1)
+                                    .Append(rowHouse2)
                                     .OrderBy(item => item.order)
                                     .Select(item => item.houseName));
-                            var coverLineHouseNamesText =
+                            var columnHouseNamesText =
                                 string.Join(
                                     ", ",
                                     Enumerable.Empty<(string houseName, int order)>()
-                                    .Append(coverLine1)
-                                    .Append(coverLine2)
+                                    .Append(columnHouse3)
+                                    .Append(columnHouse4)
                                     .OrderBy(item => item.order)
                                     .Select(item => item.houseName));
                             return
                                 $"これは、解が一つしかない数独の盤面でのみ利用できる手法です。\n" +
                                 $"\n" +
                                 $"以下の条件が成立しているので、ユニーク・レクタングル タイプ6が成立しています。\n" +
-                                $"1) {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点の四つのマスのうち {additionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補に {rectangleDigitsText} 以外の数字が一つ以上含まれていており、かつ\n" +
-                                $"2) {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点の四つのマスのうち {additionalDigitCellRectangleCellPositionsText} 以外の二つのマスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
-                                $"3) {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっており、かつ\n" +
-                                $"4) {baseLineHouseNamesText}, {coverLineHouseNamesText} の何れにおいても {lockedRectangleDigitText} を数字の候補に持つマスは {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点の四つのマスの何れかのみである。\n" +
+                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち {additionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補に {rectangleDigitsText} 以外の数字が一つ以上含まれていており、かつ\n" +
+                                $"2) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち {noAdditionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
+                                $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっており、かつ\n" +
+                                $"4) {rowHouseNamesText}, {columnHouseNamesText} の何れにおいても {lockedRectangleDigitText} を数字の候補に持つマスは {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスの何れかのみである。\n" +
                                 $"\n" +
-                                $"ここで、「{additionalDigitCellRectangleCellPositionText1}のマスに {lockedRectangleDigitText} が入る」という仮定をしてみます。\n" +
+                                $"ここで、「{additionalDigitCellRectangleCellPositionText14}のマスに {lockedRectangleDigitText} が入る」という仮定をしてみます。\n" +
                                 $"すると同じ行または列にある {noAdditionalDigitCellRectangleCellPositionsText} のどちらのマスの数字も {lockedRectangleDigitText} ではあり得ないので {anotherRectangleDigitText} が入ります。\n" +
-                                $"その結果、{additionalDigitCellRectangleCellPositionText2}のマスが存在する行または列において {lockedRectangleDigitText} が入り得るマスが{additionalDigitCellRectangleCellPositionText2}だけになるので、" +
-                                $"{additionalDigitCellRectangleCellPositionText2}のマスには {lockedRectangleDigitText} が入ります。\n" +
+                                $"その結果、{rowHouse2.houseName}および{columnHouse3.houseName}で{lockedRectangleDigitText}が入り得るマスが{additionalDigitCellRectangleCellPositionText23}だけになるので、" +
+                                $"{additionalDigitCellRectangleCellPositionText23}には {lockedRectangleDigitText} が入ります。\n" +
                                 $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
-                                $"同様の論法で、「{additionalDigitCellRectangleCellPositionText2}のマスに {lockedRectangleDigitText} が入る」と仮定した場合でも" +
-                                $"{additionalDigitCellRectangleCellPositionText1}のマスに {lockedRectangleDigitText} が入ることになり、禁じ手パターンの配置となります。\n" +
+                                $"同様の論法で、「{additionalDigitCellRectangleCellPositionText23}のマスに {lockedRectangleDigitText} が入る」と仮定した場合でも" +
+                                $"{additionalDigitCellRectangleCellPositionText14}のマスに {lockedRectangleDigitText} が入ることになり、これもまた禁じ手パターンの配置となります。\n" +
                                 $"解が一つしかない数独の盤面ではこれらの状況はあってはならないので、" +
-                                $"「{additionalDigitCellRectangleCellPositionText1}のマスに {lockedRectangleDigitText} が入る」と「{additionalDigitCellRectangleCellPositionText2}のマスに {lockedRectangleDigitText} が入る」の" +
+                                $"「{additionalDigitCellRectangleCellPositionText14}のマスに {lockedRectangleDigitText} が入る」と「{additionalDigitCellRectangleCellPositionText23}のマスに {lockedRectangleDigitText} が入る」の" +
                                 $"どちらの仮定も誤っていることになります。\n" +
                                 $"\n" +
                                 $"したがって、{additionalDigitCellRectangleCellPositionsText}のどちらのマスにも {lockedRectangleDigitText} は入り得ないので、" +
