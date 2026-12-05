@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Buffers;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Game.SudokuSolver.Operations.InsaneClass
 {
@@ -203,7 +202,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// <returns>
         /// セルの位置を格納した配列とその実際の長さを示す <see cref="ReadOnlyMemory{T}"/> 値です。
         /// </returns>
-        private static ReadOnlyMemory<SudokuBoardCellIndex> ExtractKeyCells(SudokuBoardWorkspace ws, [ConstantExpected(Min = 4, Max = 13)] int maxCellNoteCount, UInt128 cellBitSet, Memory<SudokuBoardCellIndex> keyCellIIndexesBuffer)
+        private static ReadOnlyMemory<SudokuBoardCellIndex> ExtractKeyCells(SudokuBoardWorkspace ws, int maxCellNoteCount, UInt128 cellBitSet, Memory<SudokuBoardCellIndex> keyCellIIndexesBuffer)
         {
             var destinationBuffer = keyCellIIndexesBuffer.Span;
             var length = 0;

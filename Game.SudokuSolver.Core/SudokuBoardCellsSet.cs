@@ -107,13 +107,13 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定されたセルの数字が最初の盤面で確定されているかどうかを調べます。
+        /// 指定されたセルの数字が盤面の初期配置で確定されているかどうかを調べます。
         /// </summary>
         /// <param name="cellIndex">
         /// 指定されたセルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
         /// </param>
         /// <returns>
-        /// 指定されたセルの数字が最初の盤面で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
+        /// 指定されたセルの数字が盤面の初期配置で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)

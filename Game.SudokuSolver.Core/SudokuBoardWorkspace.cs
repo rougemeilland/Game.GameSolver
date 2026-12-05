@@ -104,6 +104,45 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
+        /// 指定されたセルの数字が盤面の初期配置で確定されているかどうかを調べます。
+        /// </summary>
+        /// <param name="cellIndex">
+        /// 指定されたセルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
+        /// </param>
+        /// <returns>
+        /// 指定されたセルの数字が盤面の初期配置で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)
+        {
+            var resut = (InitiallyDeterminedCellBitSet & cellIndex.ToCellIndexBitSet()) != 0;
+#if DEBUG
+            System.Diagnostics.Debug.Assert(resut == _cellsSource.IsInitiallyDetermined(cellIndex));
+#endif
+            return resut;
+        }
+
+        /// <summary>
+        /// 指定されたセルの数字が盤面の初期配置より後に確定されているかどうかを調べます。
+        /// </summary>
+        /// <param name="cellIndex">
+        /// 指定されたセルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
+        /// </param>
+        /// <returns>
+        /// 指定されたセルの数字が盤面の初期配置より後に確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public bool IsLaterDetermined(SudokuBoardCellIndex cellIndex)
+        {
+            var cellIndexBitSet = cellIndex.ToCellIndexBitSet();
+            var resut = (DeterminedCellBitSet & ~InitiallyDeterminedCellBitSet & cellIndexBitSet) != 0;
+#if DEBUG
+            System.Diagnostics.Debug.Assert(resut == (_cellsSource.IsDetermined(cellIndex) && !_cellsSource.IsInitiallyDetermined(cellIndex)));
+#endif
+            return resut;
+        }
+
+        /// <summary>
         /// 数字が確定している指定されたセルの数字を取得します。
         /// </summary>
         /// <param name="cellIndex">

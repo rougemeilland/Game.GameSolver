@@ -138,8 +138,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             .Concat((strongLinkRectangleHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType2))
                             .Concat((weakLinkRectangleHouseMask & ~strongLinkRectangleHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType3))
                             .Concat((blockHouseMask & ~weakLinkRectangleHouseMask & ~strongLinkRectangleHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
-                        (rectangleCellIndexBitSet & ~excludableRectangleCellIndex.ToCellIndexBitSet()).EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
-                            .Concat(rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(anotherRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType2)),
+                        rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
+                            .Concat((rectangleCellIndexBitSet & ~excludableRectangleCellIndex.ToCellIndexBitSet()).EnumerateAsCellNoteEffects(anotherRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType2)),
                         GetDescriptionBuilder(
                             lockedRectangleDigit,
                             anotherRectangleDigit,

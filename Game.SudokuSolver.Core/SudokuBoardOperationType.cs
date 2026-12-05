@@ -109,6 +109,11 @@
         #region ExtremeClass
 
         /// <summary>
+        /// Avoidable Rectangle Type 1
+        /// </summary>
+        AvoidableRectangleTypeOne,
+
+        /// <summary>
         /// Dual Empty Rectangle
         /// </summary>
         DualEmptyRectangle,

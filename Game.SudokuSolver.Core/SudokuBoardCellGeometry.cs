@@ -114,6 +114,26 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
+        /// 指定されたセルを矩形の角の一つに持ち得る全ての禁止パターン (Deadly Pattern) の対角のセルの位置のビット集合を取得します。
+        /// </summary>
+        /// <param name="cellIndex">
+        /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
+        /// </param>
+        /// <returns>
+        /// <paramref name="cellIndex"/> で指定されたセルを矩形の角の一つに持ち得る全ての禁止パターン (Deadly Pattern) の対角のセルの位置のビット集合を示す <see cref="UInt128"/> 値を返します。
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static UInt128 GetDeadlyPatternRectangleOppositeAngleCellBitMask(SudokuBoardCellIndex cellIndex)
+        {
+#if DEBUG
+            if (cellIndex is < SudokuBoardCellIndex.MinValue or > SudokuBoardCellIndex.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(cellIndex));
+#endif
+
+            return _deadlyPatternsRectangleOppositeAngleCellBitMasks[cellIndex - SudokuBoardCellIndex.FirstValue];
+        }
+
+        /// <summary>
         /// 指定されたセルが属するブロックハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="column">

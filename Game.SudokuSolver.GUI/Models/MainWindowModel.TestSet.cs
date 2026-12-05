@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_HiddenRectangle1();
+            => CreateModelForTest_UniqueRectangleTypeSix1();
 
         #region Generic Example
 
@@ -1468,6 +1468,74 @@ namespace Game.SudokuSolver.GUI.Models
                     "041080005" +
                     "803050046"),
                  SudokuBoardOperationType.HiddenRectangle);
+
+        private static SudokuGameBoard CreateModelForTest_HiddenRectangle2()
+            => new(
+                CreateBoardDigits(
+                    "352748169" +
+                    "146529387" +
+                    "789316524" +
+                    "815463972" +
+                    "427895631" +
+                    "693172000" +
+                    "500080203" +
+                    "230051700" +
+                    "900230000"),
+                 SudokuBoardOperationType.HiddenRectangle);
+
+        #endregion
+
+        #region Avoidable Rectangle Type 1
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeOne1_Rotated0()
+            => new(
+                CreateBoardDigits(
+                    "123746598" +
+                    "870012634" +
+                    "600830127" +
+                    "387251469" +
+                    "400697080" +
+                    "296483751" +
+                    "900020076" +
+                    "702060015" +
+                    "560070040",
+                    rotationCount: 0),
+                 SudokuBoardOperationType.AvoidableRectangleTypeOne,
+                 // 別の定石で 5行7列 の数字の候補 3 をあらかじめ消しておかないと Avoidable Rectangle Type 1 が適用されない。
+                 "573");
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeOne1_Rotated1()
+            => new(
+                CreateBoardDigits(
+                    "123746598" +
+                    "870012634" +
+                    "600830127" +
+                    "387251469" +
+                    "400697080" +
+                    "296483751" +
+                    "900020076" +
+                    "702060015" +
+                    "560070040",
+                    rotationCount: 1),
+                 SudokuBoardOperationType.AvoidableRectangleTypeOne,
+                 // 別の定石で 7行5列 の数字の候補 3 をあらかじめ消しておかないと Avoidable Rectangle Type 1 が適用されない。
+                 "753");
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeOne2()
+            => new(
+                CreateBoardDigits(
+                    "410050009" +
+                    "700024500" +
+                    "800016007" +
+                    "900243700" +
+                    "184579326" +
+                    "273681954" +
+                    "621030095" +
+                    "548192673" +
+                    "397065102"),
+                 SudokuBoardOperationType.AvoidableRectangleTypeOne,
+                 // 別の定石で 2行9列 の数字の候補 8 をあらかじめ消しておかないと Avoidable Rectangle Type 1 が適用されない。
+                 "298");
 
         #endregion
 

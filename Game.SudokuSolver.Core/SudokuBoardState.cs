@@ -301,6 +301,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.XWing => XWingOperation.EnumerateMatchedPatterns(workspace),
                         #endregion
                         #region ExtremeClass
+                        SudokuBoardOperationType.AvoidableRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? AvoidableRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.EmptyRectangle or SudokuBoardOperationType.DualEmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedJellyfish or SudokuBoardOperationType.SashimiJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedSwordfish or SudokuBoardOperationType.SashimiSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
@@ -408,7 +409,9 @@ namespace Game.SudokuSolver
             #region ExtremeClass
 
             operation =
-                EmptyRectangleOperation.EnumerateMatchedPatterns(workspace)
+                Enumerable.Empty<SudokuBoardOperation>()
+                .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, AvoidableRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedXWingOperation.EnumerateMatchedPatterns(workspace))

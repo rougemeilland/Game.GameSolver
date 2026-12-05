@@ -425,6 +425,37 @@ namespace SourceGenerator
 
                     sourceWriter.WriteLine();
 
+                    #region _deadlyPatternRectangleOppositeAngleCellBitSets
+                    {
+                        sourceWriter.WriteLine("        /// <summary>");
+                        sourceWriter.WriteLine("        /// あるセルを矩形の角の一つとして持ち得る全ての禁止パターン (Deadly Pattern ) の対角の候補のセルの位置のビット集合のテーブル。添え字はセルの位置を示す 0から 80 までの整数。");
+                        sourceWriter.WriteLine("        /// </summary>");
+                        sourceWriter.WriteLine("        private static readonly UInt128[] _deadlyPatternsRectangleOppositeAngleCellBitMasks =");
+                        sourceWriter.WriteLine("        [");
+                        var source =
+                            EnumerateDetailOfCellGeometry()
+                            .Select(item => (cellIndex13: item.cellIndex, row1: item.row, column3: item.column, block13: item.block))
+                            .SelectMany(item13 => EnumerateDetailOfCellGeometry().Where(item24 => item24.column != item13.column3 && item24.row != item13.row1 && item24.block != item13.block13), (item13, item24) => (item13.row1, row2: item24.row, item13.column3, column4: item24.column, item13.cellIndex13, cellIndex24: item24.cellIndex, item13.block13))
+                            .SelectMany(item => EnumerateDetailOfCellGeometry().Where(item14 => item14.row == item.row1 && item14.column == item.column4), (item, item14) => (item.row2, item.column3, item.cellIndex13, item.cellIndex24, item.block13, block14: item14.block))
+                            .SelectMany(item => EnumerateDetailOfCellGeometry().Where(item23 => item23.row == item.row2 && item23.column == item.column3), (item, item23) => (item.cellIndex13, item.cellIndex24, item.block13, item.block14, block23: item23.block))
+                            .Where(item => item.block13 == item.block14 || item.block13 == item.block23)
+                            .Select(item => (item.cellIndex13, item.cellIndex24))
+                            .GroupBy(item => item.cellIndex13)
+                            .Select(g => (cellIndex13: g.Key, cellIndexBitSet24: g.Aggregate(UInt128.Zero, (value, item) => value | (UInt128.One << item.cellIndex24))))
+                            .OrderBy(item => item.cellIndex13)
+                            .Select(item => item.cellIndexBitSet24)
+                            .ToArray();
+                        if (source.Length != 81)
+                            throw new ApplicationException();
+                        for (var index1 = 0; index1 < source.Length; index1 += 9)
+                            sourceWriter.WriteLine($"            {string.Join(", ", Enumerable.Range(0, 9).Select(index2 => FormatUInt128Constant(source[index1 + index2])))},");
+
+                        sourceWriter.WriteLine("        ];");
+                    }
+                    #endregion
+
+                    sourceWriter.WriteLine();
+
                     #region _cellIndexByRowColumn
                     {
                         sourceWriter.WriteLine("        /// <summary>");
