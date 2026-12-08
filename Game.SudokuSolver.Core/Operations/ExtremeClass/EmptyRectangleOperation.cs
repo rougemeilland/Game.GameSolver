@@ -308,8 +308,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"数字 {digitText} に着目します。\n" +
                                 $"以下の条件が成立しているので、エンプティ・レクタングルが成立しています。\n" +
                                 $"1) {blockHouseName}で数字の候補 {digitText} があるマスは{bridgeLineBetweenStrongLinkLineAndBlockHouseName}または{bridgeLineBetweenExcludableCellAndAndBlockHouseName}に収まっており、かつ\n" +
-                                $"2) {strongLinkedLineOutsideBlockHouseName}には数字の候補に {digitText} を含むマスが{bridgeLineBetweenStrongLinkLineAndBlockHouseName}との交差点を含めてちょうど二つだけあり、かつ\n" +
-                                $"3) {weakLinkedLineOutsideBlockHouseName}で少なくとも{bridgeLineBetweenExcludableCellAndAndBlockHouseName}との交差点と{strongLinkedLineOutsideBlockHouseName}との交差点の二つのマスの数字の候補に {digitText} を含む。\n" +
+                                $"2) {strongLinkedLineOutsideBlockHouseName}には数字の候補に {digitText} が存在するマスが{bridgeLineBetweenStrongLinkLineAndBlockHouseName}との交差点を含めてちょうど二つだけあり、かつ\n" +
+                                $"3) {weakLinkedLineOutsideBlockHouseName}で少なくとも{bridgeLineBetweenExcludableCellAndAndBlockHouseName}との交差点と{strongLinkedLineOutsideBlockHouseName}との交差点の二つのマスの数字の候補に {digitText} が存在する。\n" +
                                 $"\n" +
                                 $"まず、「{strongLinkedLineCellPositionText2}のマスの数字が {digitText} であるかどうか」の仮定をしてみます。\n" +
                                 $"a) {strongLinkedLineCellPositionText2}のマスの数字が {digitText} である場合、" +
@@ -387,8 +387,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"数字 {digitText} に着目します。\n" +
                                 $"以下の条件が成立しているので、二重エンプティ・レクタングルが成立しています。\n" +
                                 $"1) {blockHouseName}で数字の候補 {digitText} があるマスは{columnHouseName}または{rowHouseName}に収まっており、かつ\n" +
-                                $"2) {anotherRowHouseName}には数字の候補に {digitText} を含むマスが{columnHouseName}との交差点を含めてちょうど二つだけあり、かつ\n" +
-                                $"3) {anotherColumnHouseName}で数字の候補に {digitText} を含むマスは{rowHouseName}との交差点と{anotherRowHouseName}との交差点の二つのみである。\n" +
+                                $"2) {anotherRowHouseName}で数字の候補に {digitText} が存在するマスは{columnHouseName}との交差点を含めてちょうど二つだけあり、かつ\n" +
+                                $"3) {anotherColumnHouseName}で数字の候補に {digitText} が存在するマスは{rowHouseName}との交差点と{anotherRowHouseName}との交差点の二つのみである。\n" +
                                 $"\n" +
                                 $"仮に、「{intersectedCellPositionText3}のマスに {digitText} が入らない」と仮定します。\n" +
                                 $"{anotherRowHouseName}で{intersectedCellPositionText3}のマスの他に {digitText} が入り得るのは{intersectedCellPositionText2}のマスだけなので、" +

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -31,7 +32,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックのビット集合を示す <see cref="SudokuBoardCellBlockBitSet"/> 値を返します。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellBlockBitSet ToCellBlockBitSet(this SudokuBoardCellBlock block)
         {
@@ -52,6 +53,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックを示す <see cref="string"/> オブジェクトを返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static string ToFriendlyString(this SudokuBoardCellBlock block)
         {
@@ -71,6 +73,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックのハウス名を示す <see cref="string"/> オブジェクトを返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static string ToHouseName(this SudokuBoardCellBlock block)
         {

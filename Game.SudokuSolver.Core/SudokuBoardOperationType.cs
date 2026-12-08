@@ -114,6 +114,11 @@
         AvoidableRectangleTypeOne,
 
         /// <summary>
+        /// Avoidable Rectangle Type 2
+        /// </summary>
+        AvoidableRectangleTypeTwo,
+
+        /// <summary>
         /// Dual Empty Rectangle
         /// </summary>
         DualEmptyRectangle,

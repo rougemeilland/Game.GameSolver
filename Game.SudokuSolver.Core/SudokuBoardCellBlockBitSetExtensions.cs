@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -25,6 +26,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素が一つだけであるならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
@@ -46,6 +48,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合に含まれる要素の数を示す <see cref="ushort"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
@@ -67,6 +70,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックを示す <see cref="SudokuBoardCellBlock"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellBlock GetOneCellBlock(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
@@ -93,6 +97,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellDigit"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellBlock AsSingleCellBlock(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
@@ -117,6 +122,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static UInt128 ToCellIndexBitSet(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
@@ -154,6 +160,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックを示す <see cref="SudokuBoardCellBlock"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellBlock> EnumerateAsCellColumns(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
 #if DEBUG
@@ -178,6 +185,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのブロックの視覚的にわかりやすい文字列を示す <see cref="string"/> オブジェクトのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> EnumerateAsBlockTexts(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
 #if DEBUG
@@ -205,6 +213,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 実際にセルのブロック <see cref="SudokuBoardCellBlock"/> が格納されたメモリを示す <see cref="Span{T}"/> 値です。
         /// </returns>
+        [Pure]
         internal static Span<SudokuBoardCellBlock> EnumerateAsCellBlocks(this SudokuBoardCellBlockBitSet cellBlockBitSet, Span<SudokuBoardCellBlock> cellBlockBuffer)
         {
 #if DEBUG

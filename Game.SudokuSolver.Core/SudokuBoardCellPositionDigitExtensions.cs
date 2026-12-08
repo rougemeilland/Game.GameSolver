@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 
 namespace Game.SudokuSolver
 {
@@ -16,6 +17,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補と背景表示効果のペアのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> ToCellNoteEffects(this IEnumerable<SudokuBoardCellPositionDigit> cellNotes, SudokuBoardCellNoteEffect effect)
         {
             foreach (var cellNote in cellNotes)

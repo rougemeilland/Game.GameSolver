@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -96,6 +97,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルの数字が確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsDetermined(SudokuBoardCellIndex cellIndex)
         {
@@ -115,6 +117,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルの数字が盤面の初期配置で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)
         {
@@ -134,6 +137,7 @@ namespace Game.SudokuSolver
         /// <value>
         /// 指定されたセルの値を示す <see cref="SudokuBoardCellDigit"/> 値を返します。
         /// </value>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public SudokuBoardCellDigit GetDeterminedCellDigit(SudokuBoardCellIndex cellIndex)
         {
@@ -154,6 +158,7 @@ namespace Game.SudokuSolver
         /// <value>
         /// 指定されたセルの数字の候補の集合をを示す <see cref="SudokuBoardCellDigitBitSet"/> 値を返します。
         /// </value>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public SudokuBoardCellDigitBitSet GetCellNoteDigitBitSet(SudokuBoardCellIndex cellIndex)
         {
@@ -171,6 +176,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 数字の候補が存在しないセルの位置のビット集合である <see cref="UInt128"/> 値を返します。
         /// </returns>
+        [Pure]
         public UInt128 GetNoNoteCellIndexBitSet()
         {
             var result = UInt128.Zero;
@@ -204,6 +210,7 @@ namespace Game.SudokuSolver
         /// </list>
         /// </para>
         /// </remarks>
+        [Pure]
         public bool CanCetermineCell(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit cellDigit)
         {
 #if DEBUG
@@ -323,7 +330,8 @@ namespace Game.SudokuSolver
         /// 配列中の有効なビットの長さは 810 ビット (10 * 81) です。
         /// これを <see cref="uint"/> にパックするため、パック先の配列のサイズは 26 で、最後の要素は 22 ビットだけ余ります。
         /// </remarks>
-        public uint[] Pack()
+        [Pure]
+        internal uint[] Pack()
         {
             var packedData = PackCore(_cells);
 
@@ -339,7 +347,8 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 複製された <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </returns>
-        public SudokuBoardCellsSet Clone() => new(_initialDigitsBitSet, _cells);
+        [Pure]
+        internal SudokuBoardCellsSet Clone() => new(_initialDigitsBitSet, _cells);
 
         private bool DetermineCellCore(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit digit)
         {

@@ -74,23 +74,13 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     {
                         var lockedRectangleDigit = scanningLockedRectangleDigit.GetOneCellDigit();
                         var lockedRectangleDigitCellBitSet = ws.GetUndeterminedCellIndexBitSet(lockedRectangleDigit);
-                        var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                        var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
-                        var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
-                        var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
-                        var rowHouseMask = rowHouseMask1 | rowHouseMask2;
-                        var columnHouseMask = columnHouseMask3 | columnHouseMask4;
-                        var lineHouseMask = rowHouseMask | columnHouseMask;
-                        if ((lockedRectangleDigitCellBitSet & lineHouseMask).GetPopCount() == 4)
+                        var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
+                        if ((lockedRectangleDigitCellBitSet & lineHouseBitMask).GetPopCount() == 4)
                         {
                             // row1, row2, column3, column4 の四つの何れかのハウスにおいて、lockedRectangleDigit を数字の候補として含むセルが合計 4 個しかない。
                             // => ユニーク・レクタングル タイプ6 が成立している。
                             // => cell14 と cell23 の数字の候補から lockedRectangleDigit を排除可能である。
 
-                            var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell13.cellIndex));
-                            var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell14.cellIndex));
-                            var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell23.cellIndex));
-                            var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell24.cellIndex));
                             yield return
                                 GetOperationObject(
                                     lockedRectangleDigit,
@@ -99,11 +89,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     cell24.cellIndex,
                                     cell14.cellIndex,
                                     cell23.cellIndex,
-                                    rowHouseMask | columnHouseMask,
-                                    (blockHouseMask13 & blockHouseMask14)
-                                        | (blockHouseMask23 & blockHouseMask24)
-                                        | (blockHouseMask13 & blockHouseMask23)
-                                        | (blockHouseMask14 & blockHouseMask24),
+                                    lineHouseBitMask,
+                                    blockHouseBitMask,
                                     (row1.ToHouseName(), row1 - SudokuBoardCellRow.One),
                                     (row2.ToHouseName(), row2 - SudokuBoardCellRow.One),
                                     (column3.ToHouseName(), column3 - SudokuBoardCellColumn.One),
@@ -122,7 +109,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 SudokuBoardCellIndex noAdditionalDigitCellRectangleCellIndex24,
                 SudokuBoardCellIndex additionalDigitCellRectangleCellIndex14,
                 SudokuBoardCellIndex additionalDigitCellRectangleCellIndex23,
-                UInt128 linkHouseMask,
+                UInt128 lineHouseMask,
                 UInt128 blockHouseMask,
                 (string houseName, int order) rowHouse1,
                 (string houseName, int order) rowHouse2,
@@ -142,8 +129,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     new UniqueRectangleTypeSixOperation(
                         additionalDigitCellRectangleCellIndexBitSet.EnumerateAsCellNotes(lockedRectangleDigit),
                         rectangleCellIndexBitSet.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType1)
-                            .Concat((linkHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType2))
-                            .Concat((blockHouseMask & ~linkHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
+                            .Concat((lineHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType2))
+                            .Concat((blockHouseMask & ~lineHouseMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
                         noAdditionalDigitCellRectangleCellIndexBitSet.EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
                             .Concat(rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(anotherRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType2)),
                         GetDescriptionBuilder(
@@ -221,8 +208,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"これは、解が一つしかない数独の盤面でのみ利用できる手法です。\n" +
                                 $"\n" +
                                 $"以下の条件が成立しているので、ユニーク・レクタングル タイプ6が成立しています。\n" +
-                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち {additionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補に {rectangleDigitsText} 以外の数字が一つ以上含まれていており、かつ\n" +
-                                $"2) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち {noAdditionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
+                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち {additionalDigitCellRectangleCellPositionsText} 以外の二つのマスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
+                                $"2) {additionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補には各々 {rectangleDigitsText} に加えて一つ以上の他の数字が存在し、かつ\n" +
                                 $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっており、かつ\n" +
                                 $"4) {rowHouseNamesText}, {columnHouseNamesText} の何れにおいても {lockedRectangleDigitText} を数字の候補に持つマスは {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスの何れかのみである。\n" +
                                 $"\n" +
@@ -230,7 +217,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"すると同じ行または列にある {noAdditionalDigitCellRectangleCellPositionsText} のどちらのマスの数字も {lockedRectangleDigitText} ではあり得ないので {anotherRectangleDigitText} が入ります。\n" +
                                 $"その結果、{rowHouse2.houseName}および{columnHouse3.houseName}で{lockedRectangleDigitText}が入り得るマスが{additionalDigitCellRectangleCellPositionText23}だけになるので、" +
                                 $"{additionalDigitCellRectangleCellPositionText23}には {lockedRectangleDigitText} が入ります。\n" +
-                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
+                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、確実に複数の解が存在します。\n" +
                                 $"同様の論法で、「{additionalDigitCellRectangleCellPositionText23}のマスに {lockedRectangleDigitText} が入る」と仮定した場合でも" +
                                 $"{additionalDigitCellRectangleCellPositionText14}のマスに {lockedRectangleDigitText} が入ることになり、これもまた禁じ手パターンの配置となります。\n" +
                                 $"解が一つしかない数独の盤面ではこれらの状況はあってはならないので、" +
@@ -238,7 +225,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"どちらの仮定も誤っていることになります。\n" +
                                 $"\n" +
                                 $"したがって、{additionalDigitCellRectangleCellPositionsText}のどちらのマスにも {lockedRectangleDigitText} は入り得ないので、" +
-                                $"{additionalDigitCellRectangleCellPositionsText} の両方のマスの数字の候補から {lockedRectangleDigitText} を排除します。";
+                                $"{additionalDigitCellRectangleCellPositionsText} の二つのマスの数字の候補から {lockedRectangleDigitText} を排除します。";
                         };
                 }
             }

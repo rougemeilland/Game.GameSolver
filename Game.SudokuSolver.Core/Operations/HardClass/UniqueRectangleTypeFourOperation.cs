@@ -80,29 +80,15 @@ namespace Game.SudokuSolver.Operations.HardClass
                         // ※ 厳密には cell23 と cell24 が同一ブロックにある場合にそのブロック上で数字 lockedRectangleDigit を候補に持つセルが cell23 と cell24 のみである場合に excludableRectangleDigit を排除することもできるが、
                         //    その条件判断を省略してもより発見が容易な他の手法 (ボックスライン・リダクション) によって row2 上のユニーク・レクタングル タイプ4に帰結し結論も同じであるので、本実装ではブロックハウスでのチェックは行わない。
 
-                        var block13 = SudokuBoardCellGeometry.GetBlock(cell13.cellIndex);
-                        var block14 = SudokuBoardCellGeometry.GetBlock(cell14.cellIndex);
-                        var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
-                        var block24 = SudokuBoardCellGeometry.GetBlock(cell24.cellIndex);
-                        var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                        var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
-                        var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block13);
-                        var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
-                        var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
-                        var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block24);
-                        var rowHouseMask = rowHouseMask1 | rowHouseMask2;
-                        var columnHouseMask = columnHouseMask3 | columnHouseMask4;
+                        var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                         yield return
                             GetOperationObject(
                                 lockedRectangleDigit,
                                 excludableRectangleDigit,
-                                rowHouseMask & columnHouseMask,
+                                rectangleCellIndexBitSet,
                                 rowHouseMask2,
-                                rowHouseMask | columnHouseMask,
-                                (blockHouseMask13 & blockHouseMask14)
-                                    | (blockHouseMask23 & blockHouseMask24)
-                                    | (blockHouseMask13 & blockHouseMask23)
-                                    | (blockHouseMask14 & blockHouseMask24),
+                                lineHouseBitMask,
+                                blockHouseBitMask,
                                 (row2.ToHouseName(), row2 - SudokuBoardCellRow.One),
                                 (row1.ToHouseName(), row1 - SudokuBoardCellRow.One),
                                 (column3.ToHouseName(), column3 - SudokuBoardCellColumn.One),
@@ -118,29 +104,15 @@ namespace Game.SudokuSolver.Operations.HardClass
                         // ※ 厳密には cell14 と cell24 が同一ブロックにある場合にそのブロック上で数字 lockedRectangleDigit を候補に持つセルが cell13 と cell24 のみである場合に excludableRectangleDigit を排除することもできるが、
                         //    その条件判断を省略してもより発見が容易な他の手法 (ボックスライン・リダクション) によって column4 上のユニーク・レクタングル タイプ4に帰結し結論も同じであるので、本実装ではブロックハウスでのチェックは行わない。
 
-                        var block13 = SudokuBoardCellGeometry.GetBlock(cell13.cellIndex);
-                        var block14 = SudokuBoardCellGeometry.GetBlock(cell14.cellIndex);
-                        var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
-                        var block24 = SudokuBoardCellGeometry.GetBlock(cell24.cellIndex);
-                        var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                        var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
-                        var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block13);
-                        var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
-                        var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
-                        var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block24);
-                        var rowHouseMask = rowHouseMask1 | rowHouseMask2;
-                        var columnHouseMask = columnHouseMask3 | columnHouseMask4;
+                        var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                         yield return
                             GetOperationObject(
                                 lockedRectangleDigit,
                                 excludableRectangleDigit,
-                                rowHouseMask & columnHouseMask,
+                                rectangleCellIndexBitSet,
                                 columnHouseMask4,
-                                rowHouseMask | columnHouseMask,
-                                (blockHouseMask13 & blockHouseMask14)
-                                    | (blockHouseMask23 & blockHouseMask24)
-                                    | (blockHouseMask13 & blockHouseMask23)
-                                    | (blockHouseMask14 & blockHouseMask24),
+                                lineHouseBitMask,
+                                blockHouseBitMask,
                                 (column4.ToHouseName(), column4 - SudokuBoardCellColumn.One),
                                 (column3.ToHouseName(), column3 - SudokuBoardCellColumn.One),
                                 (row1.ToHouseName(), row1 - SudokuBoardCellRow.One),
@@ -161,7 +133,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 SudokuBoardCellDigit excludableRectangleDigit,
                 UInt128 rectangleCellIndexBitSet,
                 UInt128 lockedHouseBitMask,
-                UInt128 linkHouseMask,
+                UInt128 lineHouseMask,
                 UInt128 blockHouseMask,
                 (string houseName, int order) baseLine,
                 (string houseName, int order) parallelLineToBaseline,
@@ -174,8 +146,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                         (rectangleCellIndexBitSet & lockedHouseBitMask).EnumerateAsCellNotes(excludableRectangleDigit),
                         rectangleCellIndexBitSet.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType1)
                             .Concat((lockedHouseBitMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType2))
-                            .Concat((linkHouseMask & ~lockedHouseBitMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType3))
-                            .Concat((blockHouseMask & ~linkHouseMask & ~lockedHouseBitMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
+                            .Concat((lineHouseMask & ~lockedHouseBitMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType3))
+                            .Concat((blockHouseMask & ~lineHouseMask & ~lockedHouseBitMask & ~rectangleCellIndexBitSet).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PositivelyHighlightedType4)),
                         rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(lockedRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)
                             .Concat(rectangleCellIndexBitSet.EnumerateAsCellNoteEffects(excludableRectangleDigit, SudokuBoardCellNoteEffect.PositivelyHilightedType1)),
                         GetDescriptionBuilder(
@@ -203,6 +175,9 @@ namespace Game.SudokuSolver.Operations.HardClass
                     return
                         () =>
                         {
+#if DEBUG
+                            System.Diagnostics.Debug.Assert((rectangleCellIndexBitSet & lockedHouseBitMask).GetPopCount() == 2);
+#endif
                             var rectangleDigitsText =
                                 string.Join(
                                     ", ",
@@ -235,15 +210,15 @@ namespace Game.SudokuSolver.Operations.HardClass
                                 $"これは、解が一つしかない数独の盤面でのみ利用できる手法です。\n" +
                                 $"\n" +
                                 $"以下の条件が成立しているので、ユニーク・レクタングル タイプ4が成立しています。\n" +
-                                $"1) {parallelLineToBaseline.houseName} で {coverLineHouseNamesText} との交差点の二つのマスの数字の候補は {rectangleDigitsText} のみで、かつ\n" +
-                                $"2) {baseLine.houseName} で {coverLineHouseNamesText} との交差点 ({baseLineCornerCellPositionsText}) の二つの何れのマスの数字の候補にも {rectangleDigitsText} が存在し、かつ\n" +
+                                $"1) {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点のうち {baseLineCornerCellPositionsText} を除く二つのマスの数字の候補は {rectangleDigitsText} のみで、かつ\n" +
+                                $"2) {baseLineCornerCellPositionsText} の二つのマスの数字の候補には各々 {rectangleDigitsText} に加えて一つ以上の他の数字が存在し、かつ\n" +
                                 $"3) {baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっており、かつ\n" +
                                 $"4) {lockedHouseName}で数字 {lockedRectangleDigitText} を候補に持つマスは {baseLineCornerCellPositionsText} の二つのみである\n" +
                                 $"\n" +
                                 $"ここで、「{baseLineCornerCellPositionsText}のどちらかのマスに {anotherRectangleDigitText} が入る」という仮定をしてみます。\n" +
                                 $"{lockedHouseName}において {lockedRectangleDigitText} は {baseLineCornerCellPositionsText} のどちらかのマスにしか入り得ないので、" +
                                 $"{baseLineHouseNamesText} と {coverLineHouseNamesText} の交差点にある四つのマスには二つの数字 {rectangleDigitsText} の何れかのみしか入り得なくなります。\n" +
-                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
+                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、確実に複数の解が存在します。\n" +
                                 $"解が一つしかない数独の盤面ではこの状況はあってはならないので、" +
                                 $"「{baseLineCornerCellPositionsText}のどちらかのマスに {anotherRectangleDigitText} が入る」という仮定が誤っていることになります。\n" +
                                 $"\n" +

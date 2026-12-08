@@ -166,8 +166,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     (keyCellIndex1.ToCellIndexBitSet() | keyCellIndex2.ToCellIndexBitSet() | keyCellIndex3.ToCellIndexBitSet())
                                         .EnumerateAsCellPositionTexts());
                             return
-                                $"{houseName}において、三つの数字 {keyCellDigitCharsText} の何れかを候補として含むマスは {keyCellPositionsText} の三つしかないので、" +
-                                $"これらのマスの数字には必ず {keyCellDigitCharsText} の何れかが入り、他の数字は入り得ません。\n" +
+                                $"{houseName}において、三つの数字 {keyCellDigitCharsText} の何れかが数字の候補に存在するマスは {keyCellPositionsText} の三つしかないので、" +
+                                $"これらのマスには必ず {keyCellDigitCharsText} の何れかが入り、他の数字は入り得ません。\n" +
                                 $"したがって、三つのマス {keyCellPositionsText} の数字の候補から {keyCellDigitCharsText} 以外の数字を排除します。";
                         };
                 }

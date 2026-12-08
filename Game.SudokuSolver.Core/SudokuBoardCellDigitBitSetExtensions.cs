@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -15,6 +16,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素が一つだけであるならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -36,6 +38,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素の数を示す <see cref="ushort"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -57,6 +60,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellDigit GetOneCellDigit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -83,6 +87,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellDigit AsSingleCellDigit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -112,6 +117,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> の 2 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit) SplitAsPairCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -143,6 +149,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> の 3 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit, SudokuBoardCellDigit thirdCellDigit) SplitAsTripleCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -176,6 +183,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> の 4 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit, SudokuBoardCellDigit thirdCellDigit, SudokuBoardCellDigit fourthCellDigit) SplitAsQuadCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
@@ -206,6 +214,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellDigit> EnumerateAsCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
@@ -230,6 +239,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の視覚的にわかりやすい文字列を示す <see cref="string"/> オブジェクトのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> EnumerateAsCellDigitTexts(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
@@ -257,6 +267,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateAsCellNotes(this SudokuBoardCellDigitBitSet cellDigitBitSet, SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
@@ -274,6 +285,7 @@ namespace Game.SudokuSolver
 
 #if DEBUG
 
+        [Pure]
         internal static void PrintToDebugConsole(this SudokuBoardCellDigitBitSet cellNoteDigitBitSet, string title)
         {
             var mask = (SudokuBoardCellDigitBitSet)1;

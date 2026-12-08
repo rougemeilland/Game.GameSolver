@@ -1,5 +1,5 @@
-﻿using System.Drawing;
-using System;
+﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -125,6 +125,7 @@ namespace Game.SudokuSolver
 
         }
 
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static string ToFriendlyString(this (SudokuBoardCellColumn column, SudokuBoardCellRow row) position)
             => $"{position.row - SudokuBoardCellRow.One + 1}行{position.column - SudokuBoardCellColumn.One + 1}列";

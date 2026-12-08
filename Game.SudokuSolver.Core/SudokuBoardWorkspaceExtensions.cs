@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 
 namespace Game.SudokuSolver
 {
@@ -34,6 +35,7 @@ namespace Game.SudokuSolver
         /// </list>
         /// </para>
         /// </remarks>
+        [Pure]
         public static ReadOnlyMemory<SudokuBoardCellIndex> ExtractMembersOfAlliance(this SudokuBoardWorkspace ws, int countOfAllianceMembers, ReadOnlyMemory<SudokuBoardCellIndex> sourceCellsIndexes, Memory<SudokuBoardCellIndex> allianceMemberCellsBuffer)
         {
 #if DEBUG
@@ -63,7 +65,10 @@ namespace Game.SudokuSolver
         /// <param name="cellNoteDigitBitMask">
         /// セルの数字の候補に適用するビットマスクを示す <see cref="SudokuBoardCellDigitBitSet"/> 値です。
         /// </param>
-        /// <returns></returns>
+        /// <returns>
+        /// セルの位置とそのセルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> のシーケンスを返します。
+        /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateCellNotes(this SudokuBoardWorkspace ws, UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteDigitBitMask)
         {
             for (var scanningCellIndexBitSet = cellIndexBitSet; scanningCellIndexBitSet != 0;)
@@ -100,6 +105,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値とセルの数字の候補の表示効果を示す <see cref="SudokuBoardCellNoteEffect"/> のペアのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> EnumerateAsCellNoteEffects(this SudokuBoardWorkspace ws, UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteBitMask, SudokuBoardCellNoteEffect effect)
         {
             while (cellIndexBitSet != 0)
@@ -174,6 +180,7 @@ namespace Game.SudokuSolver
         /// </item>
         /// </list>
         /// </returns>
+        [Pure]
         internal static IEnumerable<(
             SudokuBoardCellRow row1,
             SudokuBoardCellRow row2,
@@ -473,6 +480,7 @@ namespace Game.SudokuSolver
         /// </item>
         /// </list>
         /// </returns>
+        [Pure]
         internal static IEnumerable<(
             SudokuBoardCellRow row1,
             SudokuBoardCellRow row2,

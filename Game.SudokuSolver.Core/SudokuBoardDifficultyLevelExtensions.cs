@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 
 namespace Game.SudokuSolver
 {
@@ -16,6 +17,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 数独のオペレーションの難易度を示す <see cref="string"/> オブジェクトです。
         /// </returns>
+        [Pure]
         public static string ToFriendlyString(this SudokuBoardDifficultyLevel difficulty)
             => difficulty switch
             {

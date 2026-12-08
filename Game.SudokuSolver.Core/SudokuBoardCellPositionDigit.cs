@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -55,14 +56,17 @@ namespace Game.SudokuSolver
         internal SudokuBoardCellRow Row { get; }
 
         /// <inheritdoc/>
+        [Pure]
         public bool Equals(SudokuBoardCellPositionDigit other)
             => CellIndex == other.CellIndex && Digit == other.Digit;
 
         /// <inheritdoc/>
+        [Pure]
         public override bool Equals(object? other)
             => other is not null && GetType() == other.GetType() && Equals((SudokuBoardCellPositionDigit)other);
 
         /// <inheritdoc/>
+        [Pure]
         public override int GetHashCode()
             => HashCode.Combine(CellIndex, Digit);
 
@@ -78,6 +82,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="left"/> と <paramref name="right"/> が等値であれば <see langword="true"/>、そうでなければ <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool operator ==(SudokuBoardCellPositionDigit left, SudokuBoardCellPositionDigit right)
             => left.Equals(right);
@@ -94,6 +99,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="left"/> と <paramref name="right"/> が等値でなければ <see langword="true"/>、そうでなければ <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool operator !=(SudokuBoardCellPositionDigit left, SudokuBoardCellPositionDigit right)
             => !left.Equals(right);

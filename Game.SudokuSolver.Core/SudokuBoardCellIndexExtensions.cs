@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -15,8 +16,8 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置のビットマスクを示す <see cref="UInt128"/> 値を返します。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         internal static UInt128 ToCellIndexBitSet(this SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
@@ -36,6 +37,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="string"/> オブジェクトを返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static string ToFriendlyString(this SudokuBoardCellIndex cellIndex)
         {
@@ -52,6 +54,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellPosition"/> 値の列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPosition> ToCellPositions(this IEnumerable<SudokuBoardCellIndex> cellIndexes)
         {
             foreach (var cellIndex in cellIndexes)
@@ -67,6 +70,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="string"/> オブジェクトの列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> ToCellPositionTexts(this IEnumerable<SudokuBoardCellIndex> cellIndexes)
         {
             foreach (var cellIndex in cellIndexes)
@@ -85,6 +89,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置と数字を示す <see cref="SudokuBoardCellPositionDigit"/> 値の列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> ToCells(this IEnumerable<SudokuBoardCellIndex> cellIndexes, SudokuBoardCellDigit cellDigit)
         {
             foreach (var cellIndex in cellIndexes)
@@ -100,6 +105,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セル番号の読みやすい文字列を示す <see cref="string"/> オブジェクトの列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> ToFriendlyStrings(this IEnumerable<SudokuBoardCellIndex> cellIndexes)
         {
             foreach (var cellIndex in cellIndexes)

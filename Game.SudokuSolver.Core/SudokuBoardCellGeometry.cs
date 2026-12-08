@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -22,6 +23,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定された行ハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetRowCellIndexBitSet(SudokuBoardCellRow row)
         {
@@ -42,6 +44,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定された行ハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetRowCellIndexBitSet(SudokuBoardCellIndex cellIndex)
         {
@@ -62,6 +65,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定された行ハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetColumnCellIndexBitSet(SudokuBoardCellColumn column)
         {
@@ -82,6 +86,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定された行ハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetColumnCellIndexBitSet(SudokuBoardCellIndex cellIndex)
         {
@@ -102,6 +107,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたブロックハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellBlock block)
         {
@@ -122,6 +128,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="cellIndex"/> で指定されたセルを矩形の角の一つに持ち得る全ての禁止パターン (Deadly Pattern) の対角のセルの位置のビット集合を示す <see cref="UInt128"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetDeadlyPatternRectangleOppositeAngleCellBitMask(SudokuBoardCellIndex cellIndex)
         {
@@ -145,6 +152,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルが属するブロックハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellColumn column, SudokuBoardCellRow row)
         {
@@ -171,6 +179,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルが属するブロックハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellIndex cellIndex)
         {
@@ -191,6 +200,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルが属する全てのハウスのビットマスクを示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static UInt128 GetVisibleCellIndexBitSet(SudokuBoardCellIndex cellIndex)
         {
@@ -214,6 +224,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたブロックと重なる列を示す <see cref="SudokuBoardCellColumn"/>値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellColumn GetColumn(SudokuBoardCellBlock block, SudokuBoardCellBlockColumn columnOffset)
         {
@@ -239,6 +250,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたブロックと重なる行を示す <see cref="SudokuBoardCellColumn"/>値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellRow GetRow(SudokuBoardCellBlock block, SudokuBoardCellBlockRow rowOffset)
         {
@@ -261,7 +273,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ブロックを示す <see cref="SudokuBoardCellBlock"/> の配列です。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<SudokuBoardCellBlock> GetBlocks(SudokuBoardCellColumn column)
         {
@@ -282,7 +294,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ブロックを示す <see cref="SudokuBoardCellBlock"/> の配列です。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<SudokuBoardCellBlock> GetBlocks(SudokuBoardCellRow row)
         {
@@ -303,7 +315,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の配列です。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<SudokuBoardCellIndex> GetCellIndexes(SudokuBoardCellColumn column)
         {
@@ -324,7 +336,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の配列です。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<SudokuBoardCellIndex> GetCellIndexes(SudokuBoardCellRow row)
         {
@@ -345,7 +357,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の配列です。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<SudokuBoardCellIndex> GetCellIndexes(SudokuBoardCellBlock block)
         {
@@ -369,6 +381,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの番号を示す <see cref="int"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellIndex GetCellIndex(SudokuBoardCellColumn column, SudokuBoardCellRow row)
         {
@@ -395,6 +408,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellColumn GetColumn(SudokuBoardCellIndex cellIndex)
         {
@@ -414,6 +428,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellRow GetRow(SudokuBoardCellIndex cellIndex)
         {
@@ -433,6 +448,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellBlock"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellBlock GetBlock(SudokuBoardCellIndex cellIndex)
         {
@@ -452,6 +468,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="int"/> 値と行を示す <see cref="int"/> 値、ブロックを示す <see cref="SudokuBoardCellBlock"/> 値の組を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellColumn column, SudokuBoardCellRow row, SudokuBoardCellBlock block) GetColumnRowBlock(SudokuBoardCellIndex cellIndex)
         {
@@ -471,6 +488,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// フィンのセルの位置の集合を示す <see cref="UInt128"/> 値とフィンが存在するブロックを示す <see cref="SudokuBoardCellBlock"/> 値のタプルの配列を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<(UInt128 finCellIndexBitMask, SudokuBoardCellBlock finBlock)> GetFinCellPatterns(SudokuBoardCellColumn column)
         {
@@ -490,6 +508,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// フィンのセルの位置の集合を示す <see cref="UInt128"/> 値とフィンが存在するブロックを示す <see cref="SudokuBoardCellBlock"/> 値のタプルの配列を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static ReadOnlyMemory<(UInt128 finCellIndexBitMask, SudokuBoardCellBlock finBlock)> GetFinCellPatterns(SudokuBoardCellRow row)
         {

@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_UniqueRectangleTypeSix1();
+            => CreateModelForTest_AvoidableRectangleTypeTwo2();
 
         #region Generic Example
 
@@ -1536,6 +1536,60 @@ namespace Game.SudokuSolver.GUI.Models
                  SudokuBoardOperationType.AvoidableRectangleTypeOne,
                  // 別の定石で 2行9列 の数字の候補 8 をあらかじめ消しておかないと Avoidable Rectangle Type 1 が適用されない。
                  "298");
+
+        #endregion
+
+        #region Avoidable Rectangle Type 2
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeTwo1_Rotated0()
+            => new(
+                CreateBoardDigits(
+                    "385791426" +
+                    "120000780" +
+                    "670800000" +
+                    "243007891" +
+                    "856149372" +
+                    "791283654" +
+                    "012078500" +
+                    "038400007" +
+                    "067900008",
+                    rotationCount: 0),
+                 SudokuBoardOperationType.AvoidableRectangleTypeTwo,
+                 // 別の定石で 4行4列 の数字の候補 6 をあらかじめ消しておかないと Avoidable Rectangle Type 2 が適用されない。
+                 "446");
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeTwo1_Rotated1()
+            => new(
+                CreateBoardDigits(
+                    "385791426" +
+                    "120000780" +
+                    "670800000" +
+                    "243007891" +
+                    "856149372" +
+                    "791283654" +
+                    "012078500" +
+                    "038400007" +
+                    "067900008",
+                    rotationCount: 1),
+                 SudokuBoardOperationType.AvoidableRectangleTypeTwo,
+                 // 別の定石で 4行6列 の数字の候補 6 をあらかじめ消しておかないと Avoidable Rectangle Type 2 が適用されない。
+                 "466");
+
+        private static SudokuGameBoard CreateModelForTest_AvoidableRectangleTypeTwo2()
+            => new(
+                CreateBoardDigits(
+                    "000640010" +
+                    "160052300" +
+                    "000030206" +
+                    "000526701" +
+                    "752003860" +
+                    "000070020" +
+                    "008000600" +
+                    "070380492" +
+                    "394267100"),
+                 SudokuBoardOperationType.AvoidableRectangleTypeTwo,
+                 // 別の定石で 5行4列 の数字の候補 1 をあらかじめ消しておかないと Avoidable Rectangle Type 2 が適用されない。
+                 "541");
 
         #endregion
 

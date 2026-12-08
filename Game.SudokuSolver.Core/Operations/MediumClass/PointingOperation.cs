@@ -114,12 +114,12 @@ namespace Game.SudokuSolver.Operations.MediumClass
                         () =>
                         {
                             var blockHouseName = block.ToHouseName();
-                            var cellDigitChar = cellDigit.ToCellDigitText();
+                            var cellDigitText = cellDigit.ToCellDigitText();
                             var keyCellPositionsText = string.Join(", ", KeyCellIndexBitSet.EnumerateAsCellIndexes().ToCellPositionTexts());
                             return
-                                $"{blockHouseName}には、{lineHouseName}と重なるマス ({keyCellPositionsText}) のみに数字の候補 {cellDigitChar} が含まれているので、" +
-                                $"必ずこれらのマスの何れかに {cellDigitChar} が入ります。\n" +
-                                $"そのため、{lineHouseName}にある {keyCellPositionsText} 以外のマスには {cellDigitChar} は入り得ないので、それらのマスの数字の候補から {cellDigitChar} を排除します。";
+                                $"{blockHouseName}では数字の候補に {cellDigitText} が存在するマスは{lineHouseName}と重なるマス ({keyCellPositionsText}) のみで、" +
+                                $"必ずこれらのマスの何れかに {cellDigitText} が入ります。\n" +
+                                $"そのため、{lineHouseName}にある {keyCellPositionsText} 以外のマスには {cellDigitText} は入り得ないので、それらのマスの数字の候補から {cellDigitText} を排除します。";
                         };
                 }
             }

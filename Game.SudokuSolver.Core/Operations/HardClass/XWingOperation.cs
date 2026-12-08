@@ -324,7 +324,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                             return
                                 $"数字 {digitText} に着目します。\n" +
                                 $"{baseLineHouseNamesText} の二つの{baseLineHouseTypeName}のどちらにおいても、" +
-                                $"数字の候補 {digitText} を含むマスは二つの{coverLineHouseTypeName} {coverLineHouseNamesText} との交差点にしか存在しません。\n" +
+                                $"数字の候補に {digitText} が存在するマスは二つの{coverLineHouseTypeName} {coverLineHouseNamesText} との交差点にしか存在しません。\n" +
                                 $"実際に {digitText} が入るマスは {baseLineHouseNamesText} の各{baseLineHouseTypeName}の間で各{coverLineHouseTypeName}に重複せずに分散する必要があるので、" +
                                 $"{coverLineHouseNamesText} のどちらの{coverLineHouseTypeName}でも {baseLineHouseNamesText} との交差点にあるどちらかのマスには必ず {digitText} が入ります。\n" +
                                 $"したがって、" +

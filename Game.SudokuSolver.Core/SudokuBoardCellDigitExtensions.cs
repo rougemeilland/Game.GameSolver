@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -18,7 +19,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字のビットマスクを示す <see cref="SudokuBoardCellDigitBitSet"/> 値を返します。
         /// </returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellDigitBitSet ToCellDigitBitSet(this SudokuBoardCellDigit cellDigit)
         {
@@ -39,6 +40,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="char"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static char ToCellDigitChar(this SudokuBoardCellDigit digit)
         {
@@ -63,6 +65,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="string"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static string ToCellDigitText(this SudokuBoardCellDigit digit, bool quoted = true)
         {
@@ -88,6 +91,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置と数字を示す <see cref="SudokuBoardCellPosition"/> 値の列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> ToCells(this IEnumerable<SudokuBoardCellDigit> cellDigits, SudokuBoardCellIndex cellIndex)
         {
             foreach (var cellDigit in cellDigits)

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 
 namespace Game.SudokuSolver.GUI.Models
 {
@@ -37,7 +38,10 @@ namespace Game.SudokuSolver.GUI.Models
         /// </item>
         /// </list>
         /// </param>
-        /// <returns></returns>
+        /// <returns>
+        /// 回転した数独の盤面を示す <see cref="string"/> オブジェクトを返します。
+        /// </returns>
+        [Pure]
         internal static string RotateSudokuBoardLayout(this string boardLayout, uint rotationCount)
         {
 #if DEBUG

@@ -81,20 +81,13 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             // => 隠れレクタングル が成立している。
                             // => cell24 の数字の候補から lockedRectangleDigit を排除可能である。
 
-                            var blockHouseMask13 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell13.cellIndex));
-                            var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell14.cellIndex));
-                            var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell23.cellIndex));
-                            var blockHouseMask24 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellGeometry.GetBlock(cell24.cellIndex));
                             yield return
                                 GetOperationObject(
                                     lockedRectangleDigit,
                                     (cell13.cellNoteDigitBitSet & ~lockedRectangleDigit.ToCellDigitBitSet()).AsSingleCellDigit(),
                                     rowHouseMask2 | columnHouseMask4,
                                     SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1) | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3),
-                                    (blockHouseMask13 & blockHouseMask14)
-                                        | (blockHouseMask23 & blockHouseMask24)
-                                        | (blockHouseMask13 & blockHouseMask23)
-                                        | (blockHouseMask14 & blockHouseMask24),
+                                    DeadlyPatternHelper.GetRectangleBlockBitMask(cell13.cellIndex, cell14.cellIndex, cell23.cellIndex, cell24.cellIndex),
                                     cell13.cellIndex,
                                     cell14.cellIndex,
                                     cell23.cellIndex,
@@ -201,17 +194,17 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 $"これは、解が一つしかない数独の盤面でのみ利用できる手法です。\n" +
                                 $"\n" +
                                 $"以下の条件が成立しているので、隠れレクタングルが成立しています。\n" +
-                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{baseRectangleCellPositionText}マスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
-                                $"2) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{rectangleCellPositionText14}と{rectangleCellPositionText23}のマスは各々数字の候補に {rectangleDigitsText} に加えて一つ以上の数字を含んでおり、かつ\n" +
-                                $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{excludableRectangleCellPositionText}のマスは数字の候補に {rectangleDigitsText} を含んでおり、かつ\n" +
+                                $"1) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{baseRectangleCellPositionText}のマスの数字の候補は {rectangleDigitsText} のみであり、かつ\n" +
+                                $"2) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{rectangleCellPositionText14}と{rectangleCellPositionText23}のマスの数字の候補には各々 {rectangleDigitsText} に加えて一つ以上の数字が存在し、かつ\n" +
+                                $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスのうち{excludableRectangleCellPositionText}のマスは数字の候補には {rectangleDigitsText} が存在し、かつ\n" +
                                 $"3) {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスは二つのブロック内に収まっており、かつ\n" +
                                 $"4) {rowHouse2.houseName}, {columnHouse4.houseName} の何れにおいても {lockedRectangleDigitText} を数字の候補に持つマスは {rowHouseNamesText} と {columnHouseNamesText} の交差点の四つのマスの何れかのみである。\n" +
                                 $"\n" +
                                 $"ここで、「{excludableRectangleCellPositionText}のマスに {anotherRectangleDigitText} が入る」という仮定をしてみます。\n" +
-                                $"すると{rowHouse2.houseName}において{excludableRectangleCellPositionText}のマスの他に {lockedRectangleDigitText} が入り得るのは{rectangleCellPositionText23}のマスだけなので、{rectangleCellPositionText14}のマスに {lockedRectangleDigitText}が入ります。\n" +
+                                $"すると{rowHouse2.houseName}において{excludableRectangleCellPositionText}のマスの他に {lockedRectangleDigitText} が入り得るのは{rectangleCellPositionText23}のマスだけなので、{rectangleCellPositionText23}のマスに {lockedRectangleDigitText}が入ります。\n" +
                                 $"同様に、{columnHouse4.houseName}において{excludableRectangleCellPositionText}のマスの他に {lockedRectangleDigitText} が入り得るのは{rectangleCellPositionText14}のマスだけなので、{rectangleCellPositionText14}のマスに {lockedRectangleDigitText} が入ります。\n" +
                                 $"その結果、{baseRectangleCellPositionText}のマスに {lockedRectangleDigitText} は入り得ないので {anotherRectangleDigitText} が入ります。\n" +
-                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、複数の解の存在を保証してしまいます。\n" +
+                                $"これは「禁じ手パターン (Deadly Pattern)」と呼ばれる配置で、確実に複数の解が存在します。\n" +
                                 $"解が一つしかない数独の盤面ではこの状況はあってはならないので、" +
                                 $"「{excludableRectangleCellPositionText}のマスに {anotherRectangleDigitText} が入る」という仮定が誤っていることになります。\n" +
                                 $"\n" +

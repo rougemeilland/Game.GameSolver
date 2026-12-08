@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -49,15 +50,6 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 盤面が完了しているかどうか調べます。
-        /// </summary>
-        /// <returns>
-        /// 盤面が完了しているならば <see langword="true"/>、そうではないならば <see langword="false"/> を返します。
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public bool IsCompleted() => DeterminedCellBitSet == SudokuBoardCellGeometry.AllCellIndexBitSet;
-
-        /// <summary>
         /// 最初の盤面から確定済みのセルのビット集合を取得します。
         /// </summary>
         /// <value>
@@ -84,6 +76,16 @@ namespace Game.SudokuSolver
         } = 0;
 
         /// <summary>
+        /// 盤面が完了しているかどうか調べます。
+        /// </summary>
+        /// <returns>
+        /// 盤面が完了しているならば <see langword="true"/>、そうではないならば <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public bool IsCompleted() => DeterminedCellBitSet == SudokuBoardCellGeometry.AllCellIndexBitSet;
+
+        /// <summary>
         /// 指定されたセルの数字が確定されているかどうかを調べます。
         /// </summary>
         /// <param name="cellIndex">
@@ -92,6 +94,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルの数字が確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsDetermined(SudokuBoardCellIndex cellIndex)
         {
@@ -112,6 +115,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルの数字が盤面の初期配置で確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)
         {
@@ -131,6 +135,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 指定されたセルの数字が盤面の初期配置より後に確定されていれば <see langword="true"/>、そうではないのなら <see langword="false"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsLaterDetermined(SudokuBoardCellIndex cellIndex)
         {
@@ -151,6 +156,7 @@ namespace Game.SudokuSolver
         /// <value>
         /// 指定されたセルの値を示す <see cref="SudokuBoardCellDigit"/> 値を返します。
         /// </value>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public SudokuBoardCellDigit GetDeterminedCellDigit(SudokuBoardCellIndex cellIndex)
             => _cellsSource.GetDeterminedCellDigit(cellIndex);
@@ -171,6 +177,7 @@ namespace Game.SudokuSolver
         /// <item>数字 <paramref name="digit"/> で確定しているセルの集合</item>
         /// </list>
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public UInt128 GetAllCellIndexBitSet(SudokuBoardCellDigit digit)
         {
@@ -197,6 +204,7 @@ namespace Game.SudokuSolver
         /// <item>問題の解決中に数字 <paramref name="digit"/> で確定したセルの集合</item>
         /// </list>
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public UInt128 GetUpdatedCellIndexBitSet(SudokuBoardCellDigit digit)
         {
@@ -219,6 +227,7 @@ namespace Game.SudokuSolver
         /// <remarks>
         /// このメソッドは<paramref name="digit"/> で指定された数字の候補を持つ未確定セルの集合を返します。
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public UInt128 GetUndeterminedCellIndexBitSet(SudokuBoardCellDigit digit)
         {
@@ -238,6 +247,7 @@ namespace Game.SudokuSolver
         /// <value>
         /// 指定されたセルの数字の候補を示す <see cref="SudokuBoardCellDigitBitSet"/> 値を返します。
         /// </value>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public SudokuBoardCellDigitBitSet GetCellNoteDigitBitSet(SudokuBoardCellIndex cellIndex) => _cellsSource.GetCellNoteDigitBitSet(cellIndex);
 
@@ -247,11 +257,12 @@ namespace Game.SudokuSolver
         /// <returns>
         /// 数字の候補が存在しないセルの位置のビット集合である <see cref="UInt128"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt128 GetNoNoteCellIndexBitSet() => _cellsSource.GetNoNoteCellIndexBitSet();
 
         /// <summary>
-        /// 指定された位置のセルが指定された数字に確定した場合に数字の候補を持つ別のセルの位置のビット集合を取得します。
+        /// 指定された位置のセルが指定された数字に確定した場合に排除される数字の候補を持つ別のセルの位置のビット集合を取得します。
         /// </summary>
         /// <param name="cellIndex">
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
@@ -270,6 +281,7 @@ namespace Game.SudokuSolver
         /// <item><paramref name="cellIndex"/> 自身ではない</item>
         /// </list>
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public UInt128 GetCellIndexBitSetForExcludedNoteDigit(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit cellNoteDigit)
             => ~DeterminedCellBitSet
@@ -298,6 +310,7 @@ namespace Game.SudokuSolver
         /// </list>
         /// </para>
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool CanCetermineCell(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit cellDigit)
             => _cellsSource.CanCetermineCell(cellIndex, cellDigit);
@@ -305,6 +318,7 @@ namespace Game.SudokuSolver
         /// <summary>
         /// 現在の盤面の配置をデバッグコンソールに出力します。
         /// </summary>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void PrintToDebugConsole()
         {

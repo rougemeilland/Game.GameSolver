@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -25,6 +26,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素が一つだけであるならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -46,6 +48,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合に含まれる要素の数を示す <see cref="ushort"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -67,6 +70,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellRow GetOneCellRow(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -93,6 +97,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellRow AsSingleCellRow(this SudokuBoardCellRowBitSet cellColumnBitSet)
         {
@@ -122,6 +127,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> の 2 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellRow firstCellRow, SudokuBoardCellRow secondCellRow) SplitAsPairCellRows(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -153,6 +159,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> の 3 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellRow firstCellRow, SudokuBoardCellRow secondCellRow, SudokuBoardCellRow thirdCellRow) SplitAsTripleCellRows(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -186,6 +193,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> の 4 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellRow firstCellRow, SudokuBoardCellRow secondCellRow, SudokuBoardCellRow thirdCellRow, SudokuBoardCellRow fourthCellRow) SplitAsQuadCellRows(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -216,6 +224,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static UInt128 ToCellIndexBitSet(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
@@ -253,6 +262,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行を示す <see cref="SudokuBoardCellRow"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellRow> EnumerateAsCellRows(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
 #if DEBUG
@@ -277,6 +287,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの行の視覚的にわかりやすい文字行を示す <see cref="string"/> オブジェクトのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> EnumerateAsCellRowTexts(this SudokuBoardCellRowBitSet cellRowBitSet)
         {
 #if DEBUG

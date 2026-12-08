@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -44,14 +45,17 @@ namespace Game.SudokuSolver
         internal SudokuBoardCellRow Row { get; }
 
         /// <inheritdoc/>
+        [Pure]
         public bool Equals(SudokuBoardCellPosition other)
             => CellIndex == other.CellIndex;
 
         /// <inheritdoc/>
+        [Pure]
         public override bool Equals(object? other)
             => other != null && GetType() == other.GetType() && Equals((SudokuBoardCellPosition)other);
 
         /// <inheritdoc/>
+        [Pure]
         public override int GetHashCode()
             => CellIndex.GetHashCode();
 
@@ -67,6 +71,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="left"/> と <paramref name="right"/> が等値であれば <see langword="true"/>、そうでなければ <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool operator ==(SudokuBoardCellPosition left, SudokuBoardCellPosition right)
             => left.Equals(right);
@@ -83,6 +88,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="left"/> と <paramref name="right"/> が等値でなければ <see langword="true"/>、そうでなければ <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool operator !=(SudokuBoardCellPosition left, SudokuBoardCellPosition right)
             => !left.Equals(right);

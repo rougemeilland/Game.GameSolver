@@ -1137,7 +1137,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"                        var intersectionKeyDigitsText = string.Join(\", \", intersectionKeyDigitBitSet.EnumerateAsCellDigitTexts());");
                     sourceWriter.WriteLine($"                        var blockWingKeyDigitsText = string.Join(\", \", blockWingKeyDigitBitSet.EnumerateAsCellDigitTexts());");
                     sourceWriter.WriteLine($"                        var lineWingKeyDigitsText = string.Join(\", \", lineWingKeyDigitBitSet.EnumerateAsCellDigitTexts());");
-                    sourceWriter.WriteLine($"                        var bothWingKeyigitsText = string.Join(\", \", (blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).EnumerateAsCellDigitTexts());");
+                    sourceWriter.WriteLine($"                        var bothWingKeyDigitsText = string.Join(\", \", (blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).EnumerateAsCellDigitTexts());");
                     sourceWriter.WriteLine($"                        var allKeyDigitsText =");
                     sourceWriter.WriteLine($"                            string.Join(");
                     sourceWriter.WriteLine($"                                \", \",");
@@ -1152,9 +1152,9 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"                            $\"ブロックウィング ({{blockHouseName}}のうち{{lineHouseName}}ではない部分) のマス ({{blockWingKeyCellPositionsText}}) の候補の数字は {{blockWingKeyDigitsText}}、\" +");
                     sourceWriter.WriteLine($"                            $\"ラインウィング ({{lineHouseName}}のうち{{blockHouseName}}のマス ({{lineWingKeyCellPositionsText}}) の候補の数字は {{lineWingKeyDigitsText}} です。\\n\" +");
                     sourceWriter.WriteLine($"                            $\"{{(");
-                    sourceWriter.WriteLine($"                                bothWingKeyigitsText.Length > 0");
-                    sourceWriter.WriteLine($"                                ? $\"ブロックウィングのマス {{blockWingKeyCellPositionsText}} とラインウィングのマス {{lineWingKeyCellPositionsText}} には同一の数字の候補 {{bothWingKeyigitsText}} が含まれていますが、これらの数字は交差部のマス {{intersectionKeyCellPositionsText}} の候補には含まれておらず、数字 {{bothWingKeyigitsText}} がどこに入るかはブロックウィングのマスとライトウィングのマスの間で互いに干渉することはないので便宜上は別々の数字として扱うことが出来、{nameOfPiecesNumber}の数字 ({{allKeyDigitsText}}) は重複せず{nameOfPiecesNumber}のマス ({{keyCellPositionsText}}) の何れかにしか入り得ないと言えます。\\n\"");
-                    sourceWriter.WriteLine($"                                : $\"ブロックウィングのマス {{blockWingKeyCellPositionsText}} とラインウィングのマス {{lineWingKeyCellPositionsText}} には同一の数字の候補が存在しないため、{nameOfPiecesNumber}の数字 ({{allKeyDigitsText}}) は重複せず{nameOfPiecesNumber}のマス ({{keyCellPositionsText}}) の何れかにしか入り得ません。\\n\"");
+                    sourceWriter.WriteLine($"                                bothWingKeyDigitsText.Length > 0");
+                    sourceWriter.WriteLine($"                                ? $\"ブロックウィングのマス {{blockWingKeyCellPositionsText}} とラインウィングのマス {{lineWingKeyCellPositionsText}} の数字の候補には共通の数字 {{bothWingKeyDigitsText}} が存在しますが、これらの数字は交差部のマス {{intersectionKeyCellPositionsText}} の数字の候補には存在せず、数字 {{bothWingKeyDigitsText}} がどこに入るかはブロックウィングのマスとライトウィングのマスの間で互いに干渉することはないので便宜上は別々の数字として扱うことが出来、{nameOfPiecesNumber}の数字 ({{allKeyDigitsText}}) は重複せず{nameOfPiecesNumber}のマス ({{keyCellPositionsText}}) の何れかにしか入り得ないと言えます。\\n\"");
+                    sourceWriter.WriteLine($"                                : $\"ブロックウィングのマス {{blockWingKeyCellPositionsText}} とラインウィングのマス {{lineWingKeyCellPositionsText}} の数字の候補には共通の数字が存在しないため、{nameOfPiecesNumber}の数字 ({{allKeyDigitsText}}) は重複せず{nameOfPiecesNumber}のマス ({{keyCellPositionsText}}) の何れかにしか入り得ません。\\n\"");
                     sourceWriter.WriteLine($"                            )}}\" +");
                     sourceWriter.WriteLine($"                            $\"したがって、\" +");
                     sourceWriter.WriteLine($"                            $\"ラインウィング内のマス {{lineWingKeyCellPositionsText}} にしか出現しない数字の候補を除いた数字 ({{blockOnlyKeyDigitsText}}) を {{blockKeyCellPositionsText}} を除くブロック内のマスの数字の候補から排除し、\" +");

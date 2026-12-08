@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Linq;
 
 namespace Game.SudokuSolver.Operations
@@ -83,7 +84,7 @@ namespace Game.SudokuSolver.Operations
         /// <returns>
         /// 構築された説明テキストを示す <see cref="string"/> オブジェクトです。
         /// </returns>
-        /// <exception cref="ApplicationException"></exception>
+        [Pure]
         public static string FinnedFishDescriptionBuilder(
             string digitText,
             string baseLineHouseTypeName,
@@ -208,7 +209,7 @@ namespace Game.SudokuSolver.Operations
                     return
                         $"数字 {digitText} に着目します。\n" +
                         $"以下の条件が全て成立するため、{sashimiFishName}が成立しています。\n" +
-                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} の数字の候補 {digitText} を含むマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
+                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} で数字の候補に {digitText} が存在するマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
                         $"2) {isolatedCellHouseName}の {effectecdByIsolatedCellHouseNamesText} との交差点にある数字の候補 {digitText} を持つマスは 1 個だけである。\n" +
                         $"3) 全てのフィンが{finBlockHouseName}に収まっている。\n" +
                         $"\n" +
@@ -230,7 +231,7 @@ namespace Game.SudokuSolver.Operations
                     // フィンのセルが一つだけ存在する場合
                     return
                         $"数字 {digitText} に着目します。\n" + $"以下の条件が全て成立するため、{sashimiFishName}が成立しています。\n" +
-                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} の数字の候補 {digitText} を含むマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
+                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} で数字の候補に {digitText} が存在するマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
                         $"2) {isolatedCellHouseName}の {effectecdByIsolatedCellHouseNamesText} との交差点にある数字の候補 {digitText} を持つマスは 1 個だけである。\n" +
                         $"\n" +
                         $"ここで、フィンのマスの数字が {digitText} かどうかの仮定をしてみます。\n" +
@@ -257,7 +258,7 @@ namespace Game.SudokuSolver.Operations
                     return
                         $"数字 {digitText} に着目します。\n" +
                         $"以下の条件が全て成立するため、{finnedFishName}が成立しています。\n" +
-                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} の数字の候補 {digitText} を含むマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
+                        $"1) {finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} で数字の候補に {digitText} が存在するマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在する。\n" +
                         $"2) 全てのフィンが{finBlockHouseName}に収まっている。\n" +
                         $"\n" +
                         $"a) もし、何れかのフィンのマスの数字が {digitText} である場合、" +
@@ -275,7 +276,7 @@ namespace Game.SudokuSolver.Operations
                     // フィンのセルが一つだけ存在する場合
                     return
                         $"数字 {digitText} に着目します。\n" +
-                        $"{finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} の数字の候補 {digitText} を含むマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在するため、" +
+                        $"{finnedBaseLineHouseName}にあるフィンと呼ばれる一部のマス ({finCellPositionsText}) を除いて {baseLineHouseNamesText} での数字の候補に {digitText} が存在するマスは {coverLineHouseNamesText} の何れかとの交差点にのみに存在するため、" +
                         $"{finnedFishName}が成立しています。\n" +
                         $"\n" +
                         $"ここで、フィンのマスの数字が {digitText} かどうかの仮定をしてみます。\n" +

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -25,6 +26,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素が一つだけであるならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -46,6 +48,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合に含まれる要素の数を示す <see cref="ushort"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -67,6 +70,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellColumn GetOneCellColumn(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -93,6 +97,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellDigit"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellColumn AsSingleCellColumn(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -122,6 +127,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> の 2 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn) SplitAsPairCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -153,6 +159,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> の 3 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn, SudokuBoardCellColumn thirdCellColumn) SplitAsTripleCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -186,6 +193,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> の 4 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn, SudokuBoardCellColumn thirdCellColumn, SudokuBoardCellColumn fourthCellColumn) SplitAsQuadCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -216,6 +224,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static UInt128 ToCellIndexBitSet(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
@@ -253,6 +262,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellColumn> EnumerateAsCellColumns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
@@ -277,6 +287,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの列の視覚的にわかりやすい文字列を示す <see cref="string"/> オブジェクトのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> EnumerateAsCellColumnTexts(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG

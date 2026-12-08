@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 
 namespace Game.SudokuSolver
 {
@@ -24,6 +25,7 @@ namespace Game.SudokuSolver
         /// <paramref name="condition"/> が <see langword="true"/> の場合は、<paramref name="first"/> と <paramref name="second"/> を結合したシーケンスを返します。
         /// そうではない場合は、<paramref name="first"/> を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<ELEMENT_T> ConcatIf<ELEMENT_T>(this IEnumerable<ELEMENT_T> first, bool condition, IEnumerable<ELEMENT_T> second)
         {
             foreach (var element in first)
@@ -50,6 +52,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="first"/> が空でなければ <paramref name="first"/> の要素が、そうではない場合は <paramref name="second"/> の要素が返る列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<ELEMENT_T> ConcatIfNone<ELEMENT_T>(this IEnumerable<ELEMENT_T> first, IEnumerable<ELEMENT_T> second)
         {
             using var enumerator1 = first.GetEnumerator();
@@ -85,6 +88,7 @@ namespace Game.SudokuSolver
         /// <paramref name="condition"/> が <see langword="true"/> である場合は、<paramref name="source"/> の末尾に <paramref name="element"/> が追加されたシーケンスを返します。
         /// そうではない場合は <paramref name="source"/> がそのまま返ります。
         /// </returns>
+        [Pure]
         internal static IEnumerable<ELEMENT_T> AppendIf<ELEMENT_T>(this IEnumerable<ELEMENT_T> source, bool condition, ELEMENT_T element)
         {
             using (var enumerator1 = source.GetEnumerator())
@@ -109,6 +113,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <typeparamref name="ELEMENT_T"/> 型のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<ELEMENT_T> AsEnumerable<ELEMENT_T>(this ReadOnlyMemory<ELEMENT_T> source)
         {
             for (var index = 0; index < source.Length; ++index)

@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Diagnostics.Contracts;
+using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
 {
@@ -14,6 +15,7 @@ namespace Game.SudokuSolver
         /// セルの位置を示す <see cref="string"/> オブジェクトを返します。
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        [Pure]
         internal static string ToFriendlyString(this SudokuBoardCellPosition position)
             => (position.Column, position.Row).ToFriendlyString();
     }

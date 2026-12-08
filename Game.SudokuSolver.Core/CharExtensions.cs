@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -14,6 +15,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellDigit ToCellDigit(this char digitChar)
         {

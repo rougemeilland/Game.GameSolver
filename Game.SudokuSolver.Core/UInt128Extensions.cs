@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
@@ -45,6 +46,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合の要素が一つだけであるならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this UInt128 cellIndexBitSet)
             => UInt128.IsPow2(cellIndexBitSet);
@@ -58,6 +60,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// ビット集合に含まれる要素の数を示す <see cref="ushort"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this UInt128 cellIndexBitSet)
         {
@@ -79,6 +82,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値を返します。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellIndex GetOneCellIndex(this UInt128 cellIndexBitSet)
         {
@@ -104,6 +108,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellIndex AsSingleCellIndex(this UInt128 cellIndexBitSet)
         {
@@ -133,6 +138,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の 3 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellIndex firstCellIndex, SudokuBoardCellIndex secondCellIndex) SplitAsPairCellIndexes(this UInt128 cellIndexBitSet)
         {
@@ -164,6 +170,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の 3 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellIndex firstCellIndex, SudokuBoardCellIndex secondCellIndex, SudokuBoardCellIndex thirdCellIndex) SplitAsTripleCellIndexes(this UInt128 cellIndexBitSet)
         {
@@ -197,6 +204,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> の 4 個組のタプルです。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public static (SudokuBoardCellIndex firstCellIndex, SudokuBoardCellIndex secondCellIndex, SudokuBoardCellIndex thirdCellIndex, SudokuBoardCellIndex fourthCellIndex) SplitAsQuadCellIndexes(this UInt128 cellIndexBitSet)
         {
@@ -227,6 +235,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セル位置の列毎の和集合を示す <see cref="SudokuBoardCellColumnBitSet"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellColumnBitSet GetUnionByColumn(this UInt128 cellIndexBitSet)
         {
@@ -255,6 +264,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セル位置の行毎の和集合を示す <see cref="SudokuBoardCellRowBitSet"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellRowBitSet GetUnionByRow(this UInt128 cellIndexBitSet)
         {
@@ -283,6 +293,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セル位置のブロック毎の和集合を示す <see cref="SudokuBoardCellBlockBitSet"/> です。
         /// </returns>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public static SudokuBoardCellBlockBitSet GetUnionByBlock(this UInt128 cellIndexBitSet)
         {
@@ -312,6 +323,7 @@ namespace Game.SudokuSolver
         /// セルの位置の積集合を示す <see cref="UInt128"/> 値を返します。
         /// ただし、<paramref name="cellIndexBitSet"/> が空集合である場合は、全ての要素のビットが 1 である集合を示す <see cref="UInt128"/> 値を返します。
         /// </returns>
+        [Pure]
         public static UInt128 ToVisibleCellsIntersectionBitSet(this UInt128 cellIndexBitSet)
         {
 #if DEBUG
@@ -345,6 +357,7 @@ namespace Game.SudokuSolver
         /// <paramref name="cellIndexBitSet"/> で指定された集合の要素のセルが全て同じ列に存在する場合は <see langword="true"/> を返します。
         /// そうではない場合は <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         public static bool ExistAllCellsInOneColumn(this UInt128 cellIndexBitSet, out SudokuBoardCellColumn column)
         {
 #if DEBUG
@@ -383,6 +396,7 @@ namespace Game.SudokuSolver
         /// <paramref name="cellIndexBitSet"/> で指定された集合の要素のセルが全て同じ行に存在する場合は <see langword="true"/> を返します。
         /// そうではない場合は <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         public static bool ExistAllCellsInOneRow(this UInt128 cellIndexBitSet, out SudokuBoardCellRow row)
         {
 #if DEBUG
@@ -420,6 +434,7 @@ namespace Game.SudokuSolver
         /// <paramref name="cellIndexBitSet"/> で指定された集合の要素のセルが全て同じブロックに存在する場合は <see langword="true"/> を返します。
         /// そうではない場合は <see langword="false"/> を返します。
         /// </returns>
+        [Pure]
         public static bool ExistAllCellsInOneBlock(this UInt128 cellIndexBitSet, out SudokuBoardCellBlock block)
         {
 #if DEBUG
@@ -452,6 +467,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellPosition"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellIndex> EnumerateAsCellIndexes(this UInt128 cellIndexBitSet)
         {
 #if DEBUG
@@ -485,6 +501,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="columnsBuffer"/> に格納された実際の要素の範囲を示す <see cref="ReadOnlyMemory{T}"/> 値です。
         /// </returns>
+        [Pure]
         public static ReadOnlyMemory<(SudokuBoardCellColumn column, ushort cellCount)> ExtractColumnsByCellCount(this UInt128 cellIndexBitSet, Memory<(SudokuBoardCellColumn column, ushort cellCount)> columnsBuffer, ushort minCount = 0, ushort maxCount = 9)
         {
 #if DEBUG
@@ -523,6 +540,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="rowsBuffer"/> に格納された実際の要素の範囲を示す <see cref="ReadOnlyMemory{T}"/> 値です。
         /// </returns>
+        [Pure]
         public static ReadOnlyMemory<(SudokuBoardCellRow row, ushort cellCount)> ExtractRowsByCellCount(this UInt128 cellIndexBitSet, Memory<(SudokuBoardCellRow row, ushort cellCount)> rowsBuffer, ushort minCount = 0, ushort maxCount = 9)
         {
 #if DEBUG
@@ -561,6 +579,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// <paramref name="blocksBuffer"/> に格納された実際の要素の範囲を示す <see cref="ReadOnlyMemory{T}"/> 値です。
         /// </returns>
+        [Pure]
         public static ReadOnlyMemory<(SudokuBoardCellBlock block, ushort cellCount)> ExtractBlocksByCellCount(this UInt128 cellIndexBitSet, Memory<(SudokuBoardCellBlock block, ushort cellCount)> blocksBuffer, ushort minCount = 0, ushort maxCount = 9)
         {
 #if DEBUG
@@ -593,6 +612,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値のシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateAsCellNotes(this UInt128 cellIndexBitSet, SudokuBoardCellDigit cellNoteDigit)
         {
 #if DEBUG
@@ -619,6 +639,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="string"/> オブジェクトの列挙子を返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<string> EnumerateAsCellPositionTexts(this UInt128 cellIndexBitSet)
         {
 #if DEBUG
@@ -646,6 +667,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの位置を示す <see cref="SudokuBoardCellPosition"/> と セルの背景効果を示す <see cref="SudokuBoardCellBackgroundEffect"/> 値のペアのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<(SudokuBoardCellIndex cellIndex, SudokuBoardCellBackgroundEffect effect)> EnumerateAsCellBackgroundEffects(this UInt128 cellIndexBitSet, SudokuBoardCellBackgroundEffect effect)
         {
 #if DEBUG
@@ -675,6 +697,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値とセルの数字の候補の表示効果を示す <see cref="SudokuBoardCellNoteEffect"/> のペアのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> EnumerateAsCellNoteEffects(this UInt128 cellIndexBitSet, SudokuBoardCellDigit cellNoteDigit, SudokuBoardCellNoteEffect effect)
         {
             while (cellIndexBitSet != 0)
@@ -699,6 +722,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルの数字の候補を示す <see cref="SudokuBoardCellPositionDigit"/> 値とセルの数字の候補の表示効果を示す <see cref="SudokuBoardCellNoteEffect"/> のペアのシーケンスを返します。
         /// </returns>
+        [Pure]
         internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> EnumerateAsCellNoteEffects(this UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteDigitBitSet, SudokuBoardCellNoteEffect effect)
         {
             while (cellIndexBitSet != 0)
@@ -717,6 +741,7 @@ namespace Game.SudokuSolver
 
 #if DEBUG
 
+        [Pure]
         internal static void PrintToDebugConsole(this UInt128 cellIndexBitSet, string title)
         {
             var mask = UInt128.One;
