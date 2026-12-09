@@ -32,8 +32,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ6の適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
-        /// ユニーク・レクタングル タイプ6が適用可能ではない場合は、空の列挙子を返します。
+        /// ユニーク・レクタングル タイプ6の適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトのシーケンスを返します。
+        /// ユニーク・レクタングル タイプ6が適用可能ではない場合は、空のシーケンスを返します。
         /// </returns>
         public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {

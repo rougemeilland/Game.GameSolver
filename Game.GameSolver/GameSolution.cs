@@ -38,7 +38,7 @@ namespace Game.GameSolver
         /// ゲームの盤面の履歴を初期の盤面から最後の盤面まで取得します。
         /// </summary>
         /// <value>
-        /// ゲームの盤面の状態を示す <see cref="GameBoardState{STATE_T, OPERATION_T}"/> オブジェクトの列挙子です。
+        /// ゲームの盤面の状態を示す <see cref="GameBoardState{STATE_T, OPERATION_T}"/> オブジェクトのシーケンスです。
         /// </value>
         public IEnumerable<STATE_T> StateHistory
         {

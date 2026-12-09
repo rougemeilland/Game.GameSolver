@@ -35,8 +35,8 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 仮に数字を確定して新たな解決を開始する <see cref="SudokuGameBoard"/> オブジェクトを取得するデリゲータです。
         /// </param>
         /// <returns>
-        /// 強制チェーンの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
-        /// 強制チェーンが適用可能ではない場合は、空の列挙子を返します。
+        /// 強制チェーンの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトのシーケンスを返します。
+        /// 強制チェーンが適用可能ではない場合は、空のシーケンスを返します。
         /// </returns>
         public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws, Func<SudokuBoardCellIndex, SudokuBoardCellDigit, SudokuGameBoard> newGameBoardGetter)
         {

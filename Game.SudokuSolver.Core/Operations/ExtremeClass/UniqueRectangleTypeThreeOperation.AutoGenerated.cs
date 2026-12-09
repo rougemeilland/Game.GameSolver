@@ -24,7 +24,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>
@@ -112,7 +112,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>
@@ -212,7 +212,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>
@@ -324,7 +324,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>
@@ -448,7 +448,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>
@@ -584,7 +584,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
         /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。
         /// </param>
         /// <returns>
-        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。
+        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>allianceMemberCellBitSet</term>

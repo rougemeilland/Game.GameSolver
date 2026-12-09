@@ -41,8 +41,8 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </param>
         /// <returns>
-        /// スー・デ・コックの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
-        /// スー・デ・コックが適用可能ではない場合は、空の列挙子を返します。
+        /// スー・デ・コックの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトのシーケンスを返します。
+        /// スー・デ・コックが適用可能ではない場合は、空のシーケンスを返します。
         /// </returns>
         public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {

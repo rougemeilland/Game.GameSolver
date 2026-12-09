@@ -637,7 +637,7 @@ namespace Game.SudokuSolver
         /// セルの番号のビット集合を示す <see cref="UInt128"/> 値です。
         /// </param>
         /// <returns>
-        /// セルの位置を示す <see cref="string"/> オブジェクトの列挙子を返します。
+        /// セルの位置を示す <see cref="string"/> オブジェクトのシーケンスを返します。
         /// </returns>
         [Pure]
         internal static IEnumerable<string> EnumerateAsCellPositionTexts(this UInt128 cellIndexBitSet)

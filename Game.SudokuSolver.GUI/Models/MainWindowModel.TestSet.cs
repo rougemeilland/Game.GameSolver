@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_AvoidableRectangleTypeTwo2();
+            => CreateModelForTestBivalueUniversalGravePlusOne2();
 
         #region Generic Example
 
@@ -1590,6 +1590,68 @@ namespace Game.SudokuSolver.GUI.Models
                  SudokuBoardOperationType.AvoidableRectangleTypeTwo,
                  // 別の定石で 5行4列 の数字の候補 1 をあらかじめ消しておかないと Avoidable Rectangle Type 2 が適用されない。
                  "541");
+
+        #endregion
+
+        #region BUG+1
+
+        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1()
+            => new(
+                CreateBoardDigits(
+                    "130589004" +
+                    "905741800" +
+                    "874002951" +
+                    "658493127" +
+                    "490007385" +
+                    "307805496" +
+                    "789054600" +
+                    "243906508" +
+                    "500008049"),
+                 SudokuBoardOperationType.BivalueUniversalGravePlusOne);
+
+        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1_Replaced1()
+            => new(
+                CreateBoardDigits(
+                    // 1 と 2 を交換済
+                    "230589004" +
+                    "905742800" +
+                    "874001952" +
+                    "658493217" +
+                    "490007385" +
+                    "307805496" +
+                    "789054600" +
+                    "143906508" +
+                    "500008049"),
+                 SudokuBoardOperationType.BivalueUniversalGravePlusOne);
+
+        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1_Replaced2()
+            => new(
+                CreateBoardDigits(
+                    // 1 と 6 を交換済
+                    "630589004" +
+                    "905746800" +
+                    "874002956" +
+                    "158493627" +
+                    "490007385" +
+                    "307805491" +
+                    "789054100" +
+                    "243901508" +
+                    "500008049"),
+                 SudokuBoardOperationType.BivalueUniversalGravePlusOne);
+
+        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne2()
+            => new(
+                CreateBoardDigits(
+                    "352748169" +
+                    "146529387" +
+                    "789316524" +
+                    "815463972" +
+                    "427895631" +
+                    "693172000" +
+                    "500080203" +
+                    "230051700" +
+                    "900230000"),
+                 SudokuBoardOperationType.BivalueUniversalGravePlusOne);
 
         #endregion
 

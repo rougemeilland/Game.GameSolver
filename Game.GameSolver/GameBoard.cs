@@ -82,7 +82,7 @@ namespace Game.GameSolver
         /// 求める解答の数の最大値です。
         /// </param>
         /// <returns>
-        /// ゲームの解答とその解法を示す <see cref="GameSolution{STATE_T, OPERATION_T}"/> の列挙子です。
+        /// ゲームの解答とその解法を示す <see cref="GameSolution{STATE_T, OPERATION_T}"/> のコレクションを返します。
         /// </returns>
         protected GameSolutionCollection<STATE_T, OPERATION_T> SolveCore(int maxSolutionCount)
         {

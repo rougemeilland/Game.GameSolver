@@ -170,7 +170,7 @@ namespace Game.GameSolver
         /// 現在の盤面から次の盤面を可能な限り列挙します。
         /// </summary>
         /// <returns>
-        /// 次の盤面を表す <typeparamref name="STATE_T"/> オブジェクトの列挙子です。
+        /// 次の盤面を表す <typeparamref name="STATE_T"/> オブジェクトのシーケンスを返します。
         /// </returns>
         public IEnumerable<STATE_T> EnumerateNextState()
         {
@@ -223,14 +223,14 @@ namespace Game.GameSolver
         /// 現在の盤面から採り得るオペレーションを全て列挙します。
         /// </summary>
         /// <returns>
-        /// <typeparamref name="OPERATION_T"/> オブジェクトの列挙子です。
+        /// <typeparamref name="OPERATION_T"/> オブジェクトのシーケンスです。
         /// </returns>
         /// <remarks>
         /// <list type="bullet">
         /// <item>
         /// <term>開発者へ</term>
         /// <description>
-        /// このメソッドが返す列挙子は必ず一つ以上の要素を返さなければなりません。
+        /// このメソッドが返すシーケンスは必ず一つ以上の要素を返さなければなりません。
         /// もし、採り得るオペレーションが存在しない場合は、そういう状況を失敗として報告するオペレーションを返すようにしてください。
         /// </description>
         /// </item>

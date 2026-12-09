@@ -83,13 +83,13 @@ namespace Game.SudokuSolver
         /// セルの数字のコレクションをセルの位置と数字のコレクションに変換します。
         /// </summary>
         /// <param name="cellDigits">
-        /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値の列挙子です。
+        /// セルの数字を示す <see cref="SudokuBoardCellDigit"/> 値のシーケンスです。
         /// </param>
         /// <param name="cellIndex">
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
         /// </param>
         /// <returns>
-        /// セルの位置と数字を示す <see cref="SudokuBoardCellPosition"/> 値の列挙子を返します。
+        /// セルの位置と数字を示す <see cref="SudokuBoardCellPosition"/> 値のシーケンスを返します。
         /// </returns>
         [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> ToCells(this IEnumerable<SudokuBoardCellDigit> cellDigits, SudokuBoardCellIndex cellIndex)

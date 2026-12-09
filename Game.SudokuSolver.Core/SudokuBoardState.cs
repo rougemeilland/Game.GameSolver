@@ -290,6 +290,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.Pointing => PointingOperation.EnumerateMatchedPatterns(workspace),
                         #endregion
                         #region HardClass
+                        SudokuBoardOperationType.BivalueUniversalGravePlusOne => BivalueUniversalGravePlusOne.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.HiddenPair => HiddenPairOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.NakedQuad => NakedQuadOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.Skyscraper => SkyscraperOperation.EnumerateMatchedPatterns(workspace),
@@ -385,7 +386,8 @@ namespace Game.SudokuSolver
             #region HardClass
 
             operation =
-                HiddenPairOperation.EnumerateMatchedPatterns(workspace)
+                BivalueUniversalGravePlusOne.EnumerateMatchedPatterns(workspace)
+                .Concat(HiddenPairOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(NakedQuadOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(SkyscraperOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(SwordfishOperation.EnumerateMatchedPatterns(workspace))

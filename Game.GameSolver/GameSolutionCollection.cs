@@ -39,10 +39,10 @@ namespace Game.GameSolver
         public int ActualSolutionCount { get; }
 
         /// <summary>
-        /// 解答のコレクションの列挙子を取得します。
+        /// 解答のコレクションのシーケンスを取得します。
         /// </summary>
         /// <value>
-        /// 解答を示す <see cref="GameSolutionCollection{STATE_T, OPERATION_T}"/> オブジェクトの列挙子です。
+        /// 解答を示す <see cref="GameSolutionCollection{STATE_T, OPERATION_T}"/> オブジェクトのシーケンスを返します。
         /// </value>
         public IEnumerable<GameSolution<STATE_T, OPERATION_T>> Solutions { get; }
     }

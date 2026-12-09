@@ -37,10 +37,10 @@ namespace Game.SudokuSolver
         public int ActualSolutionCount { get; }
 
         /// <summary>
-        /// 解答のコレクションの列挙子を取得します。
+        /// 解答を示すオブジェクトのシーケンスを取得します。
         /// </summary>
         /// <value>
-        /// 解答を示す <see cref="GameSolutionCollection{STATE_T, OPERATION_T}"/> オブジェクトの列挙子です。
+        /// 解答を示す <see cref="GameSolutionCollection{STATE_T, OPERATION_T}"/> オブジェクトのシーケンスです。
         /// </value>
         public IEnumerable<SudokuSolution> Solutions { get; }
     }

@@ -13,13 +13,13 @@ namespace Game.SudokuSolver
         /// シーケンスの要素の型です。
         /// </typeparam>
         /// <param name="first">
-        /// 最初のシーケンスの列挙子です。
+        /// 最初のシーケンスのシーケンスです。
         /// </param>
         /// <param name="condition">
         /// 二番目のシーケンスを結合するかどうかの <see cref="bool"/> 値です。
         /// </param>
         /// <param name="second">
-        /// 二番目のシーケンスの列挙子です。
+        /// 二番目のシーケンスのシーケンスです。
         /// </param>
         /// <returns>
         /// <paramref name="condition"/> が <see langword="true"/> の場合は、<paramref name="first"/> と <paramref name="second"/> を結合したシーケンスを返します。
@@ -38,19 +38,19 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 二つのシーケンスのうち最初のシーケンスが空である場合だけ二つ目のシーケンスを返す列挙子を取得します。
+        /// 二つのシーケンスのうち最初のシーケンスが空である場合だけ二つ目のシーケンスを返すシーケンスを取得します。
         /// </summary>
         /// <typeparam name="ELEMENT_T">
         /// シーケンスの要素の型です。
         /// </typeparam>
         /// <param name="first">
-        /// 最初のシーケンスの列挙子です。
+        /// 最初のシーケンスです。
         /// </param>
         /// <param name="second">
-        /// 二番目のシーケンスの列挙子です。
+        /// 二番目のシーケンスです。
         /// </param>
         /// <returns>
-        /// <paramref name="first"/> が空でなければ <paramref name="first"/> の要素が、そうではない場合は <paramref name="second"/> の要素が返る列挙子を返します。
+        /// <paramref name="first"/> が空でなければ <paramref name="first"/> の要素を、そうではない場合は <paramref name="second"/> の要素を列挙するシーケンスを返します。
         /// </returns>
         [Pure]
         internal static IEnumerable<ELEMENT_T> ConcatIfNone<ELEMENT_T>(this IEnumerable<ELEMENT_T> first, IEnumerable<ELEMENT_T> second)

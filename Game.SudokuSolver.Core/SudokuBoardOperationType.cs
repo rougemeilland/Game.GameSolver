@@ -60,6 +60,11 @@
         #region HardClass
 
         /// <summary>
+        /// BUG+1
+        /// </summary>
+        BivalueUniversalGravePlusOne,
+
+        /// <summary>
         /// Hidden Pair
         /// </summary>
         HiddenPair,

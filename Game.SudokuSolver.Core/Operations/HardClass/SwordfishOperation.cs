@@ -68,8 +68,8 @@ namespace Game.SudokuSolver.Operations.HardClass
         /// 盤面の状態を示す <see cref="SudokuBoardWorkspace"/> オブジェクトです。
         /// </param>
         /// <returns>
-        /// ソードフィッシュの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトの列挙子を返します。
-        /// ソードフィッシュが適用可能ではない場合は、空の列挙子を返します。
+        /// ソードフィッシュの適用方法の詳細を示す <see cref="SudokuBoardOperation"/> オブジェクトのシーケンスを返します。
+        /// ソードフィッシュが適用可能ではない場合は、空のシーケンスを返します。
         /// </returns>
         public static IEnumerable<SudokuBoardOperation> EnumerateMatchedPatterns(SudokuBoardWorkspace ws)
         {

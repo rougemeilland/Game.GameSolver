@@ -144,7 +144,7 @@ namespace Game.SudokuSolver
         /// 省略時の既定値は 7 です。
         /// </param>
         /// <returns>
-        /// 以下のメンバーのタプルの列挙子を返します。
+        /// 以下のメンバーのタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>row1</term>
@@ -321,7 +321,7 @@ namespace Game.SudokuSolver
         /// 省略時の既定値は 7 です。
         /// </param>
         /// <returns>
-        /// 以下のメンバーのタプルの列挙子を返します。
+        /// 以下のメンバーのタプルのシーケンスを返します。
         /// <list type="bullet">
         /// <item>
         /// <term>row1</term>

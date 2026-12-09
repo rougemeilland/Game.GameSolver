@@ -753,7 +753,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"        /// ユニーク・レクタングル タイプ3の適用対象のセルの位置を格納するための一時的なバッファです。個のバッファのサイズは 7 以上である必要があります。");
                     sourceWriter.WriteLine($"        /// </param>");
                     sourceWriter.WriteLine($"        /// <returns>");
-                    sourceWriter.WriteLine($"        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルの列挙子を返します。");
+                    sourceWriter.WriteLine($"        /// ユニーク・レクタングル タイプ3を適用可能な配置の情報を示す以下のメンバーを持つタプルのシーケンスを返します。");
                     sourceWriter.WriteLine($"        /// <list type=\"bullet\">");
                     sourceWriter.WriteLine($"        /// <item>");
                     sourceWriter.WriteLine($"        /// <term>allianceMemberCellBitSet</term>");
@@ -938,7 +938,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"        /// 排除可能なセルの数字の候補を示す <see cref=\"SudokuBoardCellPositionDigit\"/> 値を格納する作業用の配列です。配列のサイズは 135 以上でなければなりません。135 はラインハウスとブロックハウスに属するセルの数字の候補の数の最大値です。(15 * 9 == 135)");
                     sourceWriter.WriteLine($"        /// </param>");
                     sourceWriter.WriteLine($"        /// <returns>");
-                    sourceWriter.WriteLine($"        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref=\"SueDeCoqOperation\"/> オブジェクトの列挙子を返します。");
+                    sourceWriter.WriteLine($"        /// スー・デ・コックの適用の適用方法の詳細を示す <see cref=\"SueDeCoqOperation\"/> オブジェクトのシーケンスを返します。");
                     sourceWriter.WriteLine($"        /// </returns>");
                     sourceWriter.WriteLine($"        /// <remarks>");
                     sourceWriter.WriteLine($"        /// <para>");
