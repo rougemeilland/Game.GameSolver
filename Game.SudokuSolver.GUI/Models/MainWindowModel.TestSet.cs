@@ -6,7 +6,7 @@ namespace Game.SudokuSolver.GUI.Models
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTestBivalueUniversalGravePlusOne2();
+            => CreateModelForTest_XYWing3();
 
         #region Generic Example
 
@@ -1595,7 +1595,7 @@ namespace Game.SudokuSolver.GUI.Models
 
         #region BUG+1
 
-        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1()
+        private static SudokuGameBoard CreateModelForTest_BivalueUniversalGravePlusOne1()
             => new(
                 CreateBoardDigits(
                     "130589004" +
@@ -1609,7 +1609,7 @@ namespace Game.SudokuSolver.GUI.Models
                     "500008049"),
                  SudokuBoardOperationType.BivalueUniversalGravePlusOne);
 
-        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1_Replaced1()
+        private static SudokuGameBoard CreateModelForTest_BivalueUniversalGravePlusOne1_Replaced1()
             => new(
                 CreateBoardDigits(
                     // 1 と 2 を交換済
@@ -1624,7 +1624,7 @@ namespace Game.SudokuSolver.GUI.Models
                     "500008049"),
                  SudokuBoardOperationType.BivalueUniversalGravePlusOne);
 
-        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne1_Replaced2()
+        private static SudokuGameBoard CreateModelForTest_BivalueUniversalGravePlusOne1_Replaced2()
             => new(
                 CreateBoardDigits(
                     // 1 と 6 を交換済
@@ -1639,7 +1639,7 @@ namespace Game.SudokuSolver.GUI.Models
                     "500008049"),
                  SudokuBoardOperationType.BivalueUniversalGravePlusOne);
 
-        private static SudokuGameBoard CreateModelForTestBivalueUniversalGravePlusOne2()
+        private static SudokuGameBoard CreateModelForTest_BivalueUniversalGravePlusOne2()
             => new(
                 CreateBoardDigits(
                     "352748169" +
@@ -1652,6 +1652,54 @@ namespace Game.SudokuSolver.GUI.Models
                     "230051700" +
                     "900230000"),
                  SudokuBoardOperationType.BivalueUniversalGravePlusOne);
+
+        #endregion
+
+        #region XY-Wing
+
+        private static SudokuGameBoard CreateModelForTest_XYWing1()
+            => new(
+                CreateBoardDigits(
+                    "060000325" +
+                    "300001796" +
+                    "590030814" +
+                    "604093102" +
+                    "010002403" +
+                    "230000908" +
+                    "076300049" +
+                    "020004637" +
+                    "003000081"),
+                 SudokuBoardOperationType.XYWing,
+                 // 別の定石で 6行6列 の数字の候補 7 をあらかじめ消しておかないと XY-Wing が適用されない。
+                 "667");
+
+        private static SudokuGameBoard CreateModelForTest_XYWing2()
+            => new(
+                CreateBoardDigits(
+                    "012000400" +
+                    "456879231" +
+                    "830412060" +
+                    "023540819" +
+                    "045108723" +
+                    "180020654" +
+                    "274000100" +
+                    "591284376" +
+                    "368701042"),
+                 SudokuBoardOperationType.XYWing);
+
+        private static SudokuGameBoard CreateModelForTest_XYWing3()
+            => new(
+                CreateBoardDigits(
+                    "136000289" +
+                    "872369514" +
+                    "459812736" +
+                    "945623178" +
+                    "761985423" +
+                    "328741965" +
+                    "280000600" +
+                    "500206800" +
+                    "607008302"),
+                 SudokuBoardOperationType.XYWing);
 
         #endregion
 

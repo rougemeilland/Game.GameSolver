@@ -198,6 +198,11 @@
         /// </summary>
         UniqueRectangleTypeThree,
 
+        /// <summary>
+        /// XY-Wing
+        /// </summary>
+        XYWing,
+
         #endregion
 
         #region InsaneClass
