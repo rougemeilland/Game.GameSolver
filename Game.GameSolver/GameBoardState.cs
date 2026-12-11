@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -172,6 +173,7 @@ namespace Game.GameSolver
         /// <returns>
         /// 次の盤面を表す <typeparamref name="STATE_T"/> オブジェクトのシーケンスを返します。
         /// </returns>
+        [Pure]
         public IEnumerable<STATE_T> EnumerateNextState()
         {
 #if DEBUG
@@ -217,6 +219,7 @@ namespace Game.GameSolver
         /// また、配列のサイズが可能な限り小さくなるようにパッキング方法を工夫してください。
         /// </para>
         /// </remarks>
+        [Pure]
         internal protected abstract ReadOnlyMemory<uint> GenerateUniqueKeySource();
 
         /// <summary>
@@ -236,6 +239,7 @@ namespace Game.GameSolver
         /// </item>
         /// </list>
         /// </remarks>
+        [Pure]
         protected abstract IEnumerable<OPERATION_T> EnumerateNextOperations();
 
         /// <summary>
@@ -247,6 +251,7 @@ namespace Game.GameSolver
         /// <returns>
         /// 生成された新たな盤面を示す <typeparamref name="STATE_T"/> オブジェクトです。
         /// </returns>
+        [Pure]
         protected abstract STATE_T GenerateNextState(OPERATION_T operation);
     }
 }

@@ -589,6 +589,7 @@ namespace SourceGenerator
                 try
                 {
                     using var sourceWriter = new StreamWriter(outputPath, false, Encoding.UTF8);
+                    sourceWriter.WriteLine("using System.Diagnostics.Contracts;");
                     sourceWriter.WriteLine("using System.Runtime.CompilerServices;");
                     sourceWriter.WriteLine();
                     sourceWriter.WriteLine("namespace Game.SudokuSolver");
@@ -659,6 +660,7 @@ namespace SourceGenerator
                     sourceWriter.WriteLine("        /// <remarks>");
                     sourceWriter.WriteLine("        /// 未確定セルの数字のメモの数の合計値は定石が適用される度に減少して盤面が完了すれば 0 になるので、進捗確認などの目的で使用することが出来ます。");
                     sourceWriter.WriteLine("        /// </remarks>");
+                    sourceWriter.WriteLine("        [Pure]");
                     sourceWriter.WriteLine("        [MethodImpl(MethodImplOptions.AggressiveOptimization)]");
                     sourceWriter.WriteLine("        public int GetTotalCellNoteCount()");
                     sourceWriter.WriteLine("        {");

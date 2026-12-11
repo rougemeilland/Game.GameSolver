@@ -11,6 +11,6 @@
     Title="MainWindow"
     SizeToContent="WidthAndHeight">
     <Grid>
-        <localControl:SudokuSolutionControl DataContext="{Binding SlideShow}"/>
+        <localControl:SudokuSolutionControl DataContext="{Binding SlideShow}" x:Name="SolutionsPanel" x:FieldModifier="private"/>
     </Grid>
 </Window>

@@ -102,6 +102,14 @@ namespace Game.SudokuSolver.Operations.HardClass
                     scanningCellIndexBitSet &= ~cellIndex.ToCellIndexBitSet();
                 }
 
+                if (additionalDigitCellIndex == SudokuBoardCellIndex.Undefined)
+                {
+                    // 3 個の数字の候補を持つセルが存在しない。
+
+                    // BUG+1 パターンは成立しないので検索を中断する。
+                    return (false, default, default, default);
+                }
+
                 // 数字の候補の数が 3 のセルが一つだけ存在し、その他のセルの数字の候補の数は 2 である。
 #if DEBUG
                 System.Diagnostics.Debug.Assert(additionalDigitBitSet.GetPopCount() == 3);

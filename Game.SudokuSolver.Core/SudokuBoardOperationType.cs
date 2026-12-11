@@ -203,6 +203,11 @@
         /// </summary>
         XYWing,
 
+        /// <summary>
+        /// XYZ-Wing
+        /// </summary>
+        XYZWing,
+
         #endregion
 
         #region InsaneClass

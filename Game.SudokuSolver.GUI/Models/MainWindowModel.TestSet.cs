@@ -1,12 +1,9 @@
-﻿using System;
-using System.Linq;
-
-namespace Game.SudokuSolver.GUI.Models
+﻿namespace Game.SudokuSolver.GUI.Models
 {
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_XYWing3();
+            => CreateModelForTest_XYZWing2();
 
         #region Generic Example
 
@@ -90,6 +87,8 @@ namespace Game.SudokuSolver.GUI.Models
                     "537400006" +
                     "241967538" +
                     "986523741"));
+
+        private static SudokuGameBoard CreateModelForTest_Import1() => new("1,3,6,0,0,0,2,8,9,8,7,2,3,6,9,5,1,4,4,5,9,8,1,2,7,3,6,9,4,5,6,2,3,1,7,8,7,6,1,9,8,5,4,2,3,3,2,8,7,4,1,9,6,5,2,8,0,0,0,0,6,0,0,5,0,0,2,0,6,8,0,0,6,0,7,0,0,8,3,0,2:1,3,6,45,57,47,2,8,9,8,7,2,3,6,9,5,1,4,4,5,9,8,1,2,7,3,6,9,4,5,6,2,3,1,7,8,7,6,1,9,8,5,4,2,3,3,2,8,7,4,1,9,6,5,2,8,34,145,579,47,6,59,17,5,19,4,2,37,6,8,49,17,6,19,7,14,59,8,3,459,2");
 
         #endregion
 
@@ -1703,6 +1702,38 @@ namespace Game.SudokuSolver.GUI.Models
 
         #endregion
 
+        #region XYZ-Wing
+
+        private static SudokuGameBoard CreateModelForTest_XYZWing1()
+            => new(
+                CreateBoardDigits(
+                    "274851369" +
+                    "951643782" +
+                    "368297000" +
+                    "009120000" +
+                    "025730000" +
+                    "006480200" +
+                    "002564973" +
+                    "543972618" +
+                    "697318524"),
+                 SudokuBoardOperationType.XYZWing);
+
+        private static SudokuGameBoard CreateModelForTest_XYZWing2()
+            => new(
+                CreateBoardDigits(
+                    "006078914" +
+                    "090400830" +
+                    "840039250" +
+                    "620094780" +
+                    "970005060" +
+                    "100067029" +
+                    "400900072" +
+                    "062740098" +
+                    "709002040"),
+                 SudokuBoardOperationType.XYZWing);
+
+        #endregion
+
         #region Sue de Coq
 
         private static SudokuGameBoard CreateModelForTest_SueDeCoq1()
@@ -1807,7 +1838,7 @@ namespace Game.SudokuSolver.GUI.Models
 
         #endregion
 
-        private static string[] CreateBoardDigits(string s, uint rotationCount = 0)
-            => [.. s.RotateSudokuBoardLayout(rotationCount).Select(c => c is < '0' or > '9' ? throw new ApplicationException() : c == '0' ? string.Empty : c.ToString())];
+        private static string CreateBoardDigits(string s, uint rotationCount = 0)
+            => s.RotateSudokuBoardLayout(rotationCount);
     }
 }

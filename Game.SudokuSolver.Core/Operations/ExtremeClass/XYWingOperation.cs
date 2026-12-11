@@ -200,7 +200,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             var yWingCellPositionText = yWingCellIndex.ToFriendlyString();
                             return
                                 $"まず、{pivotCellPositionText}のマスに着目します。\n" +
-                                $"{pivotCellPositionText}のマスの数字の候補は {cellNoteDigitTextX_Y} のみです。\n" +
+                                $"{pivotCellPositionText}のマスの数字の候補は {cellNoteDigitTextX_Y} の二つのみです。\n" +
                                 $"{pivotCellPositionText}のマスと同じハウス ({xWingHouseName}) に存在する{xWingCellPositionText}のマスも数字の候補が二つのみで、" +
                                 $"同じく" +
                                 $"{pivotCellPositionText}のマスと同じハウス ({yWingHouseName}) に存在する{yWingCellPositionText}のマスも数字の候補が二つのみです。\n" +

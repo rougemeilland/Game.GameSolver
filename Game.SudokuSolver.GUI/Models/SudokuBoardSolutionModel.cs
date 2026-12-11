@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Windows;
-using Game.SudokuSolver;
 using Game.GameSolver;
 
 namespace Game.SudokuSolver.GUI.Models

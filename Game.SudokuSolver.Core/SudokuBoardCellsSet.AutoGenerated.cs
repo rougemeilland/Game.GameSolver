@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Diagnostics.Contracts;
+using System.Runtime.CompilerServices;
 
 namespace Game.SudokuSolver
 {
@@ -98,6 +99,7 @@ namespace Game.SudokuSolver
         /// <remarks>
         /// 未確定セルの数字のメモの数の合計値は定石が適用される度に減少して盤面が完了すれば 0 になるので、進捗確認などの目的で使用することが出来ます。
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
         public int GetTotalCellNoteCount()
         {

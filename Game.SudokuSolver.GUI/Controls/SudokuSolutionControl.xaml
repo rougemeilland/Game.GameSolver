@@ -111,6 +111,5 @@
                 Style="{StaticResource RightArrowStyle}">
             </Button>
         </StackPanel>
-            
     </StackPanel>
 </UserControl>

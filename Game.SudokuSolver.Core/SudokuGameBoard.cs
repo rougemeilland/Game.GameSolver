@@ -12,28 +12,21 @@ namespace Game.SudokuSolver
         /// <summary>
         /// コンストラクタです。
         /// </summary>
-        /// <param name="initialCellDigits">
+        /// <param name="sudokuBoardLayout">
         /// <para>
-        /// 数独の初期盤面のセルの数字を示す <see cref="string"/> オブジェクトの配列です。
+        /// 数独の盤面のセルの数字を示す <see cref="string"/> オブジェクトです。
+        /// 以下のフォーマットを使用できます。
         /// </para>
         /// <para>
-        /// <paramref name="initialCellDigits"/> のサイズは 81 でなければなりません。
+        /// 左上のマスから右へ、一行ずつ順番にマスの数字を ',' (カンマ) または ' ' (空白) で区切って 81 個分並べた文字列です。
+        /// 数字で埋まっていないマスは '0' あるいは '.' (ピリオド) で表します。
+        /// 二つ以上の数字の候補があるマスは連続した数字で表します。
         /// </para>
         /// <para>
-        /// 数独の盤面のあるセルの位置が R 行 C 列である場合、それに対応する <paramref name="initialCellDigits"/> のインデックス値は R * 9 + C です。
+        /// 数字の候補の記載が必要ない場合は、マスの区切り文字の ',' (カンマ) および ' ' (空白) を省略できます。
         /// </para>
         /// <para>
-        /// 配列の要素は以下の何れかでなければなりません。
-        /// <list type="bullet">
-        /// <item>
-        /// <term>空文字列 (<see cref="string.Empty"/>)</term>
-        /// <description>その位置のセルの数字が不明であることを示します。</description>
-        /// </item>
-        /// <item>
-        /// <term>"1" から "9" までの数字の長さ 1 の文字列</term>
-        /// <description>その位置のセルはその数字に確定していることを示します。</description>
-        /// </item>
-        /// </list>
+        /// オプションとして、':' (コロン) または改行文字で区切って前述の文字列を二つ記述することが出来ます。この場合、前半が初期配置を意味し、後半が後から埋めた数字を意味します。
         /// </para>
         /// </param>
         /// <param name="highPriorityOperation">
@@ -54,11 +47,11 @@ namespace Game.SudokuSolver
         /// <param name="options">
         /// 数独の盤面および解法に関するオプションを示す <see cref="SudokuGameBoardOptions"/> 値です。省略時の既定値は <see cref="SudokuGameBoardOptions.None"/> です。
         /// </param>
-        public SudokuGameBoard(ReadOnlySpan<string> initialCellDigits,
+        public SudokuGameBoard(string sudokuBoardLayout,
             SudokuBoardOperationType highPriorityOperation = SudokuBoardOperationType.None,
             string initialExcludedCellNotes = "",
             SudokuGameBoardOptions options = SudokuGameBoardOptions.None)
-            : base(CreateInitialState(initialCellDigits, highPriorityOperation, initialExcludedCellNotes, options))
+            : base(CreateInitialState(sudokuBoardLayout, highPriorityOperation, initialExcludedCellNotes, options))
         {
         }
 
@@ -79,14 +72,11 @@ namespace Game.SudokuSolver
         public SudokuSolutionCollection Solve(int maxSolutionCount = 100)
             => new(SolveCore(maxSolutionCount));
 
-        private static Lazy<SudokuBoardState> CreateInitialState(ReadOnlySpan<string> initialCellDigits,
+        private static Lazy<SudokuBoardState> CreateInitialState(string sudokuBoardLayout,
             SudokuBoardOperationType highPriorityOperation,
             string initialExcludedCellNotes,
             SudokuGameBoardOptions options)
-        {
-            var copyOfInitialCellDigits = initialCellDigits.ToArray();
-            return new Lazy<SudokuBoardState>(() => new SudokuBoardState(copyOfInitialCellDigits, highPriorityOperation, initialExcludedCellNotes, options));
-        }
+            => new(() => new SudokuBoardState(sudokuBoardLayout, highPriorityOperation, initialExcludedCellNotes, options));
 
         private static Lazy<SudokuBoardState> CreateInitialState(SudokuBoardState source, SudokuBoardCellIndex determinedCellIndex, SudokuBoardCellDigit determinedCellDigit)
             => new(() => new SudokuBoardState(source, determinedCellIndex, determinedCellDigit));

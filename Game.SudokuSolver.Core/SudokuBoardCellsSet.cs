@@ -2,6 +2,8 @@
 using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Game.SudokuSolver
 {
@@ -9,6 +11,7 @@ namespace Game.SudokuSolver
     /// 数独の盤面のセルの数字および数字の候補の状態を示すクラスです。
     /// </summary>
     internal sealed partial class SudokuBoardCellsSet
+        : ISudokuBoardCellsSetInitializable
     {
         private const ushort _CELL_COUNT = SudokuBoardCellIndex.MaxValue - SudokuBoardCellIndex.MinValue + 1;
         private const ushort _IS_DETERMINED = 1 << 9;
@@ -18,11 +21,28 @@ namespace Game.SudokuSolver
         private readonly UInt128 _initialDigitsBitSet;
         private readonly ushort[] _cells = new ushort[_CELL_COUNT];
 
-        public SudokuBoardCellsSet(ReadOnlySpan<string> cellDigits)
+        /// <summary>
+        /// コンストラクタです。
+        /// </summary>
+        /// <param name="sudokuBoardLayout">
+        /// <para>
+        /// 数独の盤面のセルの数字を示す <see cref="string"/> オブジェクトです。
+        /// 以下のフォーマットを使用できます。
+        /// </para>
+        /// <para>
+        /// 左上のマスから右へ、一行ずつ順番にマスの数字を ',' (カンマ) または ' ' (空白) で区切って 81 個分並べた文字列です。
+        /// 数字で埋まっていないマスは '0' あるいは '.' (ピリオド) で表します。
+        /// 二つ以上の数字の候補があるマスは連続した数字で表します。
+        /// </para>
+        /// <para>
+        /// 数字の候補の記載が必要ない場合は、マスの区切り文字の ',' (カンマ) および ' ' (空白) を省略できます。
+        /// </para>
+        /// <para>
+        /// オプションとして、':' (コロン) または改行文字で区切って前述の文字列を二つ記述することが出来ます。この場合、前半が初期配置を意味し、後半が後から埋めた数字を意味します。
+        /// </para>
+        /// </param>
+        public SudokuBoardCellsSet(string sudokuBoardLayout)
         {
-            if (cellDigits.Length != _cells.Length)
-                throw new ArgumentException($"The size of the cell array must be {_cells.Length}.", nameof(cellDigits));
-
             _initialDigitsBitSet = 0;
             _cells.AsSpan().Fill(_ALL_NOTE_BIT_MASK);
 
@@ -31,20 +51,7 @@ namespace Game.SudokuSolver
             try
             {
 #endif
-                for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
-                {
-                    var cellDigitString = cellDigits[cellIndex - SudokuBoardCellIndex.FirstValue];
-                    if (cellDigitString.Length > 1)
-                        throw new ApplicationException();
-                    if (cellDigitString.Length > 0)
-                    {
-                        if (cellDigitString[0] is < '1' or > '9')
-                            throw new ApplicationException();
-                        if (!DetermineCellCore(cellIndex, cellDigitString[0].ToCellDigit()))
-                            throw new ApplicationException("Failed to initialize the board. There is likely a duplicate digit in one of the houses (row, column, or block).");
-                        _initialDigitsBitSet |= cellIndex.ToCellIndexBitSet();
-                    }
-                }
+                _initialDigitsBitSet = ParseSudokuBoardLayoutString(this, sudokuBoardLayout);
 #if DEBUG
             }
             catch (Exception)
@@ -321,6 +328,68 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
+        /// 盤面の状態を文字列にエクスポートします。
+        /// </summary>
+        /// <returns>
+        /// 盤面の状態を示す <see cref="string"/> オブジェクトを返します。
+        /// <list type="bullet">
+        /// <item>
+        /// <term>フォーマット</term>
+        /// <description>
+        /// 初期配置と現在の配置を各々規定の方式でエンコードした文字列を ':' (コロン) で区切って結合した文字列です。
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <term>エンコード方式</term>
+        /// <description>
+        /// 左上のマスから右へ、一行ずつ順番にマスの数字を ',' (カンマ) で区切って 81 個分並べて一つの文字列にします。
+        /// 数字で埋まっていないマスは '0' で表します。
+        /// 二つ以上の数字の候補があるマスは連続した数字で表します。
+        /// </description>
+        /// </item>
+        /// </list>
+        /// <para>
+        /// </para>
+        /// </returns>
+        [Pure]
+        public string ExportSudokuBoardLayout()
+        {
+            var sb = new StringBuilder(1617);
+            for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
+            {
+                if (IsInitiallyDetermined(cellIndex))
+                    _ = sb.Append(GetDeterminedCellDigit(cellIndex).ToCellDigitChar());
+                else
+                    _ = sb.Append('0');
+                if (cellIndex != SudokuBoardCellIndex.MaxValue)
+                    _ = sb.Append(',');
+            }
+
+            _ = sb.Append(':');
+            for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex <= SudokuBoardCellIndex.MaxValue; ++cellIndex)
+            {
+                if (IsDetermined(cellIndex))
+                {
+                    _ = sb.Append(GetDeterminedCellDigit(cellIndex).ToCellDigitChar());
+                }
+                else
+                {
+                    for (var scanningCellNoteDigitBitSet = GetCellNoteDigitBitSet(cellIndex); scanningCellNoteDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                    {
+                        var cellNoteDigit = scanningCellNoteDigitBitSet.GetOneCellDigit();
+                        _ = sb.Append(cellNoteDigit.ToCellDigitChar());
+                        scanningCellNoteDigitBitSet &= ~cellNoteDigit.ToCellDigitBitSet();
+                    }
+                }
+
+                if (cellIndex != SudokuBoardCellIndex.MaxValue)
+                    _ = sb.Append(',');
+            }
+
+            return sb.ToString();
+        }
+
+        /// <summary>
         /// 盤面の状態を 32bbit 配列にパックします。
         /// </summary>
         /// <returns>
@@ -349,6 +418,162 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         internal SudokuBoardCellsSet Clone() => new(_initialDigitsBitSet, _cells);
+
+        private static UInt128 ParseSudokuBoardLayoutString(ISudokuBoardCellsSetInitializable cells, string sudokuBoardLayout)
+        {
+            var initialDigitsBitSet = UInt128.Zero;
+            var match = GetSudokuBoardLayoutPattern().Match(sudokuBoardLayout);
+            if (!match.Success)
+                throw new ArgumentException("Invalid format string (Invalid characters are included)", nameof(sudokuBoardLayout));
+            var initialLayout = match.Groups["initialLayout"].Value;
+            var updatedLayoutGroup = match.Groups["updatedLayout"];
+            var currentLayout = updatedLayoutGroup.Success ? updatedLayoutGroup.Value : string.Empty;
+            var initialLayoutCells = initialLayout.Split(',', ' ');
+            if (initialLayoutCells.Length == 1)
+            {
+                if (initialLayoutCells[0].Length != 81)
+                    throw new ArgumentException("Invalid format string (Length of sequence of digits is not 81 in initial layout.)", nameof(sudokuBoardLayout));
+                for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex < SudokuBoardCellIndex.MinValue + initialLayoutCells[0].Length; ++cellIndex)
+                {
+                    var c = initialLayoutCells[0][cellIndex - SudokuBoardCellIndex.MinValue];
+                    if (InternalDetermineCellDigit(cells, cellIndex, c, "initial layout"))
+                        initialDigitsBitSet |= cellIndex.ToCellIndexBitSet();
+                }
+            }
+            else if (initialLayoutCells.Length == 81)
+            {
+                for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex < SudokuBoardCellIndex.MinValue + initialLayoutCells.Length; ++cellIndex)
+                {
+                    var s = initialLayoutCells[cellIndex - SudokuBoardCellIndex.MinValue];
+                    if (s.Length == 1)
+                    {
+                        if (InternalDetermineCellDigit(cells, cellIndex, s[0], "initial layout"))
+                            initialDigitsBitSet |= cellIndex.ToCellIndexBitSet();
+                    }
+                    else
+                    {
+                        throw new ArgumentException($"There are multiple numbers in the cells in the initial layout.: {GetCellPositionText(cellIndex)} in initial layout, '{s}')", nameof(sudokuBoardLayout));
+                    }
+                }
+            }
+            else
+            {
+                throw new ArgumentException("Invalid format string (Unknown format in initial layout)", nameof(sudokuBoardLayout));
+            }
+
+            if (currentLayout.Length > 0)
+            {
+                var currentLayoutCells = currentLayout.Split(',', ' ');
+                if (currentLayoutCells.Length == 1)
+                {
+                    if (currentLayoutCells[0].Length != 81)
+                        throw new ArgumentException("Invalid format string (Length of sequence of digits is not 81 in current layout)", nameof(sudokuBoardLayout));
+                    for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex < SudokuBoardCellIndex.MinValue + initialLayoutCells[0].Length; ++cellIndex)
+                    {
+                        var c = currentLayoutCells[0][cellIndex - SudokuBoardCellIndex.MinValue];
+                        if (cells.IsDetermined(cellIndex))
+                        {
+                            if (c is '.' or '0')
+                            {
+                                // 空白指定なので何もしない。
+                            }
+                            else if (c is >= '1' and <= '9')
+                            {
+                                if (cells.GetDeterminedCellDigit(cellIndex) != SudokuBoardCellDigit.One + (c - '1'))
+                                    throw new ArgumentException($"Invalid format string (There are cells where the numbers differ between the initial layout and the current layout.: {GetCellPositionText(cellIndex)})", nameof(sudokuBoardLayout));
+                            }
+                            else
+                            {
+                                throw new ArgumentException($"Invalid format string (Unexpected character is found.: {GetCellPositionText(cellIndex)} in current layout, '{c}')", nameof(sudokuBoardLayout));
+                            }
+                        }
+                        else
+                        {
+                            _ = InternalDetermineCellDigit(cells, cellIndex, c, "current layout");
+                        }
+                    }
+                }
+                else if (currentLayoutCells.Length == 81)
+                {
+                    for (var cellIndex = SudokuBoardCellIndex.MinValue; cellIndex < SudokuBoardCellIndex.MinValue + initialLayoutCells.Length; ++cellIndex)
+                    {
+                        var s = currentLayoutCells[cellIndex - SudokuBoardCellIndex.MinValue];
+                        if (s.Length == 1)
+                        {
+                            _ = InternalDetermineCellDigit(cells, cellIndex, s[0], "current layout");
+                        }
+                        else
+                        {
+                            if (s.Length > 9)
+                                throw new ArgumentException($"Invalid format string (The number of candidate digits for the cell exceeds 9.: {GetCellPositionText(cellIndex)} in current layout, '{s}')", nameof(sudokuBoardLayout));
+                            var cellNoteDigitBitSet = SudokuBoardCellDigitBitSet.None;
+                            for (var index = 0; index < s.Length; ++index)
+                            {
+                                var c = s[index];
+                                if (c is < '1' or > '9')
+                                    throw new ArgumentException($"Invalid format string (Unexpected character is found.: {GetCellPositionText(cellIndex)} in current layout, '{c}')", nameof(sudokuBoardLayout));
+                                var digit = c - '1' + SudokuBoardCellDigit.One;
+                                var digitBitSet = digit.ToCellDigitBitSet();
+                                if ((cellNoteDigitBitSet & digitBitSet) != SudokuBoardCellDigitBitSet.None)
+                                    throw new ArgumentException($"Invalid format string (There are duplicate candidates for the number in the cell.: {GetCellPositionText(cellIndex)} in current layout, '{c}')", nameof(sudokuBoardLayout));
+                                cellNoteDigitBitSet |= digitBitSet;
+                            }
+
+                            for (var scanningCellNoteDigitBitSet = cells.GetCellNoteDigitBitSet(cellIndex) & ~cellNoteDigitBitSet; scanningCellNoteDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                            {
+                                var cellNoteDigit = scanningCellNoteDigitBitSet.GetOneCellDigit();
+                                _ = cells.RemoveNote(cellIndex, cellNoteDigit);
+                                scanningCellNoteDigitBitSet &= ~cellNoteDigit.ToCellDigitBitSet();
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    throw new ArgumentException("Invalid format string (Unknown format in current layout)", nameof(sudokuBoardLayout));
+                }
+            }
+
+            return initialDigitsBitSet;
+
+            static bool InternalDetermineCellDigit(ISudokuBoardCellsSetInitializable cells, SudokuBoardCellIndex cellIndex, char c, string place)
+            {
+                if (c is '0' or '.')
+                {
+                    // 空白のセルなので何もしない。
+
+                    return false;
+                }
+                else if (c is >= '1' and <= '9')
+                {
+                    // 一つの数字が指定されている確定済みセル。
+
+                    var digit = c - '1' + SudokuBoardCellDigit.One;
+                    if (cells.IsDetermined(cellIndex))
+                    {
+                        if (cells.GetDeterminedCellDigit(cellIndex) != digit)
+                            throw new ArgumentException($"Invalid format string (The cell is already fixed with a different number.: {GetCellPositionText(cellIndex)} in {place}, '{c}')", nameof(sudokuBoardLayout));
+                        return true;
+                    }
+                    else
+                    {
+                        if (!cells.DetermineCell(cellIndex, digit))
+                            throw new ArgumentException($"Invalid format string (There are duplicate numbers within the house: {GetCellPositionText(cellIndex)} in {place}, '{c}')", nameof(sudokuBoardLayout));
+                        return true;
+                    }
+                }
+                else
+                {
+                    throw new ArgumentException($"Invalid format string (Unexpected character found: {GetCellPositionText(cellIndex)} in {place}, '{c}')", nameof(sudokuBoardLayout));
+                }
+            }
+
+            static string GetCellPositionText(SudokuBoardCellIndex cellIndex)
+            {
+                var (column, row, _) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex);
+                return $"R{(char)('1' + row - SudokuBoardCellRow.One)}C{(char)('1' + column - SudokuBoardCellColumn.One)}";
+            }
+        }
 
         private bool DetermineCellCore(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit digit)
         {
@@ -461,6 +686,7 @@ namespace Game.SudokuSolver
             return buffer;
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         private void ValidateInternalState()
         {
 #if DEBUG
@@ -521,5 +747,14 @@ namespace Game.SudokuSolver
             }
 #endif
         }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        bool ISudokuBoardCellsSetInitializable.DetermineCell(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit digit) => DetermineCellCore(cellIndex, digit);
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        bool ISudokuBoardCellsSetInitializable.RemoveNote(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit digit) => RemoveNoteCore(cellIndex, digit);
+
+        [GeneratedRegex("^(?<initialLayout>[0-9., ]+)((\r\n|\n|:)(?<updatedLayout>[0-9., ]+))?$", RegexOptions.ExplicitCapture | RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.CultureInvariant)]
+        private static partial Regex GetSudokuBoardLayoutPattern();
     }
 }

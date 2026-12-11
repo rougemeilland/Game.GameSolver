@@ -9,8 +9,47 @@
     xmlns:models="clr-namespace:Game.SudokuSolver.GUI.Models"
     d:DataContext="{d:DesignInstance Type=models:SudokuBoardModel}"
     mc:Ignorable="d">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="CopySymbolButtonTemplate" TargetType="Button">
+            <Grid>
+                <Path Fill="Gray" Stroke="Black" StrokeThickness="0" x:Name="CopySymbol">
+                    <Path.Data>
+                        <CombinedGeometry GeometryCombineMode="Union">
+                            <CombinedGeometry.Geometry1>
+                                <CombinedGeometry GeometryCombineMode="Exclude">
+                                    <CombinedGeometry.Geometry1>
+                                        <RectangleGeometry Rect="4,0,16,16" />
+                                    </CombinedGeometry.Geometry1>
+                                    <CombinedGeometry.Geometry2>
+                                        <RectangleGeometry Rect="0,3,17,17" />
+                                    </CombinedGeometry.Geometry2>
+                                </CombinedGeometry>
+                            </CombinedGeometry.Geometry1>
+                            <CombinedGeometry.Geometry2>
+                                <RectangleGeometry Rect="0,4,16,16" />
+                            </CombinedGeometry.Geometry2>
+                        </CombinedGeometry>
+                    </Path.Data>
+                </Path>
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="CopySymbol" Property="Fill" Value="DarkGray"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="CopySymbol" Property="Fill" Value="Gray"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style x:Key="CopySymbolStyle" TargetType="Button">
+            <EventSetter Event="Click" Handler="CopyButtonHandler"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template" Value="{StaticResource CopySymbolButtonTemplate}"/>
+        </Style>
+    </UserControl.Resources>
     <StackPanel Orientation="Vertical">
-        <Grid HorizontalAlignment="Center">
+        <Grid HorizontalAlignment="Center" x:Name="CellGrid" x:FieldModifier="private">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -284,6 +323,24 @@
                 <local:SudokuBoardCellControl DataContext="{Binding Cells[80]}"/>
             </Border>
         </Grid>
+        <Popup
+            PlacementTarget="{Binding ElementName=CellGrid}"
+            Placement="Top"
+            HorizontalOffset="100"
+            VerticalOffset="200"
+            AllowsTransparency="True"
+            PopupAnimation="Fade"
+            StaysOpen="True"
+            x:Name="ClipBoardInformationPopup"
+            x:FieldModifier="private">
+            <Border Background="#333333" CornerRadius="6" Padding="12,8" Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                </Border.Effect>
+                <TextBlock Text="盤面の配置をクリップボードにコピーしました" Foreground="White" FontSize="13"/>
+            </Border>
+        </Popup>
+        <Button HorizontalAlignment="Right" Margin="0,5,10,0" Style="{StaticResource CopySymbolStyle}" Click="CopyButtonHandler"/>
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="0,5,0,0" Visibility="{Binding OperationVisibility}">
             <Grid HorizontalAlignment="Center">
                 <Grid.ColumnDefinitions>

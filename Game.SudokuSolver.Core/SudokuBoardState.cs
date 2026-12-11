@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Game.GameSolver;
@@ -56,28 +57,21 @@ namespace Game.SudokuSolver
         /// <summary>
         /// 指定されたセルの数字のコレクションによって数独の盤面の状態を初期化します。
         /// </summary>
-        /// <param name="initialCellDigits">
+        /// <param name="sudokuBoardLayout">
         /// <para>
-        /// 数独の初期盤面のセルの数字を示す <see cref="string"/> オブジェクトの配列です。
+        /// 数独の盤面のセルの数字を示す <see cref="string"/> オブジェクトです。
+        /// 以下のフォーマットを使用できます。
         /// </para>
         /// <para>
-        /// <paramref name="initialCellDigits"/> のサイズは 81 でなければなりません。
+        /// 左上のマスから右へ、一行ずつ順番にマスの数字を ',' (カンマ) または ' ' (空白) で区切って 81 個分並べた文字列です。
+        /// 数字で埋まっていないマスは '0' あるいは '.' (ピリオド) で表します。
+        /// 二つ以上の数字の候補があるマスは連続した数字で表します。
         /// </para>
         /// <para>
-        /// 数独の盤面のあるセルの位置が R 行 C 列である場合、それに対応する <paramref name="initialCellDigits"/> のインデックス値は R * 9 + C です。
+        /// 数字の候補の記載が必要ない場合は、マスの区切り文字の ',' (カンマ) および ' ' (空白) を省略できます。
         /// </para>
         /// <para>
-        /// 配列の要素は以下の何れかでなければなりません。
-        /// <list type="bullet">
-        /// <item>
-        /// <term>空文字列 (<see cref="string.Empty"/>)</term>
-        /// <description>その位置のセルの数字が不明であることを示します。</description>
-        /// </item>
-        /// <item>
-        /// <term>"1" から "9" までの数字の長さ 1 の文字列</term>
-        /// <description>その位置のセルはその数字に確定していることを示します。</description>
-        /// </item>
-        /// </list>
+        /// オプションとして、':' (コロン) または改行文字で区切って前述の文字列を二つ記述することが出来ます。この場合、前半が初期配置を意味し、後半が後から埋めた数字を意味します。
         /// </para>
         /// </param>
         /// <param name="highPriorityOperation">
@@ -99,24 +93,18 @@ namespace Game.SudokuSolver
         /// 数独の盤面および解法に関するオプションを示す <see cref="SudokuGameBoardOptions"/> 値です。省略時の既定値は <see cref="SudokuGameBoardOptions.None"/> です。
         /// </param>
         /// <exception cref="ArgumentException">
-        /// <paramref name="initialCellDigits"/> のサイズが 81 ではありません。
+        /// <paramref name="sudokuBoardLayout"/> の形式に誤りがあります。
         /// </exception>
         internal SudokuBoardState(
-            ReadOnlySpan<string> initialCellDigits,
+            string sudokuBoardLayout,
             SudokuBoardOperationType highPriorityOperation = SudokuBoardOperationType.None,
             string initialExcludedCellNotes = "",
             SudokuGameBoardOptions options = SudokuGameBoardOptions.None)
         {
-            const int TOTAL_NUMBER_OF_CELLS = SudokuBoardCellIndex.MaxValue - SudokuBoardCellIndex.MinValue + 1;
-
 #if DEBUG
             _highPriorityOperation = highPriorityOperation;
 #endif
-
-            if (initialCellDigits.Length != TOTAL_NUMBER_OF_CELLS)
-                throw new ArgumentException($"The size of the Sudoku cell array must be {TOTAL_NUMBER_OF_CELLS}.", nameof(initialCellDigits));
-
-            _cells = new SudokuBoardCellsSet(initialCellDigits);
+            _cells = new SudokuBoardCellsSet(sudokuBoardLayout);
             if (initialExcludedCellNotes.Length > 0)
             {
                 foreach (var term in initialExcludedCellNotes.Split(';', StringSplitOptions.RemoveEmptyEntries))
@@ -187,6 +175,7 @@ namespace Game.SudokuSolver
         /// <returns>
         /// セルのコレクションにアクセスするための <see cref="IReadOnlySudokuBoardCellCollection"/> オブジェクトです。
         /// </returns>
+        [Pure]
         public IReadOnlySudokuBoardCellCollection GetCells()
         {
             var cellsBuffer = new SudokuBoardCell[81];
@@ -244,10 +233,39 @@ namespace Game.SudokuSolver
         /// <remarks>
         /// 未確定セルの数字のメモの数の合計値は定石が適用される度に減少して盤面が完了すれば 0 になるので、進捗確認などの目的で使用することが出来ます。
         /// </remarks>
+        [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public int GetTotalCellNoteCount() => _cells.GetTotalCellNoteCount();
 
+        /// <summary>
+        /// 盤面の状態を文字列にエクスポートします。
+        /// </summary>
+        /// <returns>
+        /// 盤面の状態を示す <see cref="string"/> オブジェクトを返します。
+        /// <list type="bullet">
+        /// <item>
+        /// <term>フォーマット</term>
+        /// <description>
+        /// 初期配置と現在の配置を各々規定の方式でエンコードした文字列を ':' (コロン) で区切って結合した文字列です。
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <term>エンコード方式</term>
+        /// <description>
+        /// 左上のマスから右へ、一行ずつ順番にマスの数字を ',' (カンマ) で区切って 81 個分並べて一つの文字列にします。
+        /// 数字で埋まっていないマスは '0' で表します。
+        /// 二つ以上の数字の候補があるマスは連続した数字で表します。
+        /// </description>
+        /// </item>
+        /// </list>
+        /// <para>
+        /// </para>
+        /// </returns>
+        [Pure]
+        public string ExportSudokuBoardLayout() => _cells.ExportSudokuBoardLayout();
+
         /// <inheritdoc/>
+        [Pure]
         protected override ReadOnlyMemory<uint> GenerateUniqueKeySource()
         {
             var cellsKey = _cells.Pack().AsSpan();
@@ -258,6 +276,7 @@ namespace Game.SudokuSolver
         }
 
         /// <inheritdoc/>
+        [Pure]
         protected override IEnumerable<SudokuBoardOperation> EnumerateNextOperations()
         {
             var workspace = new SudokuBoardWorkspace(_cells);
@@ -316,6 +335,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.UniqueRectangleTypeSix => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeThree => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.XYWing => XYWingOperation.EnumerateMatchedPatterns(workspace),
+                        SudokuBoardOperationType.XYZWing => XYZWingOperation.EnumerateMatchedPatterns(workspace),
                         #endregion
                         #region InsaneClass
                         SudokuBoardOperationType.SueDeCoq => SueDeCoqOperation.EnumerateMatchedPatterns(workspace),
@@ -428,6 +448,7 @@ namespace Game.SudokuSolver
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(XYWingOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(XYZWingOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
                 .Select(operation =>
                 {
@@ -480,6 +501,7 @@ namespace Game.SudokuSolver
         }
 
         /// <inheritdoc/>
+        [Pure]
         protected override SudokuBoardState GenerateNextState(SudokuBoardOperation operation) => new(this, operation);
     }
 }

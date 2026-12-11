@@ -77,6 +77,7 @@ namespace Game.SudokuSolver.GUI.Models
             _operationVisibility = (Visibility)255;
             StepCount = boardState.StepCount;
             var latestOperation = boardState.LatestOperation;
+            BoardLayoutTextGetter = boardState.ExportSudokuBoardLayout;
             if (latestOperation is null || latestOperation.Status == GameBoardStatus.Success)
             {
                 _latestOperationIsNotNull = false;
@@ -226,6 +227,8 @@ namespace Game.SudokuSolver.GUI.Models
                 RaisePropertyChangedEvent(nameof(OperationVisibility));
             }
         }
+
+        public Func<string> BoardLayoutTextGetter { get; }
 
         private void SetOperationVisibility()
             => OperationVisibility =
