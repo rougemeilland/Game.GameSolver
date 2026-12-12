@@ -3,7 +3,7 @@
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_XYZWing2();
+            => CreateModelForTest_WWing3();
 
         #region Generic Example
 
@@ -1731,6 +1731,56 @@
                     "062740098" +
                     "709002040"),
                  SudokuBoardOperationType.XYZWing);
+
+        #endregion
+
+        #region W-Wing
+
+        private static SudokuGameBoard CreateModelForTest_WWing1()
+            => new(
+                CreateBoardDigits(
+                    "184725009" +
+                    "356498001" +
+                    "972613854" +
+                    "017539408" +
+                    "439862517" +
+                    "508174093" +
+                    "005040082" +
+                    "041086005" +
+                    "803050046"),
+                 SudokuBoardOperationType.WWing);
+
+        // 想定外の箇所でW-Wingが適用される。
+        // 複数の箇所でW-Wingが適用できる盤面なので、これは例題が悪い。
+        private static SudokuGameBoard CreateModelForTest_WWing2()
+            => new(
+                CreateBoardDigits(
+                    "234168579" +
+                    "009237014" +
+                    "010459320" +
+                    "003512497" +
+                    "471093052" +
+                    "925700130" +
+                    "002300981" +
+                    "148925763" +
+                    "390001245"),
+                 SudokuBoardOperationType.WWing);
+
+        // 想定外の箇所でW-Wingが適用される。
+        // 複数の箇所でW-Wingが適用できる盤面なので、これは例題が悪い。
+        private static SudokuGameBoard CreateModelForTest_WWing3()
+            => new(
+                CreateBoardDigits(
+                    "965124378" +
+                    "317500249" +
+                    "248937561" +
+                    "106200904" +
+                    "504309800" +
+                    "890400000" +
+                    "400691785" +
+                    "681753492" +
+                    "759842000"),
+                 SudokuBoardOperationType.WWing);
 
         #endregion
 

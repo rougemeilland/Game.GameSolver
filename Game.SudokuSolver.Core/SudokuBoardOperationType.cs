@@ -199,6 +199,11 @@
         UniqueRectangleTypeThree,
 
         /// <summary>
+        /// W-Wing
+        /// </summary>
+        WWing,
+
+        /// <summary>
         /// XY-Wing
         /// </summary>
         XYWing,

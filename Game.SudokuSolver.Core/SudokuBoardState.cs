@@ -334,6 +334,7 @@ namespace Game.SudokuSolver
                         SudokuBoardOperationType.UniqueRectangleTypeFive => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeSix => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.UniqueRectangleTypeThree => !doNotUseMethodsAssumingUniqueSolution ? UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.WWing => WWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.XYWing => XYWingOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.XYZWing => XYZWingOperation.EnumerateMatchedPatterns(workspace),
                         #endregion
@@ -447,6 +448,7 @@ namespace Game.SudokuSolver
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeFiveOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeSixOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, UniqueRectangleTypeThreeOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(WWingOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(XYWingOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(XYZWingOperation.EnumerateMatchedPatterns(workspace))
 #if DEBUG
