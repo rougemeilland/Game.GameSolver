@@ -213,7 +213,7 @@ namespace Game.SudokuSolver
                             {
                                 if (cellNoteEffects.TryGetValue(cellIndex, cellNoteDigit, out var effect))
                                     return effect;
-                                else if ((enabledCellNoteBitSet & cellNoteDigit.ToCellDigitBitSet()) != SudokuBoardCellDigitBitSet.None)
+                                else if ((enabledCellNoteBitSet & cellNoteDigit.ToCellDigitBitSet()).IsAny())
                                     return SudokuBoardCellNoteEffect.Normal;
                                 else
                                     return SudokuBoardCellNoteEffect.Hidden;
@@ -323,6 +323,7 @@ namespace Game.SudokuSolver
                         #region ExtremeClass
                         SudokuBoardOperationType.AvoidableRectangleTypeOne => !doNotUseMethodsAssumingUniqueSolution ? AvoidableRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace) : [],
                         SudokuBoardOperationType.AvoidableRectangleTypeTwo => !doNotUseMethodsAssumingUniqueSolution ? AvoidableRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace) : [],
+                        SudokuBoardOperationType.Coloring => ColoringOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.EmptyRectangle or SudokuBoardOperationType.DualEmptyRectangle => EmptyRectangleOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedJellyfish or SudokuBoardOperationType.SashimiJellyfish => FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace),
                         SudokuBoardOperationType.FinnedSwordfish or SudokuBoardOperationType.SashimiSwordfish => FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace),
@@ -437,6 +438,7 @@ namespace Game.SudokuSolver
                 Enumerable.Empty<SudokuBoardOperation>()
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, AvoidableRectangleTypeOneOperation.EnumerateMatchedPatterns(workspace))
                 .ConcatIf(!doNotUseMethodsAssumingUniqueSolution, AvoidableRectangleTypeTwoOperation.EnumerateMatchedPatterns(workspace))
+                .Concat(ColoringOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(EmptyRectangleOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedJellyfishOperation.EnumerateMatchedPatterns(workspace))
                 .Concat(FinnedSwordfishOperation.EnumerateMatchedPatterns(workspace))

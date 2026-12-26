@@ -3,7 +3,7 @@
     internal partial class MainWindowModel
     {
         private static SudokuGameBoard CreateModelForTest()
-            => CreateModelForTest_WWing3();
+            => CreateModelForTest_Coloring8();
 
         #region Generic Example
 
@@ -1698,7 +1698,9 @@
                     "280000600" +
                     "500206800" +
                     "607008302"),
-                 SudokuBoardOperationType.XYWing);
+                 SudokuBoardOperationType.XYWing,
+                 // 別の定石で 8行5列 の数字の候補 9 をあらかじめ消しておかないと XY-Wing が適用されない。
+                 "859");
 
         #endregion
 
@@ -1780,7 +1782,9 @@
                     "400691785" +
                     "681753492" +
                     "759842000"),
-                 SudokuBoardOperationType.WWing);
+                 SudokuBoardOperationType.WWing,
+                 // 別の定石で 5行5列 の数字の候補 7 と6行9列 の数字の候補 6 をあらかじめ消しておかないと XY-Wing が適用されない。
+                 "557;696");
 
         #endregion
 
@@ -1885,6 +1889,122 @@
                  SudokuBoardOperationType.SueDeCoq,
                  // 別の定石で 1行9列 の数字の候補 4 をあらかじめ消しておかないと Su de Coq が適用されない。
                  "194");
+
+        #endregion
+
+        #region Coloring
+
+        private static SudokuGameBoard CreateModelForTest_Coloring1()
+            => new(
+                CreateBoardDigits(
+                    "273861495" +
+                    "498507106" +
+                    "156900087" +
+                    "801705064" +
+                    "769410850" +
+                    "504680071" +
+                    "615208700" +
+                    "942376518" +
+                    "387150600"),
+                 SudokuBoardOperationType.ColorTrap);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring2()
+            => new(
+                CreateBoardDigits(
+                    "510802400" +
+                    "000034051" +
+                    "040510020" +
+                    "000450007" +
+                    "450306200" +
+                    "080201543" +
+                    "200140005" +
+                    "104905002" +
+                    "805023194"),
+                 SudokuBoardOperationType.ColorTrap);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring3()
+            => new(
+                CreateBoardDigits(
+                    "064200108" +
+                    "082140609" +
+                    "109687024" +
+                    "076401080" +
+                    "801060497" +
+                    "045078261" +
+                    "607804910" +
+                    "093716840" +
+                    "418000706"),
+                 SudokuBoardOperationType.ColorWrap);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring4()
+            => new(
+                CreateBoardDigits(
+                    "360701090" +
+                    "754692813" +
+                    "019003070" +
+                    "437206109" +
+                    "590074030" +
+                    "080039407" +
+                    "123968745" +
+                    "970415320" +
+                    "045327901"),
+                 SudokuBoardOperationType.ColorWrap);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring5()
+            => new(
+                CreateBoardDigits(
+                    "000000439" +
+                    "400009006" +
+                    "908040027" +
+                    "000210094" +
+                    "290400300" +
+                    "040090672" +
+                    "014952703" +
+                    "309004205" +
+                    "725000940"),
+                 SudokuBoardOperationType.ColorWing);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring6()
+            => new(
+                CreateBoardDigits(
+                    "010508040" +
+                    "509001008" +
+                    "008079105" +
+                    "005100090" +
+                    "860090510" +
+                    "921705000" +
+                    "050010060" +
+                    "190050200" +
+                    "780930451"),
+                 SudokuBoardOperationType.ColorWing);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring7()
+            => new(
+                CreateBoardDigits(
+                    "801600050" +
+                    "050080016" +
+                    "640152807" +
+                    "185000629" +
+                    "000925080" +
+                    "400816375" +
+                    "004208500" +
+                    "508374060" +
+                    "000501748"),
+                 SudokuBoardOperationType.ColorContradiction);
+
+        private static SudokuGameBoard CreateModelForTest_Coloring8()
+            => new(
+                CreateBoardDigits(
+                    "804620759" +
+                    "000704020" +
+                    "072508014" +
+                    "023409070" +
+                    "080270493" +
+                    "497800062" +
+                    "300982047" +
+                    "248107930" +
+                    "709340281"),
+                 SudokuBoardOperationType.ColorContradiction);
 
         #endregion
 

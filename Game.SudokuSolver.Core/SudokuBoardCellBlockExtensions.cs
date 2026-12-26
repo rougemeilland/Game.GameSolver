@@ -45,6 +45,27 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
+        /// 指定されたブロックのハウスのビットマスクを取得します。
+        /// </summary>
+        /// <param name="block">
+        /// ブロックを示す <see cref="SudokuBoardCellBlock"/> 値です。
+        /// </param>
+        /// <returns>
+        /// 指定されたブロックハウスのビットマスクを示す <see cref="UInt128"/> 値です。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static UInt128 GetBlockHouseBitMask(this SudokuBoardCellBlock block)
+        {
+#if DEBUG
+            if (block is < SudokuBoardCellBlock.MinValue or > SudokuBoardCellBlock.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(block));
+#endif
+
+            return SudokuBoardCellGeometry.GetBlockCellIndexBitMask(block);
+        }
+
+        /// <summary>
         /// セルのブロックを読みやすい文字列に変換します。
         /// </summary>
         /// <param name="block">

@@ -47,7 +47,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                 var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellDigit);
                 for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                 {
-                    var blockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);
+                    var blockHouseBitMask = block.GetBlockHouseBitMask();
 
                     // 行ハウスの検索
                     for (var blockRowOffset = SudokuBoardCellBlockRow.MinValue; blockRowOffset <= SudokuBoardCellBlockRow.MaxValue; ++blockRowOffset)
@@ -57,7 +57,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                             MatchPatternByHouse(
                                 block,
                                 blockHouseBitMask,
-                                SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                                row.GetRowHouseBitMask(),
                                 row.ToFriendlyString(),
                                 cellDigit,
                                 allCellIndexBitSet);
@@ -73,7 +73,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                             MatchPatternByHouse(
                                 block,
                                 blockHouseBitMask,
-                                SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                                column.GetColumnHouseBitMask(),
                                 column.ToFriendlyString(),
                                 cellDigit,
                                 allCellIndexBitSet);
@@ -96,7 +96,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                 var lineWingBitMask = ~blockHouseBitMask & lineHouseBitMask;
                 var highlightedCellNoteBitSet = allCellIndexBitSet & intersectionBitMask;
                 var excludedCellNoteBitSet = allCellIndexBitSet & blockWingBitMask;
-                if (highlightedCellNoteBitSet == 0 || (allCellIndexBitSet & lineWingBitMask) != 0 || excludedCellNoteBitSet == 0)
+                if (highlightedCellNoteBitSet.IsEmpty() || (allCellIndexBitSet & lineWingBitMask).IsAny() || excludedCellNoteBitSet.IsEmpty())
                     return null;
 
                 return

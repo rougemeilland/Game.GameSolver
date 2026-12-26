@@ -48,7 +48,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 var operations =
                     EnumerateMatchedPatternsByHouse(
                         ws,
-                        SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
+                        block.GetBlockHouseBitMask(),
                         block.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
@@ -60,7 +60,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 var operations =
                     EnumerateMatchedPatternsByHouse(
                         ws,
-                        SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                        row.GetRowHouseBitMask(),
                         row.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
@@ -72,7 +72,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 var operations =
                     EnumerateMatchedPatternsByHouse(
                         ws,
-                        SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                        column.GetColumnHouseBitMask(),
                         column.ToHouseName());
                 foreach (var operation in operations)
                     yield return operation;
@@ -83,13 +83,13 @@ namespace Game.SudokuSolver.Operations.HardClass
                 for (var keyCellDigitA = SudokuBoardCellDigit.MinValue; keyCellDigitA <= SudokuBoardCellDigit.MaxValue - 1; ++keyCellDigitA)
                 {
                     var keyCellIndexBitSetA = ws.GetUndeterminedCellIndexBitSet(keyCellDigitA) & houseMask;
-                    if (keyCellIndexBitSetA != 0)
+                    if (keyCellIndexBitSetA.IsAny())
                     {
                         // 指定されたハウスにおいて、keyCellDigitA が何れかのセルの数字の候補に存在する
                         for (var keyCellDigitB = keyCellDigitA + 1; keyCellDigitB <= SudokuBoardCellDigit.MaxValue; ++keyCellDigitB)
                         {
                             var keyCellIndexBitSetB = ws.GetUndeterminedCellIndexBitSet(keyCellDigitB) & houseMask;
-                            if (keyCellIndexBitSetB != 0)
+                            if (keyCellIndexBitSetB.IsAny())
                             {
                                 // 指定されたハウスにおいて、keyCellDigitB が何れかのセルの数字の候補に存在する
                                 var keyCellIndexBitSet = keyCellIndexBitSetA | keyCellIndexBitSetB;
@@ -108,7 +108,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     var excludedCellDigitBitSet1 = keyCellNoteDigitBitSet1 & ~keyCellDigitBitSet;
                                     var excludedCellDigitBitSet2 = keyCellNoteDigitBitSet2 & ~keyCellDigitBitSet;
                                     var excludedCellDigitBitSet = excludedCellDigitBitSet1 | excludedCellDigitBitSet2;
-                                    if (excludedCellDigitBitSet != 0)
+                                    if (excludedCellDigitBitSet.IsAny())
                                     {
                                         // この時点で、隠れ二国同盟によって排除される数字の候補が存在する
 

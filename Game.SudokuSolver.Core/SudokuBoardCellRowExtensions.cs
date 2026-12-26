@@ -16,7 +16,7 @@ namespace Game.SudokuSolver
         /// <summary>
         /// 与えられたセルの行を要素に持つビット集合を取得します。
         /// </summary>
-        /// <param name="column">
+        /// <param name="row">
         /// セルの行を示す <see cref="SudokuBoardCellColumn"/> 値です。
         /// </param>
         /// <returns>
@@ -24,14 +24,35 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static SudokuBoardCellRowBitSet ToCellRowBitSet(this SudokuBoardCellRow column)
+        internal static SudokuBoardCellRowBitSet ToCellRowBitSet(this SudokuBoardCellRow row)
         {
 #if DEBUG
-            if (column is < SudokuBoardCellRow.MinValue or > SudokuBoardCellRow.MaxValue)
-                throw new ArgumentOutOfRangeException(nameof(column));
+            if (row is < SudokuBoardCellRow.MinValue or > SudokuBoardCellRow.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(row));
 #endif
 
-            return (SudokuBoardCellRowBitSet)(1u << (column - SudokuBoardCellRow.One));
+            return (SudokuBoardCellRowBitSet)(1u << (row - SudokuBoardCellRow.One));
+        }
+
+        /// <summary>
+        /// 指定された行のハウスのビットマスクを取得します。
+        /// </summary>
+        /// <param name="row">
+        /// 列を示す <see cref="SudokuBoardCellRow"/> 値です。
+        /// </param>
+        /// <returns>
+        /// 指定された行ハウスのビットマスクを示す <see cref="UInt128"/> 値です。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static UInt128 GetRowHouseBitMask(this SudokuBoardCellRow row)
+        {
+#if DEBUG
+            if (row is < SudokuBoardCellRow.MinValue or > SudokuBoardCellRow.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(row));
+#endif
+
+            return SudokuBoardCellGeometry.GetRowCellIndexBitMask(row);
         }
 
         /// <summary>

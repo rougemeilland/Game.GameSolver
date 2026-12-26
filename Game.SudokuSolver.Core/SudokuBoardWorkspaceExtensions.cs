@@ -71,12 +71,12 @@ namespace Game.SudokuSolver
         [Pure]
         internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateCellNotes(this SudokuBoardWorkspace ws, UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteDigitBitMask)
         {
-            for (var scanningCellIndexBitSet = cellIndexBitSet; scanningCellIndexBitSet != 0;)
+            for (var scanningCellIndexBitSet = cellIndexBitSet; scanningCellIndexBitSet.IsAny();)
             {
                 var cellIndex = scanningCellIndexBitSet.GetOneCellIndex();
                 if (!ws.IsDetermined(cellIndex))
                 {
-                    for (var scanningCellDigitBitSet = ws.GetCellNoteDigitBitSet(cellIndex) & cellNoteDigitBitMask; scanningCellDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                    for (var scanningCellDigitBitSet = ws.GetCellNoteDigitBitSet(cellIndex) & cellNoteDigitBitMask; scanningCellDigitBitSet.IsAny();)
                     {
                         var cellNoteDigit = scanningCellDigitBitSet.GetOneCellDigit();
                         yield return new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit);
@@ -108,14 +108,14 @@ namespace Game.SudokuSolver
         [Pure]
         internal static IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> EnumerateAsCellNoteEffects(this SudokuBoardWorkspace ws, UInt128 cellIndexBitSet, SudokuBoardCellDigitBitSet cellNoteBitMask, SudokuBoardCellNoteEffect effect)
         {
-            while (cellIndexBitSet != 0)
+            while (cellIndexBitSet.IsAny())
             {
                 var cellIndex = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
                 System.Diagnostics.Debug.Assert(!ws.IsDetermined(cellIndex));
 #endif
                 var cellNoteDigitBitSet = ws.GetCellNoteDigitBitSet(cellIndex) & cellNoteBitMask;
-                while (cellNoteDigitBitSet != 0)
+                while (cellNoteDigitBitSet.IsAny())
                 {
                     var cellNoteDigit = cellNoteDigitBitSet.GetOneCellDigit();
                     yield return (new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit), effect);
@@ -201,7 +201,7 @@ namespace Game.SudokuSolver
 #endif
             var minCellNoteCount = (ushort)(2 + minAdditionalCellNoteCount);
             var maxCellNoteCount = (ushort)(2 + maxAdditionalCellNoteCount);
-            for (var scanningCellIndexBitSet13 = SudokuBoardCellGeometry.AllCellIndexBitSet & ~ws.DeterminedCellBitSet; scanningCellIndexBitSet13 != 0;)
+            for (var scanningCellIndexBitSet13 = SudokuBoardCellGeometry.AllCellIndexBitSet & ~ws.DeterminedCellBitSet; scanningCellIndexBitSet13.IsAny();)
             {
                 var cellIndex13 = scanningCellIndexBitSet13.GetOneCellIndex();
 #if DEBUG
@@ -211,11 +211,11 @@ namespace Game.SudokuSolver
                 if (cellNoteDigitBitSet13.GetPopCount() == 2)
                 {
                     var (column3, row1, _) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex13);
-                    var rowHouseBitMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                    var columnHouseBitMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
+                    var rowHouseBitMask1 = row1.GetRowHouseBitMask();
+                    var columnHouseBitMask3 = column3.GetColumnHouseBitMask();
                     var (digit1, digit2) = cellNoteDigitBitSet13.SplitAsPairCellDigits();
                     var rectangleCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(digit1) & ws.GetUndeterminedCellIndexBitSet(digit2);
-                    for (var scanningCellIndexBitSet24 = rectangleCellIndexBitSet & SudokuBoardCellGeometry.GetDeadlyPatternRectangleOppositeAngleCellBitMask(cellIndex13); scanningCellIndexBitSet24 != 0;)
+                    for (var scanningCellIndexBitSet24 = rectangleCellIndexBitSet & SudokuBoardCellGeometry.GetDeadlyPatternRectangleOppositeAngleCellBitMask(cellIndex13); scanningCellIndexBitSet24.IsAny();)
                     {
                         var cellIndex24 = scanningCellIndexBitSet24.GetOneCellIndex();
 #if DEBUG
@@ -226,13 +226,13 @@ namespace Game.SudokuSolver
 #if DEBUG
                         System.Diagnostics.Debug.Assert(row1 != row2);
                         System.Diagnostics.Debug.Assert(column3 != column4);
-                        System.Diagnostics.Debug.Assert(SudokuBoardCellGeometry.GetBlock(cellIndex13) != SudokuBoardCellGeometry.GetBlock(cellIndex24));
+                        System.Diagnostics.Debug.Assert(cellIndex13.GetBlock() != cellIndex24.GetBlock());
 #endif
-                        var rowHouseBitMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
-                        var columnHouseBitMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
+                        var rowHouseBitMask2 = row2.GetRowHouseBitMask();
+                        var columnHouseBitMask4 = column4.GetColumnHouseBitMask();
                         var cellNoteDigitBitSet24 = ws.GetCellNoteDigitBitSet(cellIndex24);
 #if DEBUG
-                        System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet24) == SudokuBoardCellDigitBitSet.None);
+                        System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet24).IsEmpty());
 #endif
                         var cellNoteDigitBitCount24 = cellNoteDigitBitSet24.GetPopCount();
                         if (cellNoteDigitBitCount24 >= minCellNoteCount && cellNoteDigitBitCount24 <= maxCellNoteCount)
@@ -242,7 +242,7 @@ namespace Game.SudokuSolver
                             {
                                 var cellIndexBitSet14 = rectangleCellIndexBitSet & rowHouseBitMask1 & columnHouseBitMask4;
                                 var cellIndexBitSet23 = rectangleCellIndexBitSet & rowHouseBitMask2 & columnHouseBitMask3;
-                                if (cellIndexBitSet14 != 0 && cellIndexBitSet23 != 0)
+                                if (cellIndexBitSet14.IsAny() && cellIndexBitSet23.IsAny())
                                 {
 #if DEBUG
                                     System.Diagnostics.Debug.Assert(cellIndexBitSet14.IsSingleBit());
@@ -257,16 +257,16 @@ namespace Game.SudokuSolver
                                     System.Diagnostics.Debug.Assert(cellIndex23 != cellIndex24);
                                     System.Diagnostics.Debug.Assert(cellIndex23 != cellIndex14);
                                     System.Diagnostics.Debug.Assert(
-                                        SudokuBoardCellGeometry.GetBlock(cellIndex14) == SudokuBoardCellGeometry.GetBlock(cellIndex13)
-                                        || SudokuBoardCellGeometry.GetBlock(cellIndex23) == SudokuBoardCellGeometry.GetBlock(cellIndex13));
+                                        cellIndex14.GetBlock() == cellIndex13.GetBlock()
+                                        || cellIndex23.GetBlock() == cellIndex13.GetBlock());
                                     System.Diagnostics.Debug.Assert(!ws.IsDetermined(cellIndex14));
                                     System.Diagnostics.Debug.Assert(!ws.IsDetermined(cellIndex24));
 #endif
                                     var cellNoteDigitBitSet14 = ws.GetCellNoteDigitBitSet(cellIndex14);
                                     var cellNoteDigitBitSet23 = ws.GetCellNoteDigitBitSet(cellIndex23);
 #if DEBUG
-                                    System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet14) == SudokuBoardCellDigitBitSet.None);
-                                    System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet23) == SudokuBoardCellDigitBitSet.None);
+                                    System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet14).IsEmpty());
+                                    System.Diagnostics.Debug.Assert((cellNoteDigitBitSet13 & ~cellNoteDigitBitSet23).IsEmpty());
 #endif
                                     var cellNoteDigitBitCount14 = cellNoteDigitBitSet14.GetPopCount();
                                     var cellNoteDigitBitCount23 = cellNoteDigitBitSet23.GetPopCount();
@@ -502,16 +502,16 @@ namespace Game.SudokuSolver
             System.Diagnostics.Debug.Assert(minAdditionalCellNoteCount <= maxAdditionalCellNoteCount);
 #endif
             // 初期配置以外で確定している cell13 を探す。
-            for (var scanningCellIndexBitSet13 = ws.DeterminedCellBitSet & ~ws.InitiallyDeterminedCellBitSet; scanningCellIndexBitSet13 != 0;)
+            for (var scanningCellIndexBitSet13 = ws.DeterminedCellBitSet & ~ws.InitiallyDeterminedCellBitSet; scanningCellIndexBitSet13.IsAny();)
             {
                 var cellIndex13 = scanningCellIndexBitSet13.GetOneCellIndex();
                 var rectangleDigitA = ws.GetDeterminedCellDigit(cellIndex13);
                 var (column3, row1, block13) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex13);
-                var rowHouseMask1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1);
-                var columnHouseMask3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
+                var rowHouseMask1 = row1.GetRowHouseBitMask();
+                var columnHouseMask3 = column3.GetColumnHouseBitMask();
 
                 // 確定済/未確定を問わず cell13 と同じ数字を含むセル cell24 を探す。
-                for (var scanningCellIndexBitSet24 = ws.GetUpdatedCellIndexBitSet(rectangleDigitA) & SudokuBoardCellGeometry.GetDeadlyPatternRectangleOppositeAngleCellBitMask(cellIndex13); scanningCellIndexBitSet24 != 0;)
+                for (var scanningCellIndexBitSet24 = ws.GetUpdatedCellIndexBitSet(rectangleDigitA) & SudokuBoardCellGeometry.GetDeadlyPatternRectangleOppositeAngleCellBitMask(cellIndex13); scanningCellIndexBitSet24.IsAny();)
                 {
                     var cellIndex24 = scanningCellIndexBitSet24.GetOneCellIndex();
 #if DEBUG
@@ -520,7 +520,7 @@ namespace Game.SudokuSolver
                     var (isInitiallyDetermined24, isDetermined24, cellDigitBitSet24) = GetCellDetail(ws, cellIndex24);
 #if DEBUG
                     System.Diagnostics.Debug.Assert(!isInitiallyDetermined24);
-                    System.Diagnostics.Debug.Assert((cellDigitBitSet24 & rectangleDigitA.ToCellDigitBitSet()) != SudokuBoardCellDigitBitSet.None);
+                    System.Diagnostics.Debug.Assert((cellDigitBitSet24 & rectangleDigitA.ToCellDigitBitSet()).IsAny());
 #endif
                     if (isDetermined24 || cellDigitBitSet24.GetPopCount() >= 2)
                     {
@@ -535,8 +535,8 @@ namespace Game.SudokuSolver
                             System.Diagnostics.Debug.Assert(row1 != row2);
                             System.Diagnostics.Debug.Assert(column3 != column4);
 #endif
-                            var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
-                            var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
+                            var rowHouseMask2 = row2.GetRowHouseBitMask();
+                            var columnHouseMask4 = column4.GetColumnHouseBitMask();
                             var cellIndex14 = SudokuBoardCellGeometry.GetCellIndex(column4, row1);
                             var cellIndex23 = SudokuBoardCellGeometry.GetCellIndex(column3, row2);
 #if DEBUG
@@ -548,13 +548,13 @@ namespace Game.SudokuSolver
 #endif
 
                             // cell13 と cell14 が同一ブロックになく、かつ cell13 と cell23 が同一ブロックにない場合、禁止パターンの条件を満たさないので除外する。」
-                            if (SudokuBoardCellGeometry.GetBlock(cellIndex14) == block13 || SudokuBoardCellGeometry.GetBlock(cellIndex23) == block13)
+                            if (cellIndex14.GetBlock() == block13 || cellIndex23.GetBlock() == block13)
                             {
                                 var (isInitiallyDetermined14, isDetermined14, cellDigitBitSet14) = GetCellDetail(ws, cellIndex14);
                                 var (isInitiallyDetermined23, isDetermined23, cellDigitBitSet23) = GetCellDetail(ws, cellIndex23);
 #if DEBUG
-                                System.Diagnostics.Debug.Assert((cellDigitBitSet14 & rectangleDigitA.ToCellDigitBitSet()) == SudokuBoardCellDigitBitSet.None);
-                                System.Diagnostics.Debug.Assert((cellDigitBitSet23 & rectangleDigitA.ToCellDigitBitSet()) == SudokuBoardCellDigitBitSet.None);
+                                System.Diagnostics.Debug.Assert((cellDigitBitSet14 & rectangleDigitA.ToCellDigitBitSet()).IsEmpty());
+                                System.Diagnostics.Debug.Assert((cellDigitBitSet23 & rectangleDigitA.ToCellDigitBitSet()).IsEmpty());
 #endif
 
                                 // cell14 あるいは cell23 が初期配置で確定しているケースを排除する。
@@ -569,7 +569,7 @@ namespace Game.SudokuSolver
                                     && (!isDetermined14 || cellIndex14 > cellIndex13)
                                     && (!isDetermined23 || cellIndex23 > cellIndex13))
                                 {
-                                    for (var scanningRectangleDigitBitSetB = cellDigitBitSet14 & cellDigitBitSet23; scanningRectangleDigitBitSetB != SudokuBoardCellDigitBitSet.None;)
+                                    for (var scanningRectangleDigitBitSetB = cellDigitBitSet14 & cellDigitBitSet23; scanningRectangleDigitBitSetB.IsAny();)
                                     {
                                         var rectangleDigitB = scanningRectangleDigitBitSetB.GetOneCellDigit();
                                         var rectangleDigitBitSet = rectangleDigitA.ToCellDigitBitSet() | rectangleDigitB.ToCellDigitBitSet();
@@ -589,9 +589,9 @@ namespace Game.SudokuSolver
                                             var rectangleDigitBitSet23 = cellDigitBitSet23 & rectangleDigitBitSet;
                                             var rectangleDigitBitSet24 = cellDigitBitSet24 & rectangleDigitBitSet;
 #if DEBUG
-                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet14 & rectangleDigitBitSet) != SudokuBoardCellDigitBitSet.None);
-                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet23 & rectangleDigitBitSet) != SudokuBoardCellDigitBitSet.None);
-                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet24 & rectangleDigitBitSet) != SudokuBoardCellDigitBitSet.None);
+                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet14 & rectangleDigitBitSet).IsAny());
+                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet23 & rectangleDigitBitSet).IsAny());
+                                            System.Diagnostics.Debug.Assert((rectangleDigitBitSet24 & rectangleDigitBitSet).IsAny());
 #endif
 
                                             yield return

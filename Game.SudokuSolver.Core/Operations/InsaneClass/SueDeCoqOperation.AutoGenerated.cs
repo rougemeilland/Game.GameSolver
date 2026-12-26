@@ -126,10 +126,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                             //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                             //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                             // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                            if (intersectionKeyCellBitSet != 0
-                                && blockWingKeyCellBitSet != 0
-                                && lineWingKeyCellBitSet != 0
-                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                            if (intersectionKeyCellBitSet.IsAny()
+                                && blockWingKeyCellBitSet.IsAny()
+                                && lineWingKeyCellBitSet.IsAny()
+                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                 && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 4)
                             {
                                 // この時点でスー・デ・コック法の条件が成立している。
@@ -371,10 +371,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                 //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                 //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                 // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                if (intersectionKeyCellBitSet != 0
-                                    && blockWingKeyCellBitSet != 0
-                                    && lineWingKeyCellBitSet != 0
-                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                if (intersectionKeyCellBitSet.IsAny()
+                                    && blockWingKeyCellBitSet.IsAny()
+                                    && lineWingKeyCellBitSet.IsAny()
+                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                     && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 5)
                                 {
                                     // この時点でスー・デ・コック法の条件が成立している。
@@ -620,10 +620,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                     //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                     //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                     // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                    if (intersectionKeyCellBitSet != 0
-                                        && blockWingKeyCellBitSet != 0
-                                        && lineWingKeyCellBitSet != 0
-                                        && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                    if (intersectionKeyCellBitSet.IsAny()
+                                        && blockWingKeyCellBitSet.IsAny()
+                                        && lineWingKeyCellBitSet.IsAny()
+                                        && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                         && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 6)
                                     {
                                         // この時点でスー・デ・コック法の条件が成立している。
@@ -873,10 +873,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                         //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                         //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                         // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                        if (intersectionKeyCellBitSet != 0
-                                            && blockWingKeyCellBitSet != 0
-                                            && lineWingKeyCellBitSet != 0
-                                            && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                        if (intersectionKeyCellBitSet.IsAny()
+                                            && blockWingKeyCellBitSet.IsAny()
+                                            && lineWingKeyCellBitSet.IsAny()
+                                            && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                             && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 7)
                                         {
                                             // この時点でスー・デ・コック法の条件が成立している。
@@ -1130,10 +1130,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                             //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                             //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                             // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                            if (intersectionKeyCellBitSet != 0
-                                                && blockWingKeyCellBitSet != 0
-                                                && lineWingKeyCellBitSet != 0
-                                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                            if (intersectionKeyCellBitSet.IsAny()
+                                                && blockWingKeyCellBitSet.IsAny()
+                                                && lineWingKeyCellBitSet.IsAny()
+                                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                 && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 8)
                                             {
                                                 // この時点でスー・デ・コック法の条件が成立している。
@@ -1391,10 +1391,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                                 //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                 //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                 // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                                if (intersectionKeyCellBitSet != 0
-                                                    && blockWingKeyCellBitSet != 0
-                                                    && lineWingKeyCellBitSet != 0
-                                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                                if (intersectionKeyCellBitSet.IsAny()
+                                                    && blockWingKeyCellBitSet.IsAny()
+                                                    && lineWingKeyCellBitSet.IsAny()
+                                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                     && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 9)
                                                 {
                                                     // この時点でスー・デ・コック法の条件が成立している。
@@ -1656,10 +1656,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                                     //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                     //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                     // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                                    if (intersectionKeyCellBitSet != 0
-                                                        && blockWingKeyCellBitSet != 0
-                                                        && lineWingKeyCellBitSet != 0
-                                                        && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                                    if (intersectionKeyCellBitSet.IsAny()
+                                                        && blockWingKeyCellBitSet.IsAny()
+                                                        && lineWingKeyCellBitSet.IsAny()
+                                                        && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                         && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 10)
                                                     {
                                                         // この時点でスー・デ・コック法の条件が成立している。
@@ -1925,10 +1925,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                                         //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                         //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                         // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                                        if (intersectionKeyCellBitSet != 0
-                                                            && blockWingKeyCellBitSet != 0
-                                                            && lineWingKeyCellBitSet != 0
-                                                            && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                                        if (intersectionKeyCellBitSet.IsAny()
+                                                            && blockWingKeyCellBitSet.IsAny()
+                                                            && lineWingKeyCellBitSet.IsAny()
+                                                            && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                             && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 11)
                                                         {
                                                             // この時点でスー・デ・コック法の条件が成立している。
@@ -2198,10 +2198,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                                             //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                             //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                             // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                                            if (intersectionKeyCellBitSet != 0
-                                                                && blockWingKeyCellBitSet != 0
-                                                                && lineWingKeyCellBitSet != 0
-                                                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                                            if (intersectionKeyCellBitSet.IsAny()
+                                                                && blockWingKeyCellBitSet.IsAny()
+                                                                && lineWingKeyCellBitSet.IsAny()
+                                                                && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                                 && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 12)
                                                             {
                                                                 // この時点でスー・デ・コック法の条件が成立している。
@@ -2475,10 +2475,10 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                                                 //   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                                 //   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数
                                                                 // 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates
-                                                                if (intersectionKeyCellBitSet != 0
-                                                                    && blockWingKeyCellBitSet != 0
-                                                                    && lineWingKeyCellBitSet != 0
-                                                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None
+                                                                if (intersectionKeyCellBitSet.IsAny()
+                                                                    && blockWingKeyCellBitSet.IsAny()
+                                                                    && lineWingKeyCellBitSet.IsAny()
+                                                                    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()
                                                                     && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == 13)
                                                                 {
                                                                     // この時点でスー・デ・コック法の条件が成立している。

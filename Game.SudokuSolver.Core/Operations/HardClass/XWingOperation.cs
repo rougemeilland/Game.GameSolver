@@ -118,14 +118,14 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyRows.Span[keyIndex1].cellCount == _FISH_SIZE);
 #endif
-                    var keyRowHouse1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1);
+                    var keyRowHouse1 = keyRow1.GetRowHouseBitMask();
                     var keyRowCellIndexBitSet1 = allCellIndexBitSet & keyRowHouse1;
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet1.GetPopCount() == _FISH_SIZE);
 #endif
                     var (keyColumn1, keyColumn2) = GetKeyPairColumns(keyRowCellIndexBitSet1);
-                    var keyColumnHouse1 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1);
-                    var keyColumnHouse2 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2);
+                    var keyColumnHouse1 = keyColumn1.GetColumnHouseBitMask();
+                    var keyColumnHouse2 = keyColumn2.GetColumnHouseBitMask();
                     var keyColumnHouse = keyColumnHouse1 | keyColumnHouse2;
                     for (var keyIndex2 = keyIndex1 + 1; keyIndex2 < keyRows.Length; ++keyIndex2)
                     {
@@ -133,12 +133,12 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyRows.Span[keyIndex2].cellCount == _FISH_SIZE);
 #endif
-                        var keyRowHouse2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2);
+                        var keyRowHouse2 = keyRow2.GetRowHouseBitMask();
                         var keyRowCellIndexBitSet2 = allCellIndexBitSet & keyRowHouse2;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet2.GetPopCount() == _FISH_SIZE);
 #endif
-                        if ((keyRowCellIndexBitSet2 & ~keyColumnHouse) == 0)
+                        if ((keyRowCellIndexBitSet2 & ~keyColumnHouse).IsEmpty())
                         {
                             // 各行に 2 個の数字の候補 D を持つセルがあり、かつそれらの全てのセルはちょうど 2 個の列に収まっている。
                             // => X-ウィングの成立
@@ -169,9 +169,9 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var cellIndex2 = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
                     cellIndexBitSet &= ~cellIndex2.ToCellIndexBitSet();
-                    System.Diagnostics.Debug.Assert(cellIndexBitSet == 0);
+                    System.Diagnostics.Debug.Assert(cellIndexBitSet.IsEmpty());
 #endif
-                    return (SudokuBoardCellGeometry.GetColumn(cellIndex1), SudokuBoardCellGeometry.GetColumn(cellIndex2));
+                    return (cellIndex1.GetColumn(), cellIndex2.GetColumn());
                 }
             }
 
@@ -190,14 +190,14 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyColumns.Span[keyIndex1].cellCount == _FISH_SIZE);
 #endif
-                    var keyColumnHouse1 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1);
+                    var keyColumnHouse1 = keyColumn1.GetColumnHouseBitMask();
                     var keyColumnCellIndexBitSet1 = allCellIndexBitSet & keyColumnHouse1;
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet1.GetPopCount() == _FISH_SIZE);
 #endif
                     var (keyRow1, keyRow2) = GetKeyPairRows(keyColumnCellIndexBitSet1);
-                    var keyRowHouse1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1);
-                    var keyRowHouse2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2);
+                    var keyRowHouse1 = keyRow1.GetRowHouseBitMask();
+                    var keyRowHouse2 = keyRow2.GetRowHouseBitMask();
                     var keyRowHouse = keyRowHouse1 | keyRowHouse2;
                     for (var keyIndex2 = keyIndex1 + 1; keyIndex2 < keyColumns.Length; ++keyIndex2)
                     {
@@ -205,12 +205,12 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyColumns.Span[keyIndex2].cellCount == _FISH_SIZE);
 #endif
-                        var keyColumnHouse2 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2);
+                        var keyColumnHouse2 = keyColumn2.GetColumnHouseBitMask();
                         var keyColumnCellIndexBitSet2 = allCellIndexBitSet & keyColumnHouse2;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet2.GetPopCount() == _FISH_SIZE);
 #endif
-                        if ((keyColumnCellIndexBitSet2 & ~keyRowHouse) == 0)
+                        if ((keyColumnCellIndexBitSet2 & ~keyRowHouse).IsEmpty())
                         {
                             // 各列に 2 個の数字の候補 D を持つセルがあり、かつそれらの全てのセルはちょうど 2 個の行に収まっている。
                             // => X-ウィングの成立
@@ -241,9 +241,9 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var cellIndex2 = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
                     cellIndexBitSet &= ~cellIndex2.ToCellIndexBitSet();
-                    System.Diagnostics.Debug.Assert(cellIndexBitSet == 0);
+                    System.Diagnostics.Debug.Assert(cellIndexBitSet.IsEmpty());
 #endif
-                    return (SudokuBoardCellGeometry.GetRow(cellIndex1), SudokuBoardCellGeometry.GetRow(cellIndex2));
+                    return (cellIndex1.GetRow(), cellIndex2.GetRow());
                 }
             }
 
@@ -271,7 +271,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 System.Diagnostics.Debug.Assert((excludableCellsRegionBitMask & ~allKeyCellIndexBitSet) == excludableCellsRegionBitMask, $"{nameof(excludableCellsRegionBitMask)} から {nameof(allKeyCellIndexBitSet)} を除去する必要はない。");
 #endif
                 var excludableCellIndexBitSet = allCellIndexBitSet & excludableCellsRegionBitMask;
-                if (excludableCellIndexBitSet == 0)
+                if (excludableCellIndexBitSet.IsEmpty())
                     return null;
 
                 // 排除対象の数字の候補が存在する

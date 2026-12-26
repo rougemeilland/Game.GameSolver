@@ -99,7 +99,7 @@ namespace Game.SudokuSolver
         public bool IsDetermined(SudokuBoardCellIndex cellIndex)
         {
 
-            var resut = (DeterminedCellBitSet & cellIndex.ToCellIndexBitSet()) != 0;
+            var resut = (DeterminedCellBitSet & cellIndex.ToCellIndexBitSet()).IsAny();
 #if DEBUG
             System.Diagnostics.Debug.Assert(resut == _cellsSource.IsDetermined(cellIndex));
 #endif
@@ -119,7 +119,7 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
         public bool IsInitiallyDetermined(SudokuBoardCellIndex cellIndex)
         {
-            var resut = (InitiallyDeterminedCellBitSet & cellIndex.ToCellIndexBitSet()) != 0;
+            var resut = (InitiallyDeterminedCellBitSet & cellIndex.ToCellIndexBitSet()).IsAny();
 #if DEBUG
             System.Diagnostics.Debug.Assert(resut == _cellsSource.IsInitiallyDetermined(cellIndex));
 #endif
@@ -140,7 +140,7 @@ namespace Game.SudokuSolver
         public bool IsLaterDetermined(SudokuBoardCellIndex cellIndex)
         {
             var cellIndexBitSet = cellIndex.ToCellIndexBitSet();
-            var resut = (DeterminedCellBitSet & ~InitiallyDeterminedCellBitSet & cellIndexBitSet) != 0;
+            var resut = (DeterminedCellBitSet & ~InitiallyDeterminedCellBitSet & cellIndexBitSet).IsAny();
 #if DEBUG
             System.Diagnostics.Debug.Assert(resut == (_cellsSource.IsDetermined(cellIndex) && !_cellsSource.IsInitiallyDetermined(cellIndex)));
 #endif
@@ -286,7 +286,7 @@ namespace Game.SudokuSolver
         public UInt128 GetCellIndexBitSetForExcludedNoteDigit(SudokuBoardCellIndex cellIndex, SudokuBoardCellDigit cellNoteDigit)
             => ~DeterminedCellBitSet
                 & GetUndeterminedCellIndexBitSet(cellNoteDigit)
-                & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex)
+                & cellIndex.GetVisibleCellIndexBitMask()
                 & ~cellIndex.ToCellIndexBitSet();
 
         /// <summary>

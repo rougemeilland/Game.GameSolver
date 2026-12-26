@@ -50,14 +50,14 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             //    よって、P および Px および Py と ハウスを共有する他のセルの数字の候補から Dz を排除出来る。
 
             var undeterminedCellIndexBitSet = SudokuBoardCellGeometry.AllCellIndexBitSet & ~ws.DeterminedCellBitSet;
-            for (var scanningPivotCellIndexBitSet = undeterminedCellIndexBitSet; scanningPivotCellIndexBitSet != 0;)
+            for (var scanningPivotCellIndexBitSet = undeterminedCellIndexBitSet; scanningPivotCellIndexBitSet.IsAny();)
             {
                 var pivotCellIndex = scanningPivotCellIndexBitSet.GetOneCellIndex();
                 var pivotCellIndexBitSet = pivotCellIndex.ToCellIndexBitSet();
                 var pivotCellNoteDigitBitSet = ws.GetCellNoteDigitBitSet(pivotCellIndex);
                 if (pivotCellNoteDigitBitSet.GetPopCount() == 3)
                 {
-                    for (var scanningCellNoteDigitZBitSet = pivotCellNoteDigitBitSet; scanningCellNoteDigitZBitSet != SudokuBoardCellDigitBitSet.None;)
+                    for (var scanningCellNoteDigitZBitSet = pivotCellNoteDigitBitSet; scanningCellNoteDigitZBitSet.IsAny();)
                     {
                         var cellNoteDigitZ = scanningCellNoteDigitZBitSet.GetOneCellDigit();
                         var cellNoteDigitZBitSet = cellNoteDigitZ.ToCellDigitBitSet();
@@ -67,8 +67,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(cellNoteDigitX != cellNoteDigitY);
 #endif
-                        var visibleFromPivotCellIndexBitMask = SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pivotCellIndex) & ~pivotCellIndexBitSet;
-                        for (var scanningXWingCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellNoteDigitX) & ws.GetUndeterminedCellIndexBitSet(cellNoteDigitZ) & visibleFromPivotCellIndexBitMask; scanningXWingCellIndexBitSet != 0;)
+                        var visibleFromPivotCellIndexBitMask = pivotCellIndex.GetVisibleCellIndexBitMask() & ~pivotCellIndexBitSet;
+                        for (var scanningXWingCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellNoteDigitX) & ws.GetUndeterminedCellIndexBitSet(cellNoteDigitZ) & visibleFromPivotCellIndexBitMask; scanningXWingCellIndexBitSet.IsAny();)
                         {
                             var xWingCellIndex = scanningXWingCellIndexBitSet.GetOneCellIndex();
 #if DEBUG
@@ -76,7 +76,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 #endif
                             if (ws.GetCellNoteDigitBitSet(xWingCellIndex) == xWingCellNoteDigitBitSet)
                             {
-                                for (var scanningYWingCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellNoteDigitY) & ws.GetUndeterminedCellIndexBitSet(cellNoteDigitZ) & visibleFromPivotCellIndexBitMask; scanningYWingCellIndexBitSet != 0;)
+                                for (var scanningYWingCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellNoteDigitY) & ws.GetUndeterminedCellIndexBitSet(cellNoteDigitZ) & visibleFromPivotCellIndexBitMask; scanningYWingCellIndexBitSet.IsAny();)
                                 {
                                     var yWingCellIndex = scanningYWingCellIndexBitSet.GetOneCellIndex();
 #if DEBUG
@@ -85,15 +85,23 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     if (ws.GetCellNoteDigitBitSet(yWingCellIndex) == yWingCellNoteDigitBitSet)
                                     {
                                         var excludableCellRegionBitMask =
-                                            SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pivotCellIndex)
-                                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(xWingCellIndex)
-                                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(yWingCellIndex)
+                                            pivotCellIndex.GetVisibleCellIndexBitMask()
+                                            & xWingCellIndex.GetVisibleCellIndexBitMask()
+                                            & yWingCellIndex.GetVisibleCellIndexBitMask()
                                             & ~pivotCellIndex.ToCellIndexBitSet()
                                             & ~xWingCellIndex.ToCellIndexBitSet()
                                             & ~yWingCellIndex.ToCellIndexBitSet();
                                         var excludableCellIndexBitSet = excludableCellRegionBitMask & ws.GetUndeterminedCellIndexBitSet(cellNoteDigitZ);
-                                        if (excludableCellIndexBitSet != 0)
+                                        if (excludableCellIndexBitSet.IsAny())
                                         {
+                                            var (_, xWingHouseName, xWingHouseBitMask) = pivotCellIndex.GetCommonHouse(xWingCellIndex);
+                                            var (_, yWingHouseName, yWingHouseBitMask) = pivotCellIndex.GetCommonHouse(yWingCellIndex);
+#if DEBUG
+                                            System.Diagnostics.Debug.Assert(!string.IsNullOrEmpty(xWingHouseName));
+                                            System.Diagnostics.Debug.Assert(!string.IsNullOrEmpty(yWingHouseName));
+                                            System.Diagnostics.Debug.Assert(xWingHouseBitMask.IsAny());
+                                            System.Diagnostics.Debug.Assert(yWingHouseBitMask.IsAny());
+#endif
                                             yield return
                                                 GetOperationObject(
                                                     cellNoteDigitX,
@@ -102,8 +110,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                     pivotCellIndex,
                                                     xWingCellIndex,
                                                     yWingCellIndex,
-                                                    GetCommonHouse(pivotCellIndex, xWingCellIndex),
-                                                    GetCommonHouse(pivotCellIndex, yWingCellIndex),
+                                                    (xWingHouseName, xWingHouseBitMask),
+                                                    (yWingHouseName, yWingHouseBitMask),
                                                     excludableCellRegionBitMask,
                                                     excludableCellIndexBitSet);
                                         }
@@ -121,20 +129,6 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 }
 
                 scanningPivotCellIndexBitSet &= ~pivotCellIndexBitSet;
-            }
-
-            static (string commonHouseName, UInt128 commonHouseBitMask) GetCommonHouse(SudokuBoardCellIndex cellIndex1, SudokuBoardCellIndex cellIndex2)
-            {
-                var (column1, row1, block1) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex1);
-                var (column2, row2, block2) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex2);
-                if (row1 == row2)
-                    return (row1.ToHouseName(), SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1));
-                else if (column1 == column2)
-                    return (column1.ToHouseName(), SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column1));
-                else if (block1 == block2)
-                    return (block1.ToHouseName(), SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block1));
-                else
-                    throw new ApplicationException();
             }
 
             static SudokuBoardOperation GetOperationObject(

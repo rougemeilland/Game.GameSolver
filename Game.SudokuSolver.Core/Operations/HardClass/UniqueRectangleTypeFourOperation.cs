@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.HardClass
 {
@@ -63,14 +64,14 @@ namespace Game.SudokuSolver.Operations.HardClass
                 System.Diagnostics.Debug.Assert(cell23.cellNoteDigitBitSet.GetPopCount() >= 2);
                 System.Diagnostics.Debug.Assert(cell24.cellNoteDigitBitSet.GetPopCount() >= 2);
 #endif
-                for (var scanningLockedRectangleDigit = cell13.cellNoteDigitBitSet; scanningLockedRectangleDigit != SudokuBoardCellDigitBitSet.None;)
+                for (var scanningLockedRectangleDigit = cell13.cellNoteDigitBitSet; scanningLockedRectangleDigit.IsAny();)
                 {
                     var lockedRectangleDigit = scanningLockedRectangleDigit.GetOneCellDigit();
                     var excludableRectangleDigit = (cell13.cellNoteDigitBitSet & ~lockedRectangleDigit.ToCellDigitBitSet()).AsSingleCellDigit();
                     var lockedRectangleDigitCellBitSet = ws.GetUndeterminedCellIndexBitSet(lockedRectangleDigit);
 
-                    var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
-                    var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
+                    var rowHouseMask2 = row2.GetRowHouseBitMask();
+                    var columnHouseMask4 = column4.GetColumnHouseBitMask();
                     if (cell14.cellNoteDigitBitSet.GetPopCount() == 2 && (lockedRectangleDigitCellBitSet & rowHouseMask2).GetPopCount() == 2)
                     {
                         // 1) row1 の column3, column4 との交点のセル (cell13, cell14) の数字の候補には追加の数字はなく、かつ

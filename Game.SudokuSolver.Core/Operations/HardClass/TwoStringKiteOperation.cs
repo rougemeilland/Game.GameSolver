@@ -54,21 +54,21 @@ namespace Game.SudokuSolver.Operations.HardClass
                 var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(digit);
                 for (var row = SudokuBoardCellRow.MinValue; row <= SudokuBoardCellRow.MaxValue; ++row)
                 {
-                    var rowHouse = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row);
+                    var rowHouse = row.GetRowHouseBitMask();
                     var keyRowCellIndexBitSet = allCellIndexBitSet & rowHouse;
                     if (keyRowCellIndexBitSet.GetPopCount() == 2u)
                     {
                         for (var column = SudokuBoardCellColumn.MinValue; column <= SudokuBoardCellColumn.MaxValue; ++column)
                         {
-                            var columnHouse = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column);
+                            var columnHouse = column.GetColumnHouseBitMask();
                             var keyColumnCellIndexBitSet = allCellIndexBitSet & columnHouse;
                             if (keyColumnCellIndexBitSet.GetPopCount() == 2u)
                             {
                                 // row と column との交差点にあるブロックとその領域を求める。
                                 var block = SudokuBoardCellGeometry.GetBlock(SudokuBoardCellGeometry.GetCellIndex(column, row));
-                                var blockHouse = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);
+                                var blockHouse = block.GetBlockHouseBitMask();
 
-                                if ((keyRowCellIndexBitSet & keyColumnCellIndexBitSet) == 0 && (keyRowCellIndexBitSet & blockHouse) != 0 && (keyColumnCellIndexBitSet & blockHouse) != 0)
+                                if ((keyRowCellIndexBitSet & keyColumnCellIndexBitSet).IsEmpty() && (keyRowCellIndexBitSet & blockHouse).IsAny() && (keyColumnCellIndexBitSet & blockHouse).IsAny())
                                 {
                                     // keyRowCellIndexBitSet にはブロック blockHouse に含まれているセルが存在し、かつ keyColumnCellIndexBitSet にも同一ブロック blockHouse に含まれているセルが存在する。
                                     // => 2ストリング・カイトが成立している。
@@ -82,19 +82,19 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     foreach (var (endOfRowStringInsideBlock, endOfRowStringAwayFromBlock, endOfColumnStringInsideBlock, endOfColumnStringAwayFromBlock) in EnumerateTwoStringKiteForm(block, keyRowCellIndexBitSet, keyColumnCellIndexBitSet))
                                     {
                                         var allKeyCellIndexBitSet = keyRowCellIndexBitSet | keyColumnCellIndexBitSet;
-                                        var excludableCellsRegionBitMask = SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(endOfRowStringAwayFromBlock) & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(endOfColumnStringAwayFromBlock) & ~blockHouse;
+                                        var excludableCellsRegionBitMask = endOfRowStringAwayFromBlock.GetVisibleCellIndexBitMask() & endOfColumnStringAwayFromBlock.GetVisibleCellIndexBitMask() & ~blockHouse;
 #if DEBUG
                                         System.Diagnostics.Debug.Assert((excludableCellsRegionBitMask & ~allKeyCellIndexBitSet) == excludableCellsRegionBitMask, $"{nameof(excludableCellsRegionBitMask)} から {nameof(allKeyCellIndexBitSet)} を除去する必要はない。");
 #endif
                                         var excludableCellIndexBitSet = allCellIndexBitSet & excludableCellsRegionBitMask;
-                                        if (excludableCellIndexBitSet != 0)
+                                        if (excludableCellIndexBitSet.IsAny())
                                         {
                                             // 排除対象の数字の候補が存在する
 
                                             var stringRegion = (rowHouse | columnHouse) & ~allKeyCellIndexBitSet;
                                             var effectedRegion =
-                                                SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellGeometry.GetColumn(endOfRowStringAwayFromBlock))
-                                                | SudokuBoardCellGeometry.GetRowCellIndexBitSet(SudokuBoardCellGeometry.GetRow(endOfColumnStringAwayFromBlock));
+                                                endOfRowStringAwayFromBlock.GetColumnHouseBitMask()
+                                                | endOfColumnStringAwayFromBlock.GetRowHouseBitMask();
                                             yield return
                                                 new TwoStringKiteOperation(
                                                     excludableCellIndexBitSet.EnumerateAsCellNotes(digit),
@@ -180,10 +180,10 @@ namespace Game.SudokuSolver.Operations.HardClass
             {
                 var (rowStringCellIndex1, rowStringCellIndex2) = keyRowCellIndexBitSet.SplitAsPairCellIndexes();
                 var (columnStringCellIndex1, columnStringCellIndex2) = keyColumnCellIndexBitSet.SplitAsPairCellIndexes();
-                var rowStringCellBlock1 = SudokuBoardCellGeometry.GetBlock(rowStringCellIndex1);
-                var rowStringCellBlock2 = SudokuBoardCellGeometry.GetBlock(rowStringCellIndex2);
-                var columnStringCellBlock1 = SudokuBoardCellGeometry.GetBlock(columnStringCellIndex1);
-                var columnStringCellBlock2 = SudokuBoardCellGeometry.GetBlock(columnStringCellIndex2);
+                var rowStringCellBlock1 = rowStringCellIndex1.GetBlock();
+                var rowStringCellBlock2 = rowStringCellIndex2.GetBlock();
+                var columnStringCellBlock1 = columnStringCellIndex1.GetBlock();
+                var columnStringCellBlock2 = columnStringCellIndex2.GetBlock();
 
                 // rowStringCellBlock1 と rowStringCellBlock2 が共に block と等しいケースは、より発見が容易なボックスライン・リダクションの手法が利用可能であるため事実上はあり得ない。
                 // columnStringCellBlock1 と columnStringCellBlock2 が共に block と等しいケースについても同様である。

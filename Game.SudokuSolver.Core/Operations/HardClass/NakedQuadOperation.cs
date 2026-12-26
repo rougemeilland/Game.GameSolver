@@ -52,7 +52,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
+                            block.GetBlockHouseBitMask(),
                             block.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(block),
                             keyCellIIndexesBuffer);
@@ -66,7 +66,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                            row.GetRowHouseBitMask(),
                             row.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(row),
                             keyCellIIndexesBuffer);
@@ -80,7 +80,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                            column.GetColumnHouseBitMask(),
                             column.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(column),
                             keyCellIIndexesBuffer);
@@ -150,7 +150,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     var excludedCellIndexBitSetD = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitD) & ~keyCellIndexBitSet;
 
                                     var excludedCellNoteBitSet = excludedCellIndexBitSetA | excludedCellIndexBitSetB | excludedCellIndexBitSetC | excludedCellIndexBitSetD;
-                                    if (excludedCellNoteBitSet != 0)
+                                    if (excludedCellNoteBitSet.IsAny())
                                     {
                                         // この時点で、四国同盟によって排除されるセルの数字の候補が存在する
 

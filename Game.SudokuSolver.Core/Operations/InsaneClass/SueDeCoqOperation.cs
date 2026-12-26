@@ -108,8 +108,8 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                 EnumerateMatchedPatternsByHouse(
                                     ws,
                                     block,
-                                    SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
-                                    SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                                    block.GetBlockHouseBitMask(),
+                                    row.GetRowHouseBitMask(),
                                     block.ToHouseName(),
                                     row.ToHouseName(),
                                     keyCellIIndexesBuffer,
@@ -126,8 +126,8 @@ namespace Game.SudokuSolver.Operations.InsaneClass
                                 EnumerateMatchedPatternsByHouse(
                                     ws,
                                     block,
-                                    SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
-                                    SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                                    block.GetBlockHouseBitMask(),
+                                    column.GetColumnHouseBitMask(),
                                     block.ToHouseName(),
                                     column.ToHouseName(),
                                     keyCellIIndexesBuffer,
@@ -206,7 +206,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         {
             var destinationBuffer = keyCellIIndexesBuffer.Span;
             var length = 0;
-            while (cellBitSet != 0)
+            while (cellBitSet.IsAny())
             {
                 var cellIndex = cellBitSet.GetOneCellIndex();
                 if (!ws.IsDetermined(cellIndex) && (maxCellNoteCount >= 9 || ws.GetCellNoteDigitBitSet(cellIndex).GetPopCount() <= maxCellNoteCount))
@@ -232,7 +232,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         private static SudokuBoardCellDigitBitSet GetUnionDigitBitSet(SudokuBoardWorkspace ws, UInt128 cellIndexBitSet)
         {
             var digitBitSet = SudokuBoardCellDigitBitSet.None;
-            while (cellIndexBitSet != 0)
+            while (cellIndexBitSet.IsAny())
             {
                 var cellIndex = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
@@ -267,11 +267,11 @@ namespace Game.SudokuSolver.Operations.InsaneClass
         {
             var length = 0;
             cellIndexBitSet &= ~ws.DeterminedCellBitSet;
-            while (cellIndexBitSet != 0)
+            while (cellIndexBitSet.IsAny())
             {
                 var cellIndex = cellIndexBitSet.GetOneCellIndex();
                 var digitBitSet = cellNoteDigitBitSet & ws.GetCellNoteDigitBitSet(cellIndex);
-                while (digitBitSet != 0)
+                while (digitBitSet.IsAny())
                 {
                     var digit = digitBitSet.GetOneCellDigit();
                     cellNoteDigitsBuffer.Span[length++] = new SudokuBoardCellPositionDigit(cellIndex, digit);

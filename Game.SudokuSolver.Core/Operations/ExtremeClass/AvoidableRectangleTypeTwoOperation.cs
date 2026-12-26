@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -73,30 +74,30 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                 var rectangleDigitBitSet = rectangleDigitA.ToCellDigitBitSet() | rectangleDigitB.ToCellDigitBitSet();
 #if DEBUG
-                System.Diagnostics.Debug.Assert((cell14.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
-                System.Diagnostics.Debug.Assert((cell23.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
-                System.Diagnostics.Debug.Assert((cell24.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
+                System.Diagnostics.Debug.Assert((cell14.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
+                System.Diagnostics.Debug.Assert((cell23.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
+                System.Diagnostics.Debug.Assert((cell24.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
 #endif
 
                 if (cell24.additionalDigitBitSet.GetPopCount() == 1)
                 {
                     if (cell14.additionalDigitBitSet == cell24.additionalDigitBitSet)
                     {
-                        if (cell23.additionalDigitBitSet == SudokuBoardCellDigitBitSet.None)
+                        if (cell23.additionalDigitBitSet.IsEmpty())
                         {
                             // 1) cell14 と cell24 は共に追加数字が一つのみであり、それらの追加数字は一致しており、かつ
                             // 2) cell23 に追加数字はない。
                             // => cell14 と cell24 の共通のハウスから数字の候補を排除可能なアボイダブル・レクタングル タイプ2が成立している。
 
                             var excludableCellRegionBitMask =
-                                SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell14.cellIndex)
-                                & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell24.cellIndex)
+                                SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell14.cellIndex)
+                                & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell24.cellIndex)
                                 & ~cell14.cellIndex.ToCellIndexBitSet()
                                 & ~cell24.cellIndex.ToCellIndexBitSet();
                             var additionalRectangleDigit = cell24.additionalDigitBitSet.AsSingleCellDigit();
                             var additionalDigitCellIndexBitSet = cell14.cellIndex.ToCellIndexBitSet() | cell24.cellIndex.ToCellIndexBitSet();
                             var excludableCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(additionalRectangleDigit) & excludableCellRegionBitMask;
-                            if (excludableCellIndexBitSet != 0)
+                            if (excludableCellIndexBitSet.IsAny())
                             {
                                 var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                                 yield return
@@ -123,21 +124,21 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     }
                     else if (cell23.additionalDigitBitSet == cell24.additionalDigitBitSet)
                     {
-                        if (cell14.additionalDigitBitSet == SudokuBoardCellDigitBitSet.None)
+                        if (cell14.additionalDigitBitSet.IsEmpty())
                         {
                             // 1) cell23 と cell24 は共に追加数字が一つのみであり、それらの追加数字は一致しており、かつ
                             // 2) cell14 に追加数字はない。
                             // => cell23 と cell24 の共通のハウスから数字の候補を排除可能なアボイダブル・レクタングル タイプ2が成立している。
 
                             var excludableCellRegionBitMask =
-                                SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell23.cellIndex)
-                                & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell24.cellIndex)
+                                SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell23.cellIndex)
+                                & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell24.cellIndex)
                                 & ~cell23.cellIndex.ToCellIndexBitSet()
                                 & ~cell24.cellIndex.ToCellIndexBitSet();
                             var additionalRectangleDigit = cell24.additionalDigitBitSet.AsSingleCellDigit();
                             var additionalDigitCellIndexBitSet = cell23.cellIndex.ToCellIndexBitSet() | cell24.cellIndex.ToCellIndexBitSet();
                             var excludableCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(additionalRectangleDigit) & excludableCellRegionBitMask;
-                            if (excludableCellIndexBitSet != 0)
+                            if (excludableCellIndexBitSet.IsAny())
                             {
                                 var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                                 yield return

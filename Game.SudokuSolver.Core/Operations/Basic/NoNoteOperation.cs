@@ -33,7 +33,7 @@ namespace Game.SudokuSolver.Operations.Basic
             // => その探索は失敗する。
 
             var notNoteCellIndexBitSet = ws.GetNoNoteCellIndexBitSet();
-            if (notNoteCellIndexBitSet == 0)
+            if (notNoteCellIndexBitSet.IsEmpty())
                 return null;
 
             var notNoteCellIndexes = notNoteCellIndexBitSet.EnumerateAsCellIndexes().ToArray();
@@ -56,7 +56,7 @@ namespace Game.SudokuSolver.Operations.Basic
         internal override SudokuBoardCellsSet Execute(SudokuBoardCellsSet cells)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cells.GetNoNoteCellIndexBitSet() != 0);
+            System.Diagnostics.Debug.Assert(cells.GetNoNoteCellIndexBitSet().IsAny());
 #endif
             return cells.Clone();
         }

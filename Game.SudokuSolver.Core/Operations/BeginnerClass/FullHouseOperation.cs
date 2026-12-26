@@ -47,7 +47,7 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
                     MatchPatternByHouse(
                         ws,
                         block.ToHouseName(),
-                        SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block));
+                        block.GetBlockHouseBitMask());
                 if (operation is not null)
                     yield return operation;
             }
@@ -58,7 +58,7 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
                     MatchPatternByHouse(
                         ws,
                         column.ToHouseName(),
-                        SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column));
+                        column.GetColumnHouseBitMask());
                 if (operation is not null)
                     yield return operation;
             }
@@ -69,7 +69,7 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
                     MatchPatternByHouse(
                         ws,
                         row.ToHouseName(),
-                        SudokuBoardCellGeometry.GetRowCellIndexBitSet(row));
+                        row.GetRowHouseBitMask());
                 if (operation is not null)
                     yield return operation;
             }
@@ -94,7 +94,7 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
                         new SudokuBoardCellPositionDigit(undeterminedCellIndex, foundCellDigit),
                         excludedCellNotes,
                         houseMask.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PrimaryPositivelyHighlighted)
-                            .ConcatIf(excludedCellNotes.Length > 0, (SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(undeterminedCellIndex) & ~houseMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
+                            .ConcatIf(excludedCellNotes.Length > 0, (undeterminedCellIndex.GetVisibleCellIndexBitMask() & ~houseMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
                         GetDescriptionBuilder(houseName, undeterminedCellIndex, foundCellDigit, excludedCellNotes.Length > 0));
 
                 static SudokuBoardCellDigit FindMissingCellDigit(SudokuBoardWorkspace ws, UInt128 determinedCellBitSetByHouse)
@@ -103,7 +103,7 @@ namespace Game.SudokuSolver.Operations.BeginnerClass
                     System.Diagnostics.Debug.Assert(determinedCellBitSetByHouse.GetPopCount() == 8u);
 #endif
                     var undeterminedCellDigitBitSet = SudokuBoardCellDigitBitSet.AllCellDigits;
-                    while (determinedCellBitSetByHouse != 0)
+                    while (determinedCellBitSetByHouse.IsAny())
                     {
                         var cellIndex = determinedCellBitSetByHouse.GetOneCellIndex();
 #if DEBUG

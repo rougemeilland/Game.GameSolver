@@ -21,11 +21,11 @@ namespace Game.SudokuSolver
                             column1.ToCellColumnBitSet()
                             | column2.ToCellColumnBitSet()
                             | column3.ToCellColumnBitSet();
-                        var actual = columnBitSet.ToCellIndexBitSet();
+                        var actual = columnBitSet.ToHouseCellIndexBitMask();
                         var desired =
-                            SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column1)
-                            | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column2)
-                            | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3);
+                            column1.GetColumnHouseBitMask()
+                            | column2.GetColumnHouseBitMask()
+                            | column3.GetColumnHouseBitMask();
                         if (actual != desired)
                             throw new ApplicationException();
                     }
@@ -42,11 +42,11 @@ namespace Game.SudokuSolver
                             row1.ToCellRowBitSet()
                             | row2.ToCellRowBitSet()
                             | row3.ToCellRowBitSet();
-                        var actual = columnBitSet.ToCellIndexBitSet();
+                        var actual = columnBitSet.ToHouseCellIndexBitMask();
                         var desired =
-                            SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1)
-                            | SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2)
-                            | SudokuBoardCellGeometry.GetRowCellIndexBitSet(row3);
+                            row1.GetRowHouseBitMask()
+                            | row2.GetRowHouseBitMask()
+                            | row3.GetRowHouseBitMask();
                         if (actual != desired)
                             throw new ApplicationException();
                     }
@@ -63,11 +63,11 @@ namespace Game.SudokuSolver
                             block1.ToCellBlockBitSet()
                             | block2.ToCellBlockBitSet()
                             | block3.ToCellBlockBitSet();
-                        var actual = blockBitSet.ToCellIndexBitSet();
+                        var actual = blockBitSet.ToHouseCellIndexBitMask();
                         var desired =
-                            SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block1)
-                            | SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block2)
-                            | SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block3);
+                            block1.GetBlockHouseBitMask()
+                            | block2.GetBlockHouseBitMask()
+                            | block3.GetBlockHouseBitMask();
                         if (actual != desired)
                             throw new ApplicationException();
                     }
@@ -92,9 +92,9 @@ namespace Game.SudokuSolver
                         {
                             var actual = cellIndexBitSet.GetUnionByColumn();
                             var desired =
-                                SudokuBoardCellGeometry.GetColumn(cellIndex1).ToCellColumnBitSet()
-                                | SudokuBoardCellGeometry.GetColumn(cellIndex2).ToCellColumnBitSet()
-                                | SudokuBoardCellGeometry.GetColumn(cellIndex3).ToCellColumnBitSet();
+                                cellIndex1.GetColumn().ToCellColumnBitSet()
+                                | cellIndex2.GetColumn().ToCellColumnBitSet()
+                                | cellIndex3.GetColumn().ToCellColumnBitSet();
                             if (actual != desired)
                                 throw new ApplicationException();
                         }
@@ -102,9 +102,9 @@ namespace Game.SudokuSolver
                         {
                             var actual = cellIndexBitSet.GetUnionByRow();
                             var desired =
-                                SudokuBoardCellGeometry.GetRow(cellIndex1).ToCellRowBitSet()
-                                | SudokuBoardCellGeometry.GetRow(cellIndex2).ToCellRowBitSet()
-                                | SudokuBoardCellGeometry.GetRow(cellIndex3).ToCellRowBitSet();
+                                cellIndex1.GetRow().ToCellRowBitSet()
+                                | cellIndex2.GetRow().ToCellRowBitSet()
+                                | cellIndex3.GetRow().ToCellRowBitSet();
                             if (actual != desired)
                                 throw new ApplicationException();
                         }
@@ -112,9 +112,9 @@ namespace Game.SudokuSolver
                         {
                             var actual = cellIndexBitSet.GetUnionByBlock();
                             var desired =
-                                SudokuBoardCellGeometry.GetBlock(cellIndex1).ToCellBlockBitSet()
-                                | SudokuBoardCellGeometry.GetBlock(cellIndex2).ToCellBlockBitSet()
-                                | SudokuBoardCellGeometry.GetBlock(cellIndex3).ToCellBlockBitSet();
+                                cellIndex1.GetBlock().ToCellBlockBitSet()
+                                | cellIndex2.GetBlock().ToCellBlockBitSet()
+                                | cellIndex3.GetBlock().ToCellBlockBitSet();
                             if (actual != desired)
                                 throw new ApplicationException();
                         }

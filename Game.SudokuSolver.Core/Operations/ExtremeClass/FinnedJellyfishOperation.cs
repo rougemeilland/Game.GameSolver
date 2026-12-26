@@ -2,6 +2,7 @@
 using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper.Fish;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -205,7 +206,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     var keyRow1 = keyRows.Span[keyIndex1].row;
                     if (keyRows.Span[keyIndex1].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                     {
-                        var keyRowHouse1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1);
+                        var keyRowHouse1 = keyRow1.GetRowHouseBitMask();
                         var keyRowCellIndexBitSet1 = allCellIndexBitSet & keyRowHouse1;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet1.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -215,7 +216,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             var keyRow2 = keyRows.Span[keyIndex2].row;
                             if (keyRows.Span[keyIndex2].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                             {
-                                var keyRowHouse2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2);
+                                var keyRowHouse2 = keyRow2.GetRowHouseBitMask();
                                 var keyRowCellIndexBitSet2 = allCellIndexBitSet & keyRowHouse2;
 #if DEBUG
                                 System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet2.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -225,7 +226,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     var keyRow3 = keyRows.Span[keyIndex3].row;
                                     if (keyRows.Span[keyIndex3].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                                     {
-                                        var keyRowHouse3 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow3);
+                                        var keyRowHouse3 = keyRow3.GetRowHouseBitMask();
                                         var keyRowCellIndexBitSet3 = allCellIndexBitSet & keyRowHouse3;
 #if DEBUG
                                         System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet3.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -237,7 +238,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                 var keyRow4F = keyRows.Span[keyIndex4F].row;
                                                 if (keyRows.Span[keyIndex4F].cellCount is >= _MIN_WITH_FIN_BASE_LINE_CELLS + _MIN_FIN_CELLS and <= _MAX_WITH_FIN_BASE_LINE_CELLS + _MAX_FIN_CELLS)
                                                 {
-                                                    var keyRowHouse4F = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow4F);
+                                                    var keyRowHouse4F = keyRow4F.GetRowHouseBitMask();
                                                     var keyRowCellIndexBitSet4F = allCellIndexBitSet & keyRowHouse4F;
 #if DEBUG
                                                     System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet4F.GetPopCount() is >= _MIN_WITH_FIN_BASE_LINE_CELLS + _MIN_FIN_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS + _MAX_FIN_CELLS);
@@ -250,13 +251,13 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                     {
                                                         var (finCellsBitMask, finCellsBlock) = finPatterns.Span[finPatternIndex];
 #if DEBUG
-                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & keyRowHouse4F) != 0);
-                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & ~keyRowHouse4F) == 0);
+                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & keyRowHouse4F).IsAny());
+                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & ~keyRowHouse4F).IsEmpty());
                                                         System.Diagnostics.Debug.Assert(finCellsBitMask.ExistAllCellsInOneBlock(out _));
                                                         System.Diagnostics.Debug.Assert(finCellsBitMask.GetPopCount() is >= _MIN_FIN_CELLS and <= _MAX_FIN_CELLS);
 #endif
                                                         var finCellIndexBitSet = keyRowCellIndexBitSet4F & finCellsBitMask;
-                                                        if (finCellIndexBitSet != 0)
+                                                        if (finCellIndexBitSet.IsAny())
                                                         {
 #if DEBUG
                                                             System.Diagnostics.Debug.Assert(finCellIndexBitSet.GetPopCount() is >= _MIN_FIN_CELLS and <= _MAX_FIN_CELLS);
@@ -289,10 +290,10 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                                             (keyRow2.ToHouseName(), keyRow2 - SudokuBoardCellRow.One, keyRowHouse2, keyRowCellIndexBitSet2),
                                                                             (keyRow3.ToHouseName(), keyRow3 - SudokuBoardCellRow.One, keyRowHouse3, keyRowCellIndexBitSet3),
                                                                             (keyRow4F.ToHouseName(), keyRow4F - SudokuBoardCellRow.One, keyRowHouse4F, keyRowCellIndexBitSet4),
-                                                                            (keyColumn1.ToHouseName(), keyColumn1 - SudokuBoardCellColumn.One, SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1)),
-                                                                            (keyColumn2.ToHouseName(), keyColumn2 - SudokuBoardCellColumn.One, SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2)),
-                                                                            (keyColumn3.ToHouseName(), keyColumn3 - SudokuBoardCellColumn.One, SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn3)),
-                                                                            (keyColumn4.ToHouseName(), keyColumn4 - SudokuBoardCellColumn.One, SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn4)),
+                                                                            (keyColumn1.ToHouseName(), keyColumn1 - SudokuBoardCellColumn.One, keyColumn1.GetColumnHouseBitMask()),
+                                                                            (keyColumn2.ToHouseName(), keyColumn2 - SudokuBoardCellColumn.One, keyColumn2.GetColumnHouseBitMask()),
+                                                                            (keyColumn3.ToHouseName(), keyColumn3 - SudokuBoardCellColumn.One, keyColumn3.GetColumnHouseBitMask()),
+                                                                            (keyColumn4.ToHouseName(), keyColumn4 - SudokuBoardCellColumn.One, keyColumn4.GetColumnHouseBitMask()),
                                                                             finCellIndexBitSet,
                                                                             finCellsBlock,
                                                                             allExceptFinKeyCellIndexBitSet,
@@ -328,7 +329,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                     var keyColumn1 = keyColumns.Span[keyIndex1].column;
                     if (keyColumns.Span[keyIndex1].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                     {
-                        var keyColumnHouse1 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1);
+                        var keyColumnHouse1 = keyColumn1.GetColumnHouseBitMask();
                         var keyColumnCellIndexBitSet1 = allCellIndexBitSet & keyColumnHouse1;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet1.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -338,7 +339,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             var keyColumn2 = keyColumns.Span[keyIndex2].column;
                             if (keyColumns.Span[keyIndex2].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                             {
-                                var keyColumnHouse2 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2);
+                                var keyColumnHouse2 = keyColumn2.GetColumnHouseBitMask();
                                 var keyColumnCellIndexBitSet2 = allCellIndexBitSet & keyColumnHouse2;
 #if DEBUG
                                 System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet2.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -348,7 +349,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     var keyColumn3 = keyColumns.Span[keyIndex3].column;
                                     if (keyColumns.Span[keyIndex3].cellCount is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS)
                                     {
-                                        var keyColumnHouse3 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn3);
+                                        var keyColumnHouse3 = keyColumn3.GetColumnHouseBitMask();
                                         var keyColumnCellIndexBitSet3 = allCellIndexBitSet & keyColumnHouse3;
 #if DEBUG
                                         System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet3.GetPopCount() is >= _MIN_WITHOUT_FIN_BASE_LINE_CELLS and <= _MAX_WITHOUT_FIN_BASE_LINE_CELLS);
@@ -360,7 +361,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                 var keyColumn4F = keyColumns.Span[keyIndex4F].column;
                                                 if (keyColumns.Span[keyIndex4F].cellCount is >= _MIN_WITH_FIN_BASE_LINE_CELLS + _MIN_FIN_CELLS and <= _MAX_WITH_FIN_BASE_LINE_CELLS + _MAX_FIN_CELLS)
                                                 {
-                                                    var keyColumnHouse4F = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn4F);
+                                                    var keyColumnHouse4F = keyColumn4F.GetColumnHouseBitMask();
                                                     var keyColumnCellIndexBitSet4F = allCellIndexBitSet & keyColumnHouse4F;
 #if DEBUG
                                                     System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet4F.GetPopCount() is >= _MIN_WITH_FIN_BASE_LINE_CELLS + _MIN_FIN_CELLS and <= _MAX_WITH_FIN_BASE_LINE_CELLS + _MAX_FIN_CELLS);
@@ -373,13 +374,13 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                     {
                                                         var (finCellsBitMask, finCellsBlock) = finPatterns.Span[finPatternIndex];
 #if DEBUG
-                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & keyColumnHouse4F) != 0);
-                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & ~keyColumnHouse4F) == 0);
+                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & keyColumnHouse4F).IsAny());
+                                                        System.Diagnostics.Debug.Assert((finCellsBitMask & ~keyColumnHouse4F).IsEmpty());
                                                         System.Diagnostics.Debug.Assert(finCellsBitMask.ExistAllCellsInOneBlock(out _));
                                                         System.Diagnostics.Debug.Assert(finCellsBitMask.GetPopCount() is >= _MIN_FIN_CELLS and <= _MAX_FIN_CELLS);
 #endif
                                                         var finCellIndexBitSet = keyColumnCellIndexBitSet4F & finCellsBitMask;
-                                                        if (finCellIndexBitSet != 0)
+                                                        if (finCellIndexBitSet.IsAny())
                                                         {
 #if DEBUG
                                                             System.Diagnostics.Debug.Assert(finCellIndexBitSet.GetPopCount() is >= _MIN_FIN_CELLS and <= _MAX_FIN_CELLS);
@@ -412,10 +413,10 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                                                             (keyColumn2.ToHouseName(), keyColumn2 - SudokuBoardCellColumn.One, keyColumnHouse2, keyColumnCellIndexBitSet2),
                                                                             (keyColumn3.ToHouseName(), keyColumn3 - SudokuBoardCellColumn.One, keyColumnHouse3, keyColumnCellIndexBitSet3),
                                                                             (keyColumn4F.ToHouseName(), keyColumn4F - SudokuBoardCellColumn.One, keyColumnHouse4F, keyColumnCellIndexBitSet4),
-                                                                            (keyRow1.ToHouseName(), keyRow1 - SudokuBoardCellRow.One, SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1)),
-                                                                            (keyRow2.ToHouseName(), keyRow2 - SudokuBoardCellRow.One, SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2)),
-                                                                            (keyRow3.ToHouseName(), keyRow3 - SudokuBoardCellRow.One, SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow3)),
-                                                                            (keyRow4.ToHouseName(), keyRow4 - SudokuBoardCellRow.One, SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow4)),
+                                                                            (keyRow1.ToHouseName(), keyRow1 - SudokuBoardCellRow.One, keyRow1.GetRowHouseBitMask()),
+                                                                            (keyRow2.ToHouseName(), keyRow2 - SudokuBoardCellRow.One, keyRow2.GetRowHouseBitMask()),
+                                                                            (keyRow3.ToHouseName(), keyRow3 - SudokuBoardCellRow.One, keyRow3.GetRowHouseBitMask()),
+                                                                            (keyRow4.ToHouseName(), keyRow4 - SudokuBoardCellRow.One, keyRow4.GetRowHouseBitMask()),
                                                                             finCellIndexBitSet,
                                                                             finCellsBlock,
                                                                             allExceptFinKeyCellIndexBitSet,
@@ -467,12 +468,12 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 #endif
                 var baseLineHouseBitMask = baseLineHouse1.houseBitMask | baseLineHouse2.houseBitMask | baseLineHouse3.houseBitMask | baseLineHouse4F.houseBitMask;
                 var coverLineHouseBitMask = coverLineHouse1.houseBitMask | coverLineHouse2.houseBitMask | coverLineHouse3.houseBitMask | coverLineHouse4.houseBitMask;
-                var excludableCellsRegionBitMask = coverLineHouseBitMask & ~baseLineHouseBitMask & SudokuBoardCellGeometry.GetBlockCellIndexBitSet(finCellsBlock);
+                var excludableCellsRegionBitMask = coverLineHouseBitMask & ~baseLineHouseBitMask & finCellsBlock.GetBlockHouseBitMask();
 #if DEBUG
                 System.Diagnostics.Debug.Assert((excludableCellsRegionBitMask & ~allExceptFinKeyCellIndexBitSet) == excludableCellsRegionBitMask, $"{nameof(excludableCellsRegionBitMask)} から {nameof(allExceptFinKeyCellIndexBitSet)} を除去する必要はない。");
 #endif
                 var excludableCellIndexBitSet = cellIndexBitSet & excludableCellsRegionBitMask;
-                if (excludableCellIndexBitSet == 0)
+                if (excludableCellIndexBitSet.IsEmpty())
                     return null;
 
                 // 排除対象の数字の候補が存在する

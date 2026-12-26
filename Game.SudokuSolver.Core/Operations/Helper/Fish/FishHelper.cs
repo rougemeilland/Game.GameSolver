@@ -2,7 +2,7 @@
 using System.Diagnostics.Contracts;
 using System.Linq;
 
-namespace Game.SudokuSolver.Operations
+namespace Game.SudokuSolver.Operations.Helper.Fish
 {
     /// <summary>
     /// フィッシュのヘルパークラスです。
@@ -171,9 +171,9 @@ namespace Game.SudokuSolver.Operations
                         });
 #if DEBUG
                 System.Diagnostics.Debug.Assert(undegeneratedBaseLineHouseNames.Length == undegeneratedCoverLineHouseNames.Length);
-#pragma warning disable IDE0047 // 不要なかっこの削除 (ソースコードの可読性を重視するために抑制)
+#pragma warning disable IDE0047 // 不要なかっこの削除
                 System.Diagnostics.Debug.Assert((determinedCellIndexBitSet != UInt128.Zero) == (degenerationMessages.Length > 0));
-#pragma warning restore IDE0047 // 不要なかっこの削除 (ソースコードの可読性を重視するために抑制)
+#pragma warning restore IDE0047 // 不要なかっこの削除
 
                 // サシミフィッシュは退化可能であることが前提なので、以下も成立する。
                 System.Diagnostics.Debug.Assert(determinedCellIndexBitSet != UInt128.Zero);

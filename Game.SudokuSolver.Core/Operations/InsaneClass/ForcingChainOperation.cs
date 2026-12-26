@@ -56,7 +56,7 @@ namespace Game.SudokuSolver.Operations.InsaneClass
             var targetItems =
                 (~ws.DeterminedCellBitSet & SudokuBoardCellGeometry.AllCellIndexBitSet)
                 .EnumerateAsCellIndexes()
-                .Select(cellIndex => (cellIndex, visibleCellsBitSet: SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex), notes: ws.GetCellNoteDigitBitSet(cellIndex)))
+                .Select(cellIndex => (cellIndex, visibleCellsBitSet: cellIndex.GetVisibleCellIndexBitMask(), notes: ws.GetCellNoteDigitBitSet(cellIndex)))
                 .SelectMany(cell => cell.notes.EnumerateAsCellDigits(), (cell, cellNoteDigit) => (cell.cellIndex, cellNoteDigit, cellNoteCount: cell.notes.GetPopCount(), excludedCellNoteCount: (ws.GetUndeterminedCellIndexBitSet(cellNoteDigit) & cell.visibleCellsBitSet).GetPopCount()))
                 .OrderBy(item => item.cellNoteCount)
                 .ThenByDescending(item => item.excludedCellNoteCount)

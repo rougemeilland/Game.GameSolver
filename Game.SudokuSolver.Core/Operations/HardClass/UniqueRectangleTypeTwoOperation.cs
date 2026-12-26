@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.HardClass
 {
@@ -77,12 +78,12 @@ namespace Game.SudokuSolver.Operations.HardClass
 #endif
                         var excludableDigit = excludableDigitBitSet.AsSingleCellDigit();
                         var excludableRegionBitMask =
-                            SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell23.cellIndex)
-                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell24.cellIndex)
+                            SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell23.cellIndex)
+                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell24.cellIndex)
                             & ~cell23.cellIndex.ToCellIndexBitSet()
                             & ~cell24.cellIndex.ToCellIndexBitSet();
                         var excludableCellBitSet = ws.GetUndeterminedCellIndexBitSet(excludableDigit) & excludableRegionBitMask;
-                        if (excludableCellBitSet != 0)
+                        if (excludableCellBitSet.IsAny())
                         {
                             // 排除対象の数字の候補が存在する。
 
@@ -92,7 +93,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     cell13.cellNoteDigitBitSet,
                                     excludableDigit,
                                     rectangleCellIndexBitSet,
-                                    SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2),
+                                    row2.GetRowHouseBitMask(),
                                     lineHouseBitMask,
                                     blockHouseBitMask,
                                     excludableRegionBitMask,
@@ -119,12 +120,12 @@ namespace Game.SudokuSolver.Operations.HardClass
 #endif
                         var excludableDigit = excludableDigitBitSet.AsSingleCellDigit();
                         var excludableRegionBitMask =
-                            SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell14.cellIndex)
-                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell24.cellIndex)
+                            SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell14.cellIndex)
+                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell24.cellIndex)
                             & ~cell14.cellIndex.ToCellIndexBitSet()
                             & ~cell24.cellIndex.ToCellIndexBitSet();
                         var excludableCellBitSet = ws.GetUndeterminedCellIndexBitSet(excludableDigit) & excludableRegionBitMask;
-                        if (excludableCellBitSet != 0)
+                        if (excludableCellBitSet.IsAny())
                         {
                             // 排除対象の数字の候補が存在する。
 
@@ -134,7 +135,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     cell13.cellNoteDigitBitSet,
                                     excludableDigit,
                                     rectangleCellIndexBitSet,
-                                    SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4),
+                                    column4.GetColumnHouseBitMask(),
                                     lineHouseBitMask,
                                     blockHouseBitMask,
                                     excludableRegionBitMask,

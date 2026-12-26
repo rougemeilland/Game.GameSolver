@@ -2,6 +2,7 @@
 using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -99,10 +100,10 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 // row2 のハウスに対してユニーク・レクタングル タイプ3の成立を試みる。
 
                                 var block23 = SudokuBoardCellGeometry.GetBlock(cell23.cellIndex);
-                                var rowHouseMask2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
+                                var rowHouseMask2 = row2.GetRowHouseBitMask();
                                 var columnHouseMask =
-                                    SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column3)
-                                    | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
+                                    column3.GetColumnHouseBitMask()
+                                    | column4.GetColumnHouseBitMask();
 
                                 // row2 上で同盟を探す。
                                 foreach (var (allianceMemberCellBitSet, allianceCellNoteDigitBitSet, excludableCellNotes)
@@ -140,7 +141,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     // cell23 と cell24 が同一ブロックに存在する。
                                     // => block23 のハウスに対してユニーク・レクタングル タイプ3の成立を試みる。
 
-                                    var blockHouseMask23 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block23);
+                                    var blockHouseMask23 = block23.GetBlockHouseBitMask();
 
                                     // block23 上で同盟を探す。
                                     foreach (var (allianceMemberCellBitSet, allianceCellNoteDigitBitSet, excludableCellNotes)
@@ -191,10 +192,10 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                             {
                                 // column4 のハウスに対してユニーク・レクタングル タイプ3の成立を試みる。
 
-                                var columnHouseMask4 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column4);
+                                var columnHouseMask4 = column4.GetColumnHouseBitMask();
                                 var rowHouseMask =
-                                    SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1)
-                                    | SudokuBoardCellGeometry.GetRowCellIndexBitSet(row2);
+                                    row1.GetRowHouseBitMask()
+                                    | row2.GetRowHouseBitMask();
 
                                 // column4 上で同盟を探す
                                 foreach (var (allianceMemberCellBitSet, allianceCellNoteDigitBitSet, excludableCellNotes)
@@ -233,7 +234,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                     // cell14 と cell24 が同一ブロックに存在する。
                                     // => block14 のハウスに対してユニーク・レクタングル タイプ3の成立を試みる。
 
-                                    var blockHouseMask14 = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block14);
+                                    var blockHouseMask14 = block14.GetBlockHouseBitMask();
 
                                     // block14 上で同盟を探す
                                     foreach (var (allianceMemberCellBitSet, allianceCellNoteDigitBitSet, excludableCellNotes)
@@ -300,7 +301,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             Memory<SudokuBoardCellIndex> allianceCellIndexBuffer)
         {
             var allianceMemBerCellCount = 0;
-            for (var scanningCellIndexBitSet = houseBitSet; scanningCellIndexBitSet != 0;)
+            for (var scanningCellIndexBitSet = houseBitSet; scanningCellIndexBitSet.IsAny();)
             {
                 var cellindex = scanningCellIndexBitSet.GetOneCellIndex();
                 if (!ws.IsDetermined(cellindex))

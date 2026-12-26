@@ -8,6 +8,48 @@ namespace Game.SudokuSolver
     internal static class SudokuBoardCellDigitBitSetExtensions
     {
         /// <summary>
+        /// 与えられたセルの数字のビット集合の要素が存在しないかどうかを調べます。
+        /// </summary>
+        /// <param name="cellDigitBitSet">
+        /// セルの数字のビット集合を示す <see cref="SudokuBoardCellDigitBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在しないならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsEmpty(this SudokuBoardCellDigitBitSet cellDigitBitSet)
+        {
+#if DEBUG
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != SudokuBoardCellDigitBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
+#endif
+
+            return cellDigitBitSet == SudokuBoardCellDigitBitSet.None;
+        }
+
+        /// <summary>
+        /// 与えられたセルの数字のビット集合の要素が存在するかどうかを調べます。
+        /// </summary>
+        /// <param name="cellDigitBitSet">
+        /// セルの数字のビット集合を示す <see cref="SudokuBoardCellDigitBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在するならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsAny(this SudokuBoardCellDigitBitSet cellDigitBitSet)
+        {
+#if DEBUG
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != SudokuBoardCellDigitBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
+#endif
+
+            return cellDigitBitSet != SudokuBoardCellDigitBitSet.None;
+        }
+
+        /// <summary>
         /// 与えられたセルの数字のビット集合の要素が一つだけであるかどうかを調べます。
         /// </summary>
         /// <param name="cellDigitBitSet">
@@ -20,13 +62,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
-            var value = (ushort)cellDigitBitSet;
 #if DEBUG
-            if (cellDigitBitSet is SudokuBoardCellDigitBitSet.None or > SudokuBoardCellDigitBitSet.AllCellDigits)
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != SudokuBoardCellDigitBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            return ushort.IsPow2(value);
+            return ushort.IsPow2((ushort)cellDigitBitSet);
         }
 
         /// <summary>
@@ -42,13 +83,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
-            var value = (ushort)cellDigitBitSet;
 #if DEBUG
-            if (cellDigitBitSet > SudokuBoardCellDigitBitSet.AllCellDigits)
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != SudokuBoardCellDigitBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            return ushort.PopCount(value);
+            return ushort.PopCount((ushort)cellDigitBitSet);
         }
 
         /// <summary>
@@ -64,13 +104,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellDigit GetOneCellDigit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
-            var value = (ushort)cellDigitBitSet;
 #if DEBUG
-            if (cellDigitBitSet is SudokuBoardCellDigitBitSet.None or > SudokuBoardCellDigitBitSet.AllCellDigits)
+            if (cellDigitBitSet.IsEmpty())
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            return SudokuBoardCellDigit.One + ushort.TrailingZeroCount(value);
+            return SudokuBoardCellDigit.One + ushort.TrailingZeroCount((ushort)cellDigitBitSet);
         }
 
         /// <summary>
@@ -92,13 +131,13 @@ namespace Game.SudokuSolver
         public static SudokuBoardCellDigit AsSingleCellDigit(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellDigitBitSet != 0 && cellDigitBitSet.IsSingleBit());
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsAny() && cellDigitBitSet.IsSingleBit());
 #endif
 
             var cellDigit = cellDigitBitSet.GetOneCellDigit();
 #if DEBUG
             cellDigitBitSet &= ~cellDigit.ToCellDigitBitSet();
-            System.Diagnostics.Debug.Assert(cellDigitBitSet == SudokuBoardCellDigitBitSet.None);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsEmpty());
 #endif
             return cellDigit;
         }
@@ -122,7 +161,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit) SplitAsPairCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellDigitBitSet != 0 && cellDigitBitSet.GetPopCount() == 2);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsAny() && cellDigitBitSet.GetPopCount() == 2);
 #endif
 
             var cellDigit1 = cellDigitBitSet.GetOneCellDigit();
@@ -130,7 +169,7 @@ namespace Game.SudokuSolver
             var cellDigit2 = cellDigitBitSet.GetOneCellDigit();
 #if DEBUG
             cellDigitBitSet &= ~cellDigit2.ToCellDigitBitSet();
-            System.Diagnostics.Debug.Assert(cellDigitBitSet == SudokuBoardCellDigitBitSet.None);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsEmpty());
 #endif
             return (cellDigit1, cellDigit2);
         }
@@ -154,7 +193,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit, SudokuBoardCellDigit thirdCellDigit) SplitAsTripleCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellDigitBitSet != 0 && cellDigitBitSet.GetPopCount() == 3);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsAny() && cellDigitBitSet.GetPopCount() == 3);
 #endif
 
             var cellDigit1 = cellDigitBitSet.GetOneCellDigit();
@@ -164,7 +203,7 @@ namespace Game.SudokuSolver
             var cellDigit3 = cellDigitBitSet.GetOneCellDigit();
 #if DEBUG
             cellDigitBitSet &= ~cellDigit3.ToCellDigitBitSet();
-            System.Diagnostics.Debug.Assert(cellDigitBitSet == SudokuBoardCellDigitBitSet.None);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsEmpty());
 #endif
             return (cellDigit1, cellDigit2, cellDigit3);
         }
@@ -188,7 +227,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellDigit firstCellDigit, SudokuBoardCellDigit secondCellDigit, SudokuBoardCellDigit thirdCellDigit, SudokuBoardCellDigit fourthCellDigit) SplitAsQuadCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellDigitBitSet != 0 && cellDigitBitSet.GetPopCount() == 4);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsAny() && cellDigitBitSet.GetPopCount() == 4);
 #endif
 
             var cellDigit1 = cellDigitBitSet.GetOneCellDigit();
@@ -200,7 +239,7 @@ namespace Game.SudokuSolver
             var cellDigit4 = cellDigitBitSet.GetOneCellDigit();
 #if DEBUG
             cellDigitBitSet &= ~cellDigit4.ToCellDigitBitSet();
-            System.Diagnostics.Debug.Assert(cellDigitBitSet == SudokuBoardCellDigitBitSet.None);
+            System.Diagnostics.Debug.Assert(cellDigitBitSet.IsEmpty());
 #endif
             return (cellDigit1, cellDigit2, cellDigit3, cellDigit4);
         }
@@ -218,11 +257,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<SudokuBoardCellDigit> EnumerateAsCellDigits(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != 0)
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            while (cellDigitBitSet != 0)
+            while (cellDigitBitSet.IsAny())
             {
                 var cellDigit = cellDigitBitSet.GetOneCellDigit();
                 yield return cellDigit;
@@ -243,11 +282,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<string> EnumerateAsCellDigitTexts(this SudokuBoardCellDigitBitSet cellDigitBitSet)
         {
 #if DEBUG
-            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != 0)
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            while (cellDigitBitSet != 0)
+            while (cellDigitBitSet.IsAny())
             {
                 var cellDigit = cellDigitBitSet.GetOneCellDigit();
                 yield return $"'{cellDigit.ToCellDigitChar()}'";
@@ -271,11 +310,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<SudokuBoardCellPositionDigit> EnumerateAsCellNotes(this SudokuBoardCellDigitBitSet cellDigitBitSet, SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
-            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits) != 0)
+            if ((cellDigitBitSet & ~SudokuBoardCellDigitBitSet.AllCellDigits).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellDigitBitSet));
 #endif
 
-            while (cellDigitBitSet != 0)
+            while (cellDigitBitSet.IsAny())
             {
                 var cellDigit = cellDigitBitSet.GetOneCellDigit();
                 yield return new SudokuBoardCellPositionDigit(cellIndex, cellDigit);
@@ -294,7 +333,7 @@ namespace Game.SudokuSolver
             var first = true;
             for (var count = 0; count < 9; ++count)
             {
-                if ((cellNoteDigitBitSet & mask) != 0)
+                if ((cellNoteDigitBitSet & mask).IsAny())
                 {
                     if (!first)
                         System.Diagnostics.Debug.Write(", ");

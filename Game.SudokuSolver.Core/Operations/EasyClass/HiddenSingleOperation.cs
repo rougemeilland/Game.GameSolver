@@ -52,7 +52,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
                         MatchPatternByHouse(
                             ws,
                             block.ToHouseName(),
-                            SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
+                            block.GetBlockHouseBitMask(),
                             cellDigit,
                             cellIndexBitSet);
                     if (operation is not null)
@@ -65,7 +65,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
                         MatchPatternByHouse(
                             ws,
                             column.ToHouseName(),
-                            SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                            column.GetColumnHouseBitMask(),
                             cellDigit,
                             cellIndexBitSet);
                     if (operation is not null)
@@ -78,7 +78,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
                         MatchPatternByHouse(
                             ws,
                             row.ToHouseName(),
-                            SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                            row.GetRowHouseBitMask(),
                             cellDigit,
                             cellIndexBitSet);
                     if (operation is not null)
@@ -107,7 +107,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
                         new SudokuBoardCellPositionDigit(determinedCellIndex, cellDigit),
                         excludedCellNotes,
                         houseBitMask.EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.PrimaryPositivelyHighlighted)
-                            .ConcatIf(excludedCellNotes.Length > 0, (SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(determinedCellIndex) & ~houseBitMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
+                            .ConcatIf(excludedCellNotes.Length > 0, (determinedCellIndex.GetVisibleCellIndexBitMask() & ~houseBitMask).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
                         GetDescriptionBuilder(houseName, cellDigit, determinedCellIndex, excludedCellNotes));
 
                 static Func<string> GetDescriptionBuilder(string houseName, SudokuBoardCellDigit cellDigit, SudokuBoardCellIndex determinedCellIndex, ReadOnlyMemory<SudokuBoardCellPositionDigit> excludedCellNotes)

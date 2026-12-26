@@ -1,4 +1,4 @@
-﻿namespace Game.SudokuSolver.Operations
+﻿namespace Game.SudokuSolver.Operations.Helper.Fish
 {
     internal enum FishLineHouseType
     {

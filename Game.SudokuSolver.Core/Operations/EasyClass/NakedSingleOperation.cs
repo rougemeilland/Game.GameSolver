@@ -62,7 +62,7 @@ namespace Game.SudokuSolver.Operations.EasyClass
                                 new SudokuBoardCellPositionDigit(cellIndex, cellDigit),
                                 excludedCellNotes,
                                 Enumerable.Empty<(SudokuBoardCellIndex cellIndex, SudokuBoardCellBackgroundEffect effect)>()
-                                    .ConcatIf(excludedCellNotes.Length > 0, SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex).EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
+                                    .ConcatIf(excludedCellNotes.Length > 0, cellIndex.GetVisibleCellIndexBitMask().EnumerateAsCellBackgroundEffects(SudokuBoardCellBackgroundEffect.NegativelyHighlighted)),
                                 GetDescriptionBuilder(cellIndex, cellDigit, excludedCellNotes.Length > 0));
                     }
                 }

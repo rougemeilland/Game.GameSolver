@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.HardClass
 {
@@ -67,8 +68,8 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(cell23.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
                         System.Diagnostics.Debug.Assert(cell24.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
-                        System.Diagnostics.Debug.Assert((cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet) != SudokuBoardCellDigitBitSet.None);
-                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell14.cellNoteDigitBitSet) == SudokuBoardCellDigitBitSet.None);
+                        System.Diagnostics.Debug.Assert((cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet).IsAny());
+                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell14.cellNoteDigitBitSet).IsEmpty());
 #endif
                         // row1 と column4 の交点のセルにのみ数字の候補が 3 個以上あり、他の交点のセルの数字の候補は 2 個である。
                         // => ユニーク・レクタングル タイプ1が成立している。
@@ -94,8 +95,8 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(cell14.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
                         System.Diagnostics.Debug.Assert(cell24.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
-                        System.Diagnostics.Debug.Assert((cell23.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet) != SudokuBoardCellDigitBitSet.None);
-                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell23.cellNoteDigitBitSet) == SudokuBoardCellDigitBitSet.None);
+                        System.Diagnostics.Debug.Assert((cell23.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet).IsAny());
+                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell23.cellNoteDigitBitSet).IsEmpty());
 #endif
                         // row2 と column3 の交点のセルにのみ数字の候補が 3 個以上あり、他の交点のセルの数字の候補は 2 個である。
                         // => ユニーク・レクタングル タイプ1が成立している。
@@ -121,8 +122,8 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(cell14.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
                         System.Diagnostics.Debug.Assert(cell23.cellNoteDigitBitSet == cell13.cellNoteDigitBitSet);
-                        System.Diagnostics.Debug.Assert((cell24.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet) != SudokuBoardCellDigitBitSet.None);
-                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell24.cellNoteDigitBitSet) == SudokuBoardCellDigitBitSet.None);
+                        System.Diagnostics.Debug.Assert((cell24.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet).IsAny());
+                        System.Diagnostics.Debug.Assert((cell13.cellNoteDigitBitSet & ~cell24.cellNoteDigitBitSet).IsEmpty());
 #endif
                         // row2 と column4 の交点のセルにのみ数字の候補が 3 個以上あり、他の交点のセルの数字の候補は 2 個である。
                         // => ユニーク・レクタングル タイプ1が成立している。

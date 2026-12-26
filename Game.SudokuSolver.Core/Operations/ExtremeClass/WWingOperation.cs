@@ -54,14 +54,14 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
             foreach (var (strongLinkHouseName, strongLinkCellIndexBitMask, cellDigitA, strongLinkCellIndex1, strongLinkCellIndex2) in EnumerateStringLinks(ws))
             {
-                for (var scanningWingCellIndexBitSet1 = ws.GetUndeterminedCellIndexBitSet(cellDigitA) & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(strongLinkCellIndex1) & ~strongLinkCellIndex1.ToCellIndexBitSet() & ~strongLinkCellIndex2.ToCellIndexBitSet(); scanningWingCellIndexBitSet1 != 0;)
+                for (var scanningWingCellIndexBitSet1 = ws.GetUndeterminedCellIndexBitSet(cellDigitA) & strongLinkCellIndex1.GetVisibleCellIndexBitMask() & ~strongLinkCellIndex1.ToCellIndexBitSet() & ~strongLinkCellIndex2.ToCellIndexBitSet(); scanningWingCellIndexBitSet1.IsAny();)
                 {
                     var wingCellIndex1 = scanningWingCellIndexBitSet1.GetOneCellIndex();
                     var wingCellNoteDigitBitSet1 = ws.GetCellNoteDigitBitSet(wingCellIndex1);
                     if (wingCellNoteDigitBitSet1.GetPopCount() == 2)
                     {
                         var cellDigitB = (wingCellNoteDigitBitSet1 & ~cellDigitA.ToCellDigitBitSet()).AsSingleCellDigit();
-                        for (var scanningWingCellIndexBitSet2 = ws.GetUndeterminedCellIndexBitSet(cellDigitA) & ws.GetUndeterminedCellIndexBitSet(cellDigitB) & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(strongLinkCellIndex2) & ~strongLinkCellIndex1.ToCellIndexBitSet() & ~strongLinkCellIndex2.ToCellIndexBitSet() & ~wingCellIndex1.ToCellIndexBitSet(); scanningWingCellIndexBitSet2 != 0;)
+                        for (var scanningWingCellIndexBitSet2 = ws.GetUndeterminedCellIndexBitSet(cellDigitA) & ws.GetUndeterminedCellIndexBitSet(cellDigitB) & strongLinkCellIndex2.GetVisibleCellIndexBitMask() & ~strongLinkCellIndex1.ToCellIndexBitSet() & ~strongLinkCellIndex2.ToCellIndexBitSet() & ~wingCellIndex1.ToCellIndexBitSet(); scanningWingCellIndexBitSet2.IsAny();)
                         {
                             var wingCellIndex2 = scanningWingCellIndexBitSet2.GetOneCellIndex();
                             if (ws.GetCellNoteDigitBitSet(wingCellIndex2) == wingCellNoteDigitBitSet1)
@@ -69,17 +69,25 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 // W-Wing が成立している。
 
                                 var excludableCellRegionBitMask =
-                                    SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(wingCellIndex1)
-                                    & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(wingCellIndex2)
+                                    wingCellIndex1.GetVisibleCellIndexBitMask()
+                                    & wingCellIndex2.GetVisibleCellIndexBitMask()
                                     & ~strongLinkCellIndex1.ToCellIndexBitSet()
                                     & ~strongLinkCellIndex2.ToCellIndexBitSet()
                                     & ~wingCellIndex1.ToCellIndexBitSet()
                                     & ~wingCellIndex2.ToCellIndexBitSet();
                                 var excludableCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(cellDigitB) & excludableCellRegionBitMask;
-                                if (excludableCellIndexBitSet != 0)
+                                if (excludableCellIndexBitSet.IsAny())
                                 {
                                     // 排除対象の数字の候補が存在する。
 
+                                    var (_, wingHouseName1, wingHouseBitMask1) = strongLinkCellIndex1.GetCommonHouse(wingCellIndex1);
+                                    var (_, wingHouseName2, wingHouseBitMask2) = strongLinkCellIndex2.GetCommonHouse(wingCellIndex2);
+#if DEBUG
+                                    System.Diagnostics.Debug.Assert(!string.IsNullOrEmpty(wingHouseName1));
+                                    System.Diagnostics.Debug.Assert(!string.IsNullOrEmpty(wingHouseName2));
+                                    System.Diagnostics.Debug.Assert(wingHouseBitMask1.IsAny());
+                                    System.Diagnostics.Debug.Assert(wingHouseBitMask2.IsAny());
+#endif
                                     yield return
                                         GetOperationObject(
                                             cellDigitA,
@@ -89,8 +97,8 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                             wingCellIndex1,
                                             wingCellIndex2,
                                             (strongLinkHouseName, strongLinkCellIndexBitMask),
-                                            GetCommonHouse(strongLinkCellIndex1, wingCellIndex1),
-                                            GetCommonHouse(strongLinkCellIndex2, wingCellIndex2),
+                                            (wingHouseName1, wingHouseBitMask1),
+                                            (wingHouseName2, wingHouseBitMask2),
                                             excludableCellRegionBitMask,
                                             excludableCellIndexBitSet);
                                 }
@@ -112,7 +120,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                     for (var row = SudokuBoardCellRow.MinValue; row <= SudokuBoardCellRow.MaxValue; ++row)
                     {
-                        var rowHouseBitMask = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row);
+                        var rowHouseBitMask = row.GetRowHouseBitMask();
                         var strongLinkCellIndexBitSet = cellIndexBitSetByDigit & rowHouseBitMask;
                         if (strongLinkCellIndexBitSet.GetPopCount() == 2)
                         {
@@ -123,7 +131,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                     for (var column = SudokuBoardCellColumn.MinValue; column <= SudokuBoardCellColumn.MaxValue; ++column)
                     {
-                        var columnHouseBitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column);
+                        var columnHouseBitMask = column.GetColumnHouseBitMask();
                         var strongLinkCellIndexBitSet = cellIndexBitSetByDigit & columnHouseBitMask;
                         if (strongLinkCellIndexBitSet.GetPopCount() == 2)
                         {
@@ -134,7 +142,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                     for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                     {
-                        var blockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);
+                        var blockHouseBitMask = block.GetBlockHouseBitMask();
                         var strongLinkCellIndexBitSet = cellIndexBitSetByDigit & blockHouseBitMask;
                         if (strongLinkCellIndexBitSet.GetPopCount() == 2)
                         {
@@ -143,20 +151,6 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                         }
                     }
                 }
-            }
-
-            static (string commonHouseName, UInt128 commonHouseBitMask) GetCommonHouse(SudokuBoardCellIndex cellIndex1, SudokuBoardCellIndex cellIndex2)
-            {
-                var (column1, row1, block1) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex1);
-                var (column2, row2, block2) = SudokuBoardCellGeometry.GetColumnRowBlock(cellIndex2);
-                if (row1 == row2)
-                    return (row1.ToHouseName(), SudokuBoardCellGeometry.GetRowCellIndexBitSet(row1));
-                else if (column1 == column2)
-                    return (column1.ToHouseName(), SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column1));
-                else if (block1 == block2)
-                    return (block1.ToHouseName(), SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block1));
-                else
-                    throw new ApplicationException();
             }
 
             static SudokuBoardOperation GetOperationObject(

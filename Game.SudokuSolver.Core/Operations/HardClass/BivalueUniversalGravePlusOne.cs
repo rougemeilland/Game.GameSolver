@@ -67,7 +67,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                 // 数字の候補の数が 3 であるセルを探す。
                 var additionalDigitCellIndex = SudokuBoardCellIndex.Undefined;
                 var additionalDigitBitSet = SudokuBoardCellDigitBitSet.None;
-                for (var scanningCellIndexBitSet = SudokuBoardCellGeometry.AllCellIndexBitSet & ~ws.DeterminedCellBitSet; scanningCellIndexBitSet != 0;)
+                for (var scanningCellIndexBitSet = SudokuBoardCellGeometry.AllCellIndexBitSet & ~ws.DeterminedCellBitSet; scanningCellIndexBitSet.IsAny();)
                 {
                     var cellIndex = scanningCellIndexBitSet.GetOneCellIndex();
                     var cellNoteDigitBitSet = ws.GetCellNoteDigitBitSet(cellIndex);
@@ -117,9 +117,9 @@ namespace Game.SudokuSolver.Operations.HardClass
 #endif
 
                 var (additionalDigitCellColumn, additionalDigitCellRow, additionalDigitCellBlock) = SudokuBoardCellGeometry.GetColumnRowBlock(additionalDigitCellIndex);
-                var additionalDigitCellRowHouseBitMask = SudokuBoardCellGeometry.GetRowCellIndexBitSet(additionalDigitCellRow);
-                var additionalDigitCellColumnHouseBitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(additionalDigitCellColumn);
-                var additionalDigitCellBlockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(additionalDigitCellBlock);
+                var additionalDigitCellRowHouseBitMask = additionalDigitCellRow.GetRowHouseBitMask();
+                var additionalDigitCellColumnHouseBitMask = additionalDigitCellColumn.GetColumnHouseBitMask();
+                var additionalDigitCellBlockHouseBitMask = additionalDigitCellBlock.GetBlockHouseBitMask();
                 var (foundAdditionalDigit, additionalDigit) =
                     FindAdditionalDigit(
                         ws,
@@ -144,8 +144,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                     // 行ハウス
                     for (var row = SudokuBoardCellRow.MinValue; row <= SudokuBoardCellRow.MaxValue; ++row)
                     {
-                        if ((row != additionalDigitCellRow || (digitBitMask & additionalDigitBitSet) == SudokuBoardCellDigitBitSet.None)
-                            && (cellIndexBitSetByDigit & SudokuBoardCellGeometry.GetRowCellIndexBitSet(row)).GetPopCount() is not 0 and not 2)
+                        if ((row != additionalDigitCellRow || (digitBitMask & additionalDigitBitSet).IsEmpty())
+                            && (cellIndexBitSetByDigit & row.GetRowHouseBitMask()).GetPopCount() is not 0 and not 2)
                         {
                             // 行ハウスのうち数字の候補に digit が存在するセルの数が 0 でも 2 でもない。
                             // ※ 追加数字があるセルの行でありかつ追加数字があるセルの数字の候補の数字であるケースは既に別の方法でチェック済みであるので除外する。
@@ -158,8 +158,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                     // 列ハウス
                     for (var column = SudokuBoardCellColumn.MinValue; column <= SudokuBoardCellColumn.MaxValue; ++column)
                     {
-                        if ((column != additionalDigitCellColumn || (digitBitMask & additionalDigitBitSet) == SudokuBoardCellDigitBitSet.None)
-                            && (cellIndexBitSetByDigit & SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column)).GetPopCount() is not 0 and not 2)
+                        if ((column != additionalDigitCellColumn || (digitBitMask & additionalDigitBitSet).IsEmpty())
+                            && (cellIndexBitSetByDigit & column.GetColumnHouseBitMask()).GetPopCount() is not 0 and not 2)
                         {
                             // 列ハウスのうち数字の候補に digit が存在するセルの数が 0 でも 2 でもない。
                             // ※ 追加数字があるセルの列でありかつ追加数字があるセルの数字の候補の数字であるケースは既に別の方法でチェック済みであるので除外する。
@@ -172,8 +172,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                     // ブロックハウス
                     for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                     {
-                        if ((block != additionalDigitCellBlock || (digitBitMask & additionalDigitBitSet) == SudokuBoardCellDigitBitSet.None)
-                            && (cellIndexBitSetByDigit & SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block)).GetPopCount() is not 0 and not 2)
+                        if ((block != additionalDigitCellBlock || (digitBitMask & additionalDigitBitSet).IsEmpty())
+                            && (cellIndexBitSetByDigit & block.GetBlockHouseBitMask()).GetPopCount() is not 0 and not 2)
                         {
                             // ブロックハウスのうち数字の候補に digit が存在するセルの数が 0 でも 2 でもない。
                             // ※ 追加数字があるセルのブロックでありかつ追加数字があるセルの数字の候補の数字であるケースは既に別の方法でチェック済みであるので除外する。

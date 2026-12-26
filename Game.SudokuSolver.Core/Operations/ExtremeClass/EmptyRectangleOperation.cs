@@ -17,7 +17,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             IEnumerable<(SudokuBoardCellPositionDigit cellNote, SudokuBoardCellNoteEffect effect)> cellNoteEffects,
             Func<string> descriptionBuilder)
             : base(
-                    isDualEmptyRectangle ? "二重エンプティ・レクタングル (Dual Empty Rectangle)" : "エンプティ・レクタングル (Empty Rectangle)",
+                  isDualEmptyRectangle ? "二重エンプティ・レクタングル (Dual Empty Rectangle)" : "エンプティ・レクタングル (Empty Rectangle)",
                   SudokuBoardDifficultyLevel.Extreme,
                   excludedCellNotes,
                   cellBackgroundEffects,
@@ -67,15 +67,15 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 var allCellIndexBitSet = ws.GetUndeterminedCellIndexBitSet(digit);
                 for (var block = SudokuBoardCellBlock.MinValue; block <= SudokuBoardCellBlock.MaxValue; ++block)
                 {
-                    var blockHouseBitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block);
+                    var blockHouseBitMask = block.GetBlockHouseBitMask();
                     for (var blockRowOffset = SudokuBoardCellBlockRow.MinValue; blockRowOffset <= SudokuBoardCellBlockRow.MaxValue; ++blockRowOffset)
                     {
                         var row = SudokuBoardCellGeometry.GetRow(block, blockRowOffset);
-                        var rowHouseBitMask = SudokuBoardCellGeometry.GetRowCellIndexBitSet(row);
+                        var rowHouseBitMask = row.GetRowHouseBitMask();
                         for (var blockColumnOffset = SudokuBoardCellBlockColumn.MinValue; blockColumnOffset <= SudokuBoardCellBlockColumn.MaxValue; ++blockColumnOffset)
                         {
                             var column = SudokuBoardCellGeometry.GetColumn(block, blockColumnOffset);
-                            var columnHouseBitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column);
+                            var columnHouseBitMask = column.GetColumnHouseBitMask();
                             if (IsFormedEmptyRectangleBlock(allCellIndexBitSet, blockHouseBitMask, rowHouseBitMask, columnHouseBitMask))
                             {
                                 // block 内の数字の候補 digit を含むセルの配置がエンプティ・レクタングルの条件を満たしている。
@@ -100,16 +100,16 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                 var rowOutsideBlockBitSet = allCellIndexBitSet & rowHouseBitMask & ~blockHouseBitMask;
                                 var columnOutsideBlockBitSet = allCellIndexBitSet & columnHouseBitMask & ~blockHouseBitMask;
 
-                                if (rowOutsideBlockBitSet != 0 && columnOutsideBlockBitSet != 0)
+                                if (rowOutsideBlockBitSet.IsAny() && columnOutsideBlockBitSet.IsAny())
                                 {
                                     // rowOutsideBlock とcolumnOutsideBlock のどちらにも digit を数字の候補に含むセルが一つ以上存在する。
 
                                     // rowOutsideBlock で 数字の候補 D を含むセルを走査して anotherColumn を探す
-                                    for (var scannedRowOutsideBlockBitSet = rowOutsideBlockBitSet; scannedRowOutsideBlockBitSet != 0;)
+                                    for (var scannedRowOutsideBlockBitSet = rowOutsideBlockBitSet; scannedRowOutsideBlockBitSet.IsAny();)
                                     {
                                         var intersectedCellIndex1 = scannedRowOutsideBlockBitSet.GetOneCellIndex();
-                                        var anotherColumn = SudokuBoardCellGeometry.GetColumn(intersectedCellIndex1);
-                                        var anotherColumnHouseBitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(anotherColumn);
+                                        var anotherColumn = intersectedCellIndex1.GetColumn();
+                                        var anotherColumnHouseBitMask = anotherColumn.GetColumnHouseBitMask();
                                         var anotherColumnHouseBitSet = allCellIndexBitSet & anotherColumnHouseBitMask;
 #if DEBUG
                                         System.Diagnostics.Debug.Assert(anotherColumnHouseBitSet.GetPopCount() >= 1);
@@ -120,11 +120,11 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                                         {
 
                                             // columnOutsideBlock で 数字の候補 D を含むセルを走査して anotherRow を探す
-                                            for (var scannedColumnOutsideBlockBitSet = columnOutsideBlockBitSet; scannedColumnOutsideBlockBitSet != 0;)
+                                            for (var scannedColumnOutsideBlockBitSet = columnOutsideBlockBitSet; scannedColumnOutsideBlockBitSet.IsAny();)
                                             {
                                                 var intersectedCellIndex2 = scannedColumnOutsideBlockBitSet.GetOneCellIndex();
-                                                var anotherRow = SudokuBoardCellGeometry.GetRow(intersectedCellIndex2);
-                                                var anotherRowHouseBitMask = SudokuBoardCellGeometry.GetRowCellIndexBitSet(anotherRow);
+                                                var anotherRow = intersectedCellIndex2.GetRow();
+                                                var anotherRowHouseBitMask = anotherRow.GetRowHouseBitMask();
                                                 var anotherRowHouseBitSet = allCellIndexBitSet & anotherRowHouseBitMask;
 #if DEBUG
                                                 System.Diagnostics.Debug.Assert(anotherRowHouseBitSet.GetPopCount() >= 1);
@@ -140,7 +140,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 #endif
                                                     var intersectedCellIndex3 = intersectedCellBitMask3.AsSingleCellIndex();
 
-                                                    if ((allCellIndexBitSet & intersectedCellBitMask3) != 0)
+                                                    if ((allCellIndexBitSet & intersectedCellBitMask3).IsAny())
                                                     {
                                                         // anotherColumn と anotherRow の交差点にあるセル intersectedCellIndex3 の数字の候補に digit が含まれている。
                                                         // => intersectedCell1, intersectedCell2, intersectedCell3 の全てのセルの数字の候補に digit が含まれている。
@@ -244,9 +244,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
             {
                 var blockCellIndexBitSet = allCellIndexBitSet & blockHouseBitMask;
                 return
-                    (blockCellIndexBitSet & ~(rowHouseBitMask | columnHouseBitMask)) == 0
-                    && (blockCellIndexBitSet & rowHouseBitMask & ~columnHouseBitMask) != 0
-                    && (blockCellIndexBitSet & columnHouseBitMask & ~rowHouseBitMask) != 0;
+                    (blockCellIndexBitSet & ~(rowHouseBitMask | columnHouseBitMask)).IsEmpty()
+                    && (blockCellIndexBitSet & rowHouseBitMask & ~columnHouseBitMask).IsAny()
+                    && (blockCellIndexBitSet & columnHouseBitMask & ~rowHouseBitMask).IsAny();
             }
 
             static SudokuBoardOperation MatchPatternByHouseForEmptyRectangle(

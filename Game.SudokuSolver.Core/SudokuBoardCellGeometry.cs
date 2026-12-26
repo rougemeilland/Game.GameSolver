@@ -15,7 +15,7 @@ namespace Game.SudokuSolver
         public static readonly UInt128 AllCellIndexBitSet = new(0x000000000001ffff, 0xffffffffffffffff);
 
         /// <summary>
-        /// 指定された行の行ハウスのビットマスクを取得します。
+        /// 指定された行のハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="row">
         /// 列を示す <see cref="SudokuBoardCellRow"/> 値です。
@@ -25,7 +25,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetRowCellIndexBitSet(SudokuBoardCellRow row)
+        public static UInt128 GetRowCellIndexBitMask(SudokuBoardCellRow row)
         {
 #if DEBUG
             if (row is < SudokuBoardCellRow.MinValue or > SudokuBoardCellRow.MaxValue)
@@ -46,7 +46,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetRowCellIndexBitSet(SudokuBoardCellIndex cellIndex)
+        public static UInt128 GetRowCellIndexBitMask(SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
             if (cellIndex < SudokuBoardCellIndex.MinValue | cellIndex > SudokuBoardCellIndex.MaxValue)
@@ -57,7 +57,7 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定された行の列ハウスのビットマスクを取得します。
+        /// 指定された行のハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="column">
         /// 行を示す <see cref="SudokuBoardCellColumn"/> 値です。
@@ -67,7 +67,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetColumnCellIndexBitSet(SudokuBoardCellColumn column)
+        public static UInt128 GetColumnCellIndexBitMask(SudokuBoardCellColumn column)
         {
 #if DEBUG
             if (column is < SudokuBoardCellColumn.MinValue or > SudokuBoardCellColumn.MaxValue)
@@ -88,7 +88,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetColumnCellIndexBitSet(SudokuBoardCellIndex cellIndex)
+        public static UInt128 GetColumnCellIndexBitMask(SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
             if (cellIndex is < SudokuBoardCellIndex.MinValue or > SudokuBoardCellIndex.MaxValue)
@@ -99,7 +99,7 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定されたブロックハウスのビットマスクを取得します。
+        /// 指定されたブロックのハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="block">
         /// ブロックを示す <see cref="SudokuBoardCellBlock"/> 値です。
@@ -109,7 +109,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellBlock block)
+        public static UInt128 GetBlockCellIndexBitMask(SudokuBoardCellBlock block)
         {
 #if DEBUG
             if (block is < SudokuBoardCellBlock.MinValue or > SudokuBoardCellBlock.MaxValue)
@@ -141,7 +141,7 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定されたセルが属するブロックハウスのビットマスクを取得します。
+        /// 指定された行と列にあるセルのブロックハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="column">
         /// セルの列を示す <see cref="SudokuBoardCellColumn"/> 値です。
@@ -154,7 +154,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellColumn column, SudokuBoardCellRow row)
+        public static UInt128 GetBlockCellIndexBitMask(SudokuBoardCellColumn column, SudokuBoardCellRow row)
         {
 #if DEBUG
             if (column is < SudokuBoardCellColumn.MinValue or > SudokuBoardCellColumn.MaxValue)
@@ -171,7 +171,7 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定されたセルが属するブロックハウスのビットマスクを取得します。
+        /// 指定されたセルのブロックハウスのビットマスクを取得します。
         /// </summary>
         /// <param name="cellIndex">
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
@@ -181,7 +181,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetBlockCellIndexBitSet(SudokuBoardCellIndex cellIndex)
+        public static UInt128 GetBlockCellIndexBitMask(SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
             if (cellIndex is < SudokuBoardCellIndex.MinValue or > SudokuBoardCellIndex.MaxValue)
@@ -192,17 +192,17 @@ namespace Game.SudokuSolver
         }
 
         /// <summary>
-        /// 指定されたセルが属する全てのハウスのビットマスクを取得します。
+        /// 指定されたセルの行ハウス、列ハウス、ブロックハウスのビットマスクの和集合を取得します。
         /// </summary>
         /// <param name="cellIndex">
         /// セルの位置を示す <see cref="SudokuBoardCellIndex"/> 値です。
         /// </param>
         /// <returns>
-        /// 指定されたセルが属する全てのハウスのビットマスクを示す <see cref="UInt128"/> 値です。
+        /// 指定されたセルの行ハウス、列ハウス、ブロックハウスのビットマスクの和集合を示す <see cref="UInt128"/> 値です。
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 GetVisibleCellIndexBitSet(SudokuBoardCellIndex cellIndex)
+        public static UInt128 GetVisibleCellIndexBitMask(SudokuBoardCellIndex cellIndex)
         {
 #if DEBUG
             if (cellIndex is < SudokuBoardCellIndex.MinValue or > SudokuBoardCellIndex.MaxValue)

@@ -4,7 +4,7 @@ using System;
 using System.Linq;
 #endif
 
-namespace Game.SudokuSolver.Operations
+namespace Game.SudokuSolver.Operations.Helper.Fish
 {
     /// <summary>
     /// 退化可能なフィッシュの抽象クラスです。
@@ -234,9 +234,9 @@ namespace Game.SudokuSolver.Operations
         {
             if (!ExistSingleBitColumn(keyCellIndexBitSet, columnBitSet, out var singleBitColumn, out var singleBitColumnCellIndex))
                 return null;
-            var singleBitRow = SudokuBoardCellGeometry.GetRow(singleBitColumnCellIndex);
+            var singleBitRow = singleBitColumnCellIndex.GetRow();
             var message = columnDeterminedCellMessageFormatter(
-                determinedCellIndexBitSet == 0,
+                determinedCellIndexBitSet.IsEmpty(),
                 columnBitSet,
                 rowBitSet,
                 singleBitColumn,
@@ -244,8 +244,8 @@ namespace Game.SudokuSolver.Operations
                 singleBitColumnCellIndex);
             columnBitSet &= ~singleBitColumn.ToCellColumnBitSet();
             rowBitSet &= ~singleBitRow.ToCellRowBitSet();
-            keyCellIndexBitSet &= ~SudokuBoardCellGeometry.GetColumnCellIndexBitSet(singleBitColumn);
-            keyCellIndexBitSet &= ~SudokuBoardCellGeometry.GetRowCellIndexBitSet(singleBitRow);
+            keyCellIndexBitSet &= ~singleBitColumn.GetColumnHouseBitMask();
+            keyCellIndexBitSet &= ~singleBitRow.GetRowHouseBitMask();
             determinedCellIndexBitSet |= singleBitColumnCellIndex.ToCellIndexBitSet();
             return (keyCellIndexBitSet, columnBitSet, rowBitSet, determinedCellIndexBitSet, message);
         }
@@ -285,10 +285,10 @@ namespace Game.SudokuSolver.Operations
         {
             if (!ExistSingleBitRow(keyCellIndexBitSet, rowBitSet, out var singleBitRow, out var singleBitRowCellIndex))
                 return null;
-            var singleBitColumn = SudokuBoardCellGeometry.GetColumn(singleBitRowCellIndex);
+            var singleBitColumn = singleBitRowCellIndex.GetColumn();
             var messasge =
                 rowDeterminedCellMessageFormatter(
-                    determinedCellIndexBitSet == 0,
+                    determinedCellIndexBitSet.IsEmpty(),
                     rowBitSet,
                     columnBitSet,
                     singleBitRow,
@@ -296,8 +296,8 @@ namespace Game.SudokuSolver.Operations
                     singleBitRowCellIndex);
             columnBitSet &= ~singleBitColumn.ToCellColumnBitSet();
             rowBitSet &= ~singleBitRow.ToCellRowBitSet();
-            keyCellIndexBitSet &= ~SudokuBoardCellGeometry.GetColumnCellIndexBitSet(singleBitColumn);
-            keyCellIndexBitSet &= ~SudokuBoardCellGeometry.GetRowCellIndexBitSet(singleBitRow);
+            keyCellIndexBitSet &= ~singleBitColumn.GetColumnHouseBitMask();
+            keyCellIndexBitSet &= ~singleBitRow.GetRowHouseBitMask();
             determinedCellIndexBitSet |= singleBitRowCellIndex.ToCellIndexBitSet();
             return (keyCellIndexBitSet, rowBitSet, columnBitSet, determinedCellIndexBitSet, messasge);
         }
@@ -305,14 +305,14 @@ namespace Game.SudokuSolver.Operations
         private static bool ExistSingleBitColumn(UInt128 keyCellIndexBitSet, SudokuBoardCellColumnBitSet columnBitSet, out SudokuBoardCellColumn singleBitColumn, out SudokuBoardCellIndex singleBitColumnCellIndex)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(columnBitSet != SudokuBoardCellColumnBitSet.None);
+            System.Diagnostics.Debug.Assert(columnBitSet.IsAny());
 #endif
             do
             {
                 singleBitColumn = columnBitSet.GetOneCellColumn();
-                var cellBitSet = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(singleBitColumn) & keyCellIndexBitSet;
+                var cellBitSet = singleBitColumn.GetColumnHouseBitMask() & keyCellIndexBitSet;
 #if DEBUG
-                System.Diagnostics.Debug.Assert(cellBitSet != 0);
+                System.Diagnostics.Debug.Assert(cellBitSet.IsAny());
 #endif
                 if (cellBitSet.IsSingleBit())
                 {
@@ -322,7 +322,7 @@ namespace Game.SudokuSolver.Operations
 
                 columnBitSet &= ~singleBitColumn.ToCellColumnBitSet();
             }
-            while (columnBitSet != SudokuBoardCellColumnBitSet.None);
+            while (columnBitSet.IsAny());
             singleBitColumnCellIndex = SudokuBoardCellIndex.Undefined;
             return false;
         }
@@ -330,14 +330,14 @@ namespace Game.SudokuSolver.Operations
         private static bool ExistSingleBitRow(UInt128 keyCellIndexBitSet, SudokuBoardCellRowBitSet rowBitSet, out SudokuBoardCellRow singleBitRow, out SudokuBoardCellIndex singleBitRowCellIndex)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(rowBitSet != SudokuBoardCellRowBitSet.None);
+            System.Diagnostics.Debug.Assert(rowBitSet.IsAny());
 #endif
             do
             {
                 singleBitRow = rowBitSet.GetOneCellRow();
-                var cellBitSet = SudokuBoardCellGeometry.GetRowCellIndexBitSet(singleBitRow) & keyCellIndexBitSet;
+                var cellBitSet = singleBitRow.GetRowHouseBitMask() & keyCellIndexBitSet;
 #if DEBUG
-                System.Diagnostics.Debug.Assert(cellBitSet != 0);
+                System.Diagnostics.Debug.Assert(cellBitSet.IsAny());
 #endif
                 if (cellBitSet.IsSingleBit())
                 {
@@ -347,7 +347,7 @@ namespace Game.SudokuSolver.Operations
 
                 rowBitSet &= ~singleBitRow.ToCellRowBitSet();
             }
-            while (rowBitSet != SudokuBoardCellRowBitSet.None);
+            while (rowBitSet.IsAny());
             singleBitRowCellIndex = SudokuBoardCellIndex.Undefined;
             return false;
         }

@@ -124,6 +124,31 @@
         AvoidableRectangleTypeTwo,
 
         /// <summary>
+        /// Coloring
+        /// </summary>
+        Coloring,
+
+        /// <summary>
+        /// Color Trap - Simple Coloring
+        /// </summary>
+        ColorTrap = Coloring,
+
+        /// <summary>
+        /// Color Wrap - Simple Coloring
+        /// </summary>
+        ColorWrap = Coloring,
+
+        /// <summary>
+        /// Color Wing - Multiple Coloring
+        /// </summary>
+        ColorWing = Coloring,
+
+        /// <summary>
+        /// Color Contradiction - Multiple Coloring
+        /// </summary>
+        ColorContradiction = Coloring,
+
+        /// <summary>
         /// Dual Empty Rectangle
         /// </summary>
         DualEmptyRectangle,

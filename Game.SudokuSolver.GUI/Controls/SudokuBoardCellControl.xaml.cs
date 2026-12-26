@@ -69,6 +69,26 @@ namespace Game.SudokuSolver.GUI.Controls
                     c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Collapsed;
                     c.PanelOfBlinkingBetweenType2AndType3.Visibility = Visibility.Collapsed;
                     break;
+                case SudokuBoardCellBackgroundEffect.PositivelyHighlightedType5:
+                    c.CellContainer.Background = Brushes.Brown;
+                    c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Collapsed;
+                    c.PanelOfBlinkingBetweenType2AndType3.Visibility = Visibility.Collapsed;
+                    break;
+                case SudokuBoardCellBackgroundEffect.PositivelyHighlightedType6:
+                    c.CellContainer.Background = Brushes.Orange;
+                    c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Collapsed;
+                    c.PanelOfBlinkingBetweenType2AndType3.Visibility = Visibility.Collapsed;
+                    break;
+                case SudokuBoardCellBackgroundEffect.PositivelyHighlightedType7:
+                    c.CellContainer.Background = Brushes.MediumPurple;
+                    c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Collapsed;
+                    c.PanelOfBlinkingBetweenType2AndType3.Visibility = Visibility.Collapsed;
+                    break;
+                case SudokuBoardCellBackgroundEffect.PositivelyHighlightedType8:
+                    c.CellContainer.Background = Brushes.Yellow;
+                    c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Collapsed;
+                    c.PanelOfBlinkingBetweenType2AndType3.Visibility = Visibility.Collapsed;
+                    break;
                 case SudokuBoardCellBackgroundEffect.PositivelyHighlightedBlinkingType1AndType2:
                     c.CellContainer.Background = Brushes.Transparent;
                     c.PanelOfBlinkingBetweenType1AndType2.Visibility = Visibility.Visible;

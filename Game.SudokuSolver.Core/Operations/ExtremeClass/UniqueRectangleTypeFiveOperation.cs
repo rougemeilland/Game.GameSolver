@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -77,12 +78,12 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                         var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                         var excludableCellRegionBitMask =
-                            SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell14.cellIndex)
-                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell23.cellIndex)
+                            SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell14.cellIndex)
+                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell23.cellIndex)
                             & ~rectangleCellIndexBitSet;
                         var excludableDigit = (cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet).AsSingleCellDigit();
                         var excludableCellBitSet = ws.GetUndeterminedCellIndexBitSet(excludableDigit) & excludableCellRegionBitMask;
-                        if (excludableCellBitSet != 0)
+                        if (excludableCellBitSet.IsAny())
                         {
                             // 排除対象の数字の候補を持つセルが存在する。
 
@@ -110,13 +111,13 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                         var (rectangleCellIndexBitSet, lineHouseBitMask, blockHouseBitMask) = DeadlyPatternHelper.GetRectangleBitPatterns(row1, row2, column3, column4);
                         var excludableCellRegionBitMask =
-                            SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell14.cellIndex)
-                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell23.cellIndex)
-                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cell24.cellIndex)
+                            SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell14.cellIndex)
+                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell23.cellIndex)
+                            & SudokuBoardCellGeometry.GetVisibleCellIndexBitMask(cell24.cellIndex)
                             & ~rectangleCellIndexBitSet;
                         var excludableDigit = (cell14.cellNoteDigitBitSet & ~cell13.cellNoteDigitBitSet).AsSingleCellDigit();
                         var excludableCellBitSet = ws.GetUndeterminedCellIndexBitSet(excludableDigit) & excludableCellRegionBitMask;
-                        if (excludableCellBitSet != 0)
+                        if (excludableCellBitSet.IsAny())
                         {
                             // 排除対象の数字の候補を持つセルが存在する。
 

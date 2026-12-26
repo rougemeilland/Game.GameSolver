@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Game.SudokuSolver.Operations
+namespace Game.SudokuSolver.Operations.Helper.Fish
 {
     /// <summary>
-    /// ベースラインが行である退化可能なフィッシュのクラスです。
+    /// ベースラインが列である退化可能なフィッシュのクラスです。
     /// </summary>
-    internal sealed class SashimiFishDegeneratableByRow
+    internal sealed class SashimiFishDegeneratableByColumn
         : SashimiFishDegeneratable
     {
         private readonly List<string> _messages;
         private UInt128 _keyCellIndexBitSet;
-        private SudokuBoardCellRowBitSet _baseLineBitSet;
-        private SudokuBoardCellColumnBitSet _coverLineBitSet;
+        private SudokuBoardCellColumnBitSet _baseLineBitSet;
+        private SudokuBoardCellRowBitSet _coverLineBitSet;
         private UInt128 _determinedCellIndexBitSet;
 
         /// <summary>
@@ -22,17 +22,17 @@ namespace Game.SudokuSolver.Operations
         /// <param name="keyCellIndexBitSet">
         /// フィッシュの対象の数字が存在するすべての交差点のセルの位置の集合を示す <see cref="UInt128"/> 値です。
         /// </param>
-        public SashimiFishDegeneratableByRow(UInt128 keyCellIndexBitSet)
+        public SashimiFishDegeneratableByColumn(UInt128 keyCellIndexBitSet)
         {
             _messages = [];
             _keyCellIndexBitSet = keyCellIndexBitSet;
-            _baseLineBitSet = keyCellIndexBitSet.GetUnionByRow();
-            _coverLineBitSet = keyCellIndexBitSet.GetUnionByColumn();
+            _baseLineBitSet = keyCellIndexBitSet.GetUnionByColumn();
+            _coverLineBitSet = keyCellIndexBitSet.GetUnionByRow();
             _determinedCellIndexBitSet = UInt128.Zero;
 #if DEBUG
-            System.Diagnostics.Debug.Assert(_keyCellIndexBitSet != 0);
-            System.Diagnostics.Debug.Assert(_baseLineBitSet != 0);
-            System.Diagnostics.Debug.Assert(_coverLineBitSet != 0);
+            System.Diagnostics.Debug.Assert(_keyCellIndexBitSet.IsAny());
+            System.Diagnostics.Debug.Assert(_baseLineBitSet.IsAny());
+            System.Diagnostics.Debug.Assert(_coverLineBitSet.IsAny());
             System.Diagnostics.Debug.Assert(_baseLineBitSet.GetPopCount() == _coverLineBitSet.GetPopCount());
 #endif
         }
@@ -42,34 +42,34 @@ namespace Game.SudokuSolver.Operations
             CellDeterminedMessageFormatter baseLineCellDeterminedMessageFormatter,
             CellDeterminedMessageFormatter coverLineLineCellDeterminedMessageFormatter)
         {
-            if (_keyCellIndexBitSet == 0)
+            if (_keyCellIndexBitSet.IsEmpty())
                 return false;
 
             {
                 var result =
-                    DegenerateOneStepByRow(
+                    DegenerateOneStepByColumn(
                         _keyCellIndexBitSet,
                         _baseLineBitSet,
                         _coverLineBitSet,
                         _determinedCellIndexBitSet,
-                        (isFirstDegeneration, rowBitSet, columnBitSet, row, effectedColumn, cellIndex)
+                        (isFirstDegeneration, columnBitSet, rowBitSet, row, effectedColumn, cellIndex)
                             => baseLineCellDeterminedMessageFormatter(
                                 isFirstDegeneration,
-                                rowBitSet.EnumerateAsCellRowTexts().ToArray(),
                                 columnBitSet.EnumerateAsCellColumnTexts().ToArray(),
+                                rowBitSet.EnumerateAsCellRowTexts().ToArray(),
                                 row.ToHouseName(),
                                 effectedColumn.ToHouseName(),
                                 cellIndex.ToFriendlyString()));
                 if (result is not null)
                 {
 #if DEBUG
-                    System.Diagnostics.Debug.Assert(result.Value.undeterminedRowBitSet != _baseLineBitSet && (result.Value.undeterminedRowBitSet & ~_baseLineBitSet) == SudokuBoardCellRowBitSet.None);
-                    System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet != _coverLineBitSet && (result.Value.undeterminedColumnBitSet & ~_coverLineBitSet) == SudokuBoardCellColumnBitSet.None);
+                    System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet != _baseLineBitSet && (result.Value.undeterminedColumnBitSet & ~_baseLineBitSet).IsEmpty());
+                    System.Diagnostics.Debug.Assert(result.Value.undeterminedRowBitSet != _coverLineBitSet && (result.Value.undeterminedRowBitSet & ~_coverLineBitSet).IsEmpty());
                     System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet.GetPopCount() == result.Value.undeterminedRowBitSet.GetPopCount());
 #endif
                     _keyCellIndexBitSet = result.Value.keyCellIndexBitSet;
-                    _baseLineBitSet = result.Value.undeterminedRowBitSet;
-                    _coverLineBitSet = result.Value.undeterminedColumnBitSet;
+                    _baseLineBitSet = result.Value.undeterminedColumnBitSet;
+                    _coverLineBitSet = result.Value.undeterminedRowBitSet;
                     _determinedCellIndexBitSet = result.Value.determinedCellIndexBitSet;
                     _messages.Add(result.Value.message);
                     return true;
@@ -78,29 +78,29 @@ namespace Game.SudokuSolver.Operations
 
             {
                 var result =
-                    DegenerateOneStepByColumn(
+                    DegenerateOneStepByRow(
                         _keyCellIndexBitSet,
                         _coverLineBitSet,
                         _baseLineBitSet,
                         _determinedCellIndexBitSet,
-                        (isFirstDegeneration, columnBitSet, rowBitSet, column, effectedRow, cellIndex)
+                        (isFirstDegeneration, rowBitSet, columnBitSet, column, effectedRow, cellIndex)
                             => coverLineLineCellDeterminedMessageFormatter(
                                 isFirstDegeneration,
-                                rowBitSet.EnumerateAsCellRowTexts().ToArray(),
                                 columnBitSet.EnumerateAsCellColumnTexts().ToArray(),
+                                rowBitSet.EnumerateAsCellRowTexts().ToArray(),
                                 column.ToHouseName(),
                                 effectedRow.ToHouseName(),
                                 cellIndex.ToFriendlyString()));
                 if (result is not null)
                 {
 #if DEBUG
-                    System.Diagnostics.Debug.Assert(result.Value.undeterminedRowBitSet != _baseLineBitSet && (result.Value.undeterminedRowBitSet & ~_baseLineBitSet) == SudokuBoardCellRowBitSet.None);
-                    System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet != _coverLineBitSet && (result.Value.undeterminedColumnBitSet & ~_coverLineBitSet) == SudokuBoardCellColumnBitSet.None);
+                    System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet != _baseLineBitSet && (result.Value.undeterminedColumnBitSet & ~_baseLineBitSet).IsEmpty());
+                    System.Diagnostics.Debug.Assert(result.Value.undeterminedRowBitSet != _coverLineBitSet && (result.Value.undeterminedRowBitSet & ~_coverLineBitSet).IsEmpty());
                     System.Diagnostics.Debug.Assert(result.Value.undeterminedColumnBitSet.GetPopCount() == result.Value.undeterminedRowBitSet.GetPopCount());
 #endif
                     _keyCellIndexBitSet = result.Value.keyCellIndexBitSet;
-                    _coverLineBitSet = result.Value.undeterminedColumnBitSet;
-                    _baseLineBitSet = result.Value.undeterminedRowBitSet;
+                    _coverLineBitSet = result.Value.undeterminedRowBitSet;
+                    _baseLineBitSet = result.Value.undeterminedColumnBitSet;
                     _determinedCellIndexBitSet = result.Value.determinedCellIndexBitSet;
                     _messages.Add(result.Value.message);
                     return true;
@@ -112,6 +112,6 @@ namespace Game.SudokuSolver.Operations
 
         /// <inheritdoc/>
         protected override (ReadOnlyMemory<string> degenerationMessages, ReadOnlyMemory<string> undegeneratedBaseLineHouseNames, ReadOnlyMemory<string> undegeneratedCoverLineHouseNames, UInt128 determinedCellIndexBitSet) Finalize()
-            => (_messages.ToArray(), _baseLineBitSet.EnumerateAsCellRowTexts().ToArray(), _coverLineBitSet.EnumerateAsCellColumnTexts().ToArray(), _determinedCellIndexBitSet);
+            => (_messages.ToArray(), _baseLineBitSet.EnumerateAsCellColumnTexts().ToArray(), _coverLineBitSet.EnumerateAsCellRowTexts().ToArray(), _determinedCellIndexBitSet);
     }
 }

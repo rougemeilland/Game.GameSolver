@@ -52,7 +52,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetBlockCellIndexBitSet(block),
+                            block.GetBlockHouseBitMask(),
                             block.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(block),
                             keyCellIIndexesBuffer);
@@ -66,7 +66,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetRowCellIndexBitSet(row),
+                            row.GetRowHouseBitMask(),
                             row.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(row),
                             keyCellIIndexesBuffer);
@@ -80,7 +80,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                     var operations =
                         MatchPatternByHouse(
                             ws,
-                            SudokuBoardCellGeometry.GetColumnCellIndexBitSet(column),
+                            column.GetColumnHouseBitMask(),
                             column.ToHouseName(),
                             SudokuBoardCellGeometry.GetCellIndexes(column),
                             keyCellIIndexesBuffer);
@@ -145,7 +145,7 @@ namespace Game.SudokuSolver.Operations.MediumClass
                                 var excludedCellIndexBitSetC = houseMask & ws.GetUndeterminedCellIndexBitSet(keyCellDigitC) & ~keyCellIndexBitSet;
 
                                 var excludedCellIndexBitSet = excludedCellIndexBitSetA | excludedCellIndexBitSetB | excludedCellIndexBitSetC;
-                                if (excludedCellIndexBitSet != 0)
+                                if (excludedCellIndexBitSet.IsAny())
                                 {
                                     // この時点で、三国同盟によって排除出来るセルの数字の候補が存在する
 

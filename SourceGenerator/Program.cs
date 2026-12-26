@@ -1042,10 +1042,10 @@ namespace SourceGenerator
                     sourceWriter.WriteLine($"            {indent}//   b) ブロックウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数");
                     sourceWriter.WriteLine($"            {indent}//   b) ラインウィングの各キーセルの数字の候補の和集合から交差部の各キーセルの数字の候補の和集合を除いた集合の要素の数");
                     sourceWriter.WriteLine($"            {indent}// 参考文献: https://www20.big.or.jp/~morm-e/puzzle/techniques/number_place/sdc_generalization/#same_extra_candidates");
-                    sourceWriter.WriteLine($"            {indent}if (intersectionKeyCellBitSet != 0");
-                    sourceWriter.WriteLine($"            {indent}    && blockWingKeyCellBitSet != 0");
-                    sourceWriter.WriteLine($"            {indent}    && lineWingKeyCellBitSet != 0");
-                    sourceWriter.WriteLine($"            {indent}    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet) == SudokuBoardCellDigitBitSet.None");
+                    sourceWriter.WriteLine($"            {indent}if (intersectionKeyCellBitSet.IsAny()");
+                    sourceWriter.WriteLine($"            {indent}    && blockWingKeyCellBitSet.IsAny()");
+                    sourceWriter.WriteLine($"            {indent}    && lineWingKeyCellBitSet.IsAny()");
+                    sourceWriter.WriteLine($"            {indent}    && (intersectionKeyDigitBitSet & blockWingKeyDigitBitSet & lineWingKeyDigitBitSet).IsEmpty()");
                     sourceWriter.WriteLine($"            {indent}    && intersectionKeyDigitBitSet.GetPopCount() + (blockWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() + (lineWingKeyDigitBitSet & ~intersectionKeyDigitBitSet).GetPopCount() == {numberOfAlliance})");
                     sourceWriter.WriteLine($"            {indent}{{");
                     sourceWriter.WriteLine($"            {indent}    // この時点でスー・デ・コック法の条件が成立している。");

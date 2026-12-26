@@ -48,7 +48,7 @@ namespace Game.SudokuSolver.Operations.NonstandardClass
             var targetItems =
                 (~ws.DeterminedCellBitSet & SudokuBoardCellGeometry.AllCellIndexBitSet)
                 .EnumerateAsCellIndexes()
-                .Select(cellIndex => (cellIndex, visibleCellsBitSet: SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex)))
+                .Select(cellIndex => (cellIndex, visibleCellsBitSet: cellIndex.GetVisibleCellIndexBitMask()))
                 .SelectMany(cell => ws.GetCellNoteDigitBitSet(cell.cellIndex).EnumerateAsCellDigits(), (cell, cellNoteDigit) => (cell.cellIndex, cellNoteDigit, excludedCellNoteCount: (ws.GetUndeterminedCellIndexBitSet(cellNoteDigit) & cell.visibleCellsBitSet).GetPopCount()))
                 .OrderByDescending(item => item.excludedCellNoteCount)
                 .ThenBy(item => item.cellIndex)
@@ -68,7 +68,7 @@ namespace Game.SudokuSolver.Operations.NonstandardClass
                         new SudokuBoardCellPositionDigit(cellIndex, cellNoteDigit),
                         excludedCellNotes,
                         Enumerable.Empty<(SudokuBoardCellIndex cellIndex, SudokuBoardCellBackgroundEffect effect)>()
-                            .ConcatIf(excludedCellNotes.Length > 0, SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(cellIndex).EnumerateAsCellIndexes().Select(cellIndex => (cellIndex, SudokuBoardCellBackgroundEffect.NegativelyHighlighted))),
+                            .ConcatIf(excludedCellNotes.Length > 0, cellIndex.GetVisibleCellIndexBitMask().EnumerateAsCellIndexes().Select(cellIndex => (cellIndex, SudokuBoardCellBackgroundEffect.NegativelyHighlighted))),
                         GetDescriptionBuilder(ws, cellIndex, cellNoteDigit));
 
             }

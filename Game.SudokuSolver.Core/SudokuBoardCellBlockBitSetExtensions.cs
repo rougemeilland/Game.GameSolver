@@ -7,15 +7,57 @@ namespace Game.SudokuSolver
 {
     internal static class SudokuBoardCellBlockBitSetExtensions
     {
-        private static readonly UInt128 _block0BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 0);
-        private static readonly UInt128 _block1BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 1);
-        private static readonly UInt128 _block2BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 2);
-        private static readonly UInt128 _block3BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 3);
-        private static readonly UInt128 _block4BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 4);
-        private static readonly UInt128 _block5BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 5);
-        private static readonly UInt128 _block6BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 6);
-        private static readonly UInt128 _block7BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 7);
-        private static readonly UInt128 _block8BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitSet(SudokuBoardCellBlock.FirstValue + 8);
+        private static readonly UInt128 _block0BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 0);
+        private static readonly UInt128 _block1BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 1);
+        private static readonly UInt128 _block2BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 2);
+        private static readonly UInt128 _block3BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 3);
+        private static readonly UInt128 _block4BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 4);
+        private static readonly UInt128 _block5BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 5);
+        private static readonly UInt128 _block6BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 6);
+        private static readonly UInt128 _block7BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 7);
+        private static readonly UInt128 _block8BitMask = SudokuBoardCellGeometry.GetBlockCellIndexBitMask(SudokuBoardCellBlock.FirstValue + 8);
+
+        /// <summary>
+        /// 与えられたセルのブロックのビット集合の要素が存在しないかどうかを調べます。
+        /// </summary>
+        /// <param name="cellBlockBitSet">
+        /// セルのブロックのビット集合を示す <see cref="SudokuBoardCellBlockBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在しないならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsEmpty(this SudokuBoardCellBlockBitSet cellBlockBitSet)
+        {
+#if DEBUG
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != SudokuBoardCellBlockBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
+#endif
+
+            return cellBlockBitSet == SudokuBoardCellBlockBitSet.None;
+        }
+
+        /// <summary>
+        /// 与えられたセルのブロックのビット集合の要素が存在するかどうかを調べます。
+        /// </summary>
+        /// <param name="cellBlockBitSet">
+        /// セルのブロックのビット集合を示す <see cref="SudokuBoardCellColumnBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在するならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsAny(this SudokuBoardCellBlockBitSet cellBlockBitSet)
+        {
+#if DEBUG
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != SudokuBoardCellBlockBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
+#endif
+
+            return cellBlockBitSet != SudokuBoardCellBlockBitSet.None;
+        }
 
         /// <summary>
         /// 与えられたセルのブロックのビット集合の要素が一つだけであるかどうかを調べます。
@@ -30,13 +72,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
-            var value = (ushort)cellBlockBitSet;
 #if DEBUG
-            if (cellBlockBitSet is SudokuBoardCellBlockBitSet.None or > SudokuBoardCellBlockBitSet.AllBlocks)
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != SudokuBoardCellBlockBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
 #endif
 
-            return ushort.IsPow2(value);
+            return ushort.IsPow2((ushort)cellBlockBitSet);
         }
 
         /// <summary>
@@ -52,17 +93,16 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
-            var value = (ushort)cellBlockBitSet;
 #if DEBUG
-            if (cellBlockBitSet > SudokuBoardCellBlockBitSet.AllBlocks)
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != SudokuBoardCellBlockBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
 #endif
 
-            return ushort.PopCount(value);
+            return ushort.PopCount((ushort)cellBlockBitSet);
         }
 
         /// <summary>
-        /// 与えられたセルのブロックのビット集合からひとつの列を取得します。
+        /// 与えられたセルのブロックのビット集合からひとつのブロックを取得します。
         /// </summary>
         /// <param name="cellBlockBitSet">
         /// セルのブロックのビット集合を示す <see cref="SudokuBoardCellBlockBitSet"/> 値です。
@@ -74,13 +114,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellBlock GetOneCellBlock(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
-            var value = (ushort)cellBlockBitSet;
 #if DEBUG
-            if (cellBlockBitSet is SudokuBoardCellBlockBitSet.None or > SudokuBoardCellBlockBitSet.AllBlocks)
+            if (cellBlockBitSet.IsEmpty())
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
 #endif
 
-            return SudokuBoardCellBlock.FirstValue + ushort.TrailingZeroCount(value);
+            return SudokuBoardCellBlock.FirstValue + ushort.TrailingZeroCount((ushort)cellBlockBitSet);
         }
 
         /// <summary>
@@ -102,29 +141,29 @@ namespace Game.SudokuSolver
         public static SudokuBoardCellBlock AsSingleCellBlock(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellBlockBitSet != 0 && cellBlockBitSet.IsSingleBit());
+            System.Diagnostics.Debug.Assert(cellBlockBitSet.IsSingleBit());
 #endif
 
             var cellBlock = cellBlockBitSet.GetOneCellBlock();
 #if DEBUG
             cellBlockBitSet &= ~cellBlock.ToCellBlockBitSet();
-            System.Diagnostics.Debug.Assert(cellBlockBitSet == SudokuBoardCellBlockBitSet.None);
+            System.Diagnostics.Debug.Assert(cellBlockBitSet.IsEmpty());
 #endif
             return cellBlock;
         }
 
         /// <summary>
-        /// 指定されたセルのブロックのビット集合に含まれる列の全てのセルの位置を含むビット集合を取得します。
+        /// 指定されたセルのブロックのビット集合に含まれるブロックの全てのセルの位置を含むビット集合を取得します。
         /// </summary>
         /// <param name="cellBlockBitSet">
-        /// セルの行のビット集合を示す <see cref="SudokuBoardCellBlockBitSet"/> 値です。
+        /// セルのブロックのビット集合を示す <see cref="SudokuBoardCellBlockBitSet"/> 値です。
         /// </param>
         /// <returns>
         /// セルの位置のビット集合を示す <see cref="UInt128"/> 値です。
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 ToCellIndexBitSet(this SudokuBoardCellBlockBitSet cellBlockBitSet)
+        public static UInt128 ToHouseCellIndexBitMask(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
             unchecked
             {
@@ -164,11 +203,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<SudokuBoardCellBlock> EnumerateAsCellColumns(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
 #if DEBUG
-            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != 0)
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
 #endif
 
-            while (cellBlockBitSet != 0)
+            while (cellBlockBitSet.IsAny())
             {
                 var block = cellBlockBitSet.GetOneCellBlock();
                 yield return block;
@@ -189,11 +228,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<string> EnumerateAsBlockTexts(this SudokuBoardCellBlockBitSet cellBlockBitSet)
         {
 #if DEBUG
-            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != 0)
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
 #endif
 
-            while (cellBlockBitSet != 0)
+            while (cellBlockBitSet.IsAny())
             {
                 var block = cellBlockBitSet.GetOneCellBlock();
                 yield return block.ToFriendlyString();
@@ -217,13 +256,13 @@ namespace Game.SudokuSolver
         internal static Span<SudokuBoardCellBlock> EnumerateAsCellBlocks(this SudokuBoardCellBlockBitSet cellBlockBitSet, Span<SudokuBoardCellBlock> cellBlockBuffer)
         {
 #if DEBUG
-            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks) != 0)
+            if ((cellBlockBitSet & ~SudokuBoardCellBlockBitSet.AllBlocks).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellBlockBitSet));
             if (cellBlockBuffer.Length < cellBlockBitSet.GetPopCount())
                 throw new ArgumentException("The destination buffer is not long enough.", nameof(cellBlockBuffer));
 #endif
             var index = 0;
-            while (cellBlockBitSet != 0)
+            while (cellBlockBitSet.IsAny())
             {
                 var block = cellBlockBitSet.GetOneCellBlock();
                 cellBlockBuffer[index++] = block;

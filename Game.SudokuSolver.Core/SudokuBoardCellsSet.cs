@@ -374,7 +374,7 @@ namespace Game.SudokuSolver
                 }
                 else
                 {
-                    for (var scanningCellNoteDigitBitSet = GetCellNoteDigitBitSet(cellIndex); scanningCellNoteDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                    for (var scanningCellNoteDigitBitSet = GetCellNoteDigitBitSet(cellIndex); scanningCellNoteDigitBitSet.IsAny();)
                     {
                         var cellNoteDigit = scanningCellNoteDigitBitSet.GetOneCellDigit();
                         _ = sb.Append(cellNoteDigit.ToCellDigitChar());
@@ -514,12 +514,12 @@ namespace Game.SudokuSolver
                                     throw new ArgumentException($"Invalid format string (Unexpected character is found.: {GetCellPositionText(cellIndex)} in current layout, '{c}')", nameof(sudokuBoardLayout));
                                 var digit = c - '1' + SudokuBoardCellDigit.One;
                                 var digitBitSet = digit.ToCellDigitBitSet();
-                                if ((cellNoteDigitBitSet & digitBitSet) != SudokuBoardCellDigitBitSet.None)
+                                if ((cellNoteDigitBitSet & digitBitSet).IsAny())
                                     throw new ArgumentException($"Invalid format string (There are duplicate candidates for the number in the cell.: {GetCellPositionText(cellIndex)} in current layout, '{c}')", nameof(sudokuBoardLayout));
                                 cellNoteDigitBitSet |= digitBitSet;
                             }
 
-                            for (var scanningCellNoteDigitBitSet = cells.GetCellNoteDigitBitSet(cellIndex) & ~cellNoteDigitBitSet; scanningCellNoteDigitBitSet != SudokuBoardCellDigitBitSet.None;)
+                            for (var scanningCellNoteDigitBitSet = cells.GetCellNoteDigitBitSet(cellIndex) & ~cellNoteDigitBitSet; scanningCellNoteDigitBitSet.IsAny();)
                             {
                                 var cellNoteDigit = scanningCellNoteDigitBitSet.GetOneCellDigit();
                                 _ = cells.RemoveNote(cellIndex, cellNoteDigit);

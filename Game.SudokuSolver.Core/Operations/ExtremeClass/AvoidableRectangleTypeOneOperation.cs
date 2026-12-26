@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -72,9 +73,9 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
 
                 var rectangleDigitBitSet = rectangleDigitA.ToCellDigitBitSet() | rectangleDigitB.ToCellDigitBitSet();
 #if DEBUG
-                System.Diagnostics.Debug.Assert((cell14.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
-                System.Diagnostics.Debug.Assert((cell23.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
-                System.Diagnostics.Debug.Assert((cell24.rectangleDigitBitSet & ~rectangleDigitBitSet) == SudokuBoardCellDigitBitSet.None);
+                System.Diagnostics.Debug.Assert((cell14.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
+                System.Diagnostics.Debug.Assert((cell23.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
+                System.Diagnostics.Debug.Assert((cell24.rectangleDigitBitSet & ~rectangleDigitBitSet).IsEmpty());
 #endif
                 if (cell14.additionalDigitBitSet.GetPopCount() > 0)
                 {

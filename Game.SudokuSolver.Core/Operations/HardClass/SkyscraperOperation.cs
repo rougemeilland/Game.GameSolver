@@ -124,7 +124,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyRows.Span[keyIndex1].cellCount == _PILLAR_CELLS);
 #endif
-                    var keyRowHouse1 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1);
+                    var keyRowHouse1 = keyRow1.GetRowHouseBitMask();
                     var keyRowCellIndexBitSet1 = allCellIndexBitSet & keyRowHouse1;
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet1.GetPopCount() == _PILLAR_CELLS);
@@ -136,7 +136,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyRows.Span[keyIndex2].cellCount == _PILLAR_CELLS);
 #endif
-                        var keyRowHouse2 = SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2);
+                        var keyRowHouse2 = keyRow2.GetRowHouseBitMask();
                         var keyRowCellIndexBitSet2 = allCellIndexBitSet & keyRowHouse2;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet2.GetPopCount() == _PILLAR_CELLS);
@@ -164,8 +164,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     pillarBaseCellIndex2,
                                     pillarTopCellIndex1,
                                     pillarTopCellIndex2,
-                                    SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow1) | SudokuBoardCellGeometry.GetRowCellIndexBitSet(keyRow2),
-                                    SudokuBoardCellGeometry.GetColumnCellIndexBitSet(baseColumn),
+                                    keyRow1.GetRowHouseBitMask() | keyRow2.GetRowHouseBitMask(),
+                                    baseColumn.GetColumnHouseBitMask(),
                                     excludableRegionBitMask,
                                     keyRow1.ToHouseName(),
                                     keyRow2.ToHouseName(),
@@ -186,9 +186,9 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var cellIndex2 = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
                     cellIndexBitSet &= ~cellIndex2.ToCellIndexBitSet();
-                    System.Diagnostics.Debug.Assert(cellIndexBitSet == 0);
+                    System.Diagnostics.Debug.Assert(cellIndexBitSet.IsEmpty());
 #endif
-                    return SudokuBoardCellGeometry.GetColumnCellIndexBitSet(cellIndex1) | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(cellIndex2);
+                    return cellIndex1.GetColumnHouseBitMask() | cellIndex2.GetColumnHouseBitMask();
                 }
 
                 static bool IsFormedSkyscraper(
@@ -205,7 +205,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet1.GetPopCount() == 2);
                     System.Diagnostics.Debug.Assert(keyRowCellIndexBitSet2.GetPopCount() == 2);
-                    System.Diagnostics.Debug.Assert((keyRowCellIndexBitSet1 & ~columnHouseMask1) == 0);
+                    System.Diagnostics.Debug.Assert((keyRowCellIndexBitSet1 & ~columnHouseMask1).IsEmpty());
 #endif
                     // 一本目の柱と二本目の柱の共通の列 (土台) を求める
                     var pillarBaseCellBitSet2 = keyRowCellIndexBitSet2 & columnHouseMask1;
@@ -229,10 +229,10 @@ namespace Game.SudokuSolver.Operations.HardClass
                     pillarBaseCellIndex2 = pillarBaseCellBitSet2.AsSingleCellIndex();
 
                     // 土台の列を求める。
-                    baseColumn = SudokuBoardCellGeometry.GetColumn(pillarBaseCellIndex2);
+                    baseColumn = pillarBaseCellIndex2.GetColumn();
 
                     // 一本目の柱の土台となるセルの位置を求める。
-                    var pillarBaseCellBitSet1 = keyRowCellIndexBitSet1 & SudokuBoardCellGeometry.GetColumnCellIndexBitSet(baseColumn);
+                    var pillarBaseCellBitSet1 = keyRowCellIndexBitSet1 & baseColumn.GetColumnHouseBitMask();
 #if DEBUG
                     System.Diagnostics.Debug.Assert(pillarBaseCellBitSet1.IsSingleBit());
 #endif
@@ -254,15 +254,15 @@ namespace Game.SudokuSolver.Operations.HardClass
 
                     // 排除可能な他のセルの領域を求める。
                     excludableRegionBitMask =
-                        SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pillarTopCellIndex1)
-                        & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pillarTopCellIndex2);
+                        pillarTopCellIndex1.GetVisibleCellIndexBitMask()
+                        & pillarTopCellIndex2.GetVisibleCellIndexBitMask();
 #if DEBUG
-                    System.Diagnostics.Debug.Assert(((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarBaseCellIndex2.ToCellIndexBitSet()) & ~SudokuBoardCellGeometry.GetColumnCellIndexBitSet(baseColumn)) == 0);
+                    System.Diagnostics.Debug.Assert(((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarBaseCellIndex2.ToCellIndexBitSet()) & ~baseColumn.GetColumnHouseBitMask()).IsEmpty());
                     System.Diagnostics.Debug.Assert((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarTopCellIndex1.ToCellIndexBitSet()) == keyRowCellIndexBitSet1);
                     System.Diagnostics.Debug.Assert((pillarBaseCellIndex2.ToCellIndexBitSet() | pillarTopCellIndex2.ToCellIndexBitSet()) == keyRowCellIndexBitSet2);
 #endif
                     // 排除可能な他のセルの領域が空でないときだけ成功する。
-                    return excludableRegionBitMask != 0;
+                    return excludableRegionBitMask.IsAny();
                 }
             }
 
@@ -281,7 +281,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyColumns.Span[keyIndex1].cellCount == _PILLAR_CELLS);
 #endif
-                    var keyColumnHouse1 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1);
+                    var keyColumnHouse1 = keyColumn1.GetColumnHouseBitMask();
                     var keyColumnCellIndexBitSet1 = allCellIndexBitSet & keyColumnHouse1;
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet1.GetPopCount() == _PILLAR_CELLS);
@@ -293,7 +293,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyColumns.Span[keyIndex2].cellCount == _PILLAR_CELLS);
 #endif
-                        var keyColumnHouse2 = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2);
+                        var keyColumnHouse2 = keyColumn2.GetColumnHouseBitMask();
                         var keyColumnCellIndexBitSet2 = allCellIndexBitSet & keyColumnHouse2;
 #if DEBUG
                         System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet2.GetPopCount() == _PILLAR_CELLS);
@@ -321,8 +321,8 @@ namespace Game.SudokuSolver.Operations.HardClass
                                     pillarBaseCellIndex2,
                                     pillarTopCellIndex1,
                                     pillarTopCellIndex2,
-                                    SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn1) | SudokuBoardCellGeometry.GetColumnCellIndexBitSet(keyColumn2),
-                                    SudokuBoardCellGeometry.GetRowCellIndexBitSet(baseRow),
+                                    keyColumn1.GetColumnHouseBitMask() | keyColumn2.GetColumnHouseBitMask(),
+                                    baseRow.GetRowHouseBitMask(),
                                     excludableRegionBitMask,
                                     keyColumn1.ToHouseName(),
                                     keyColumn2.ToHouseName(),
@@ -343,9 +343,9 @@ namespace Game.SudokuSolver.Operations.HardClass
                     var cellIndex2 = cellIndexBitSet.GetOneCellIndex();
 #if DEBUG
                     cellIndexBitSet &= ~cellIndex2.ToCellIndexBitSet();
-                    System.Diagnostics.Debug.Assert(cellIndexBitSet == 0);
+                    System.Diagnostics.Debug.Assert(cellIndexBitSet.IsEmpty());
 #endif
-                    return SudokuBoardCellGeometry.GetRowCellIndexBitSet(cellIndex1) | SudokuBoardCellGeometry.GetRowCellIndexBitSet(cellIndex2);
+                    return SudokuBoardCellGeometry.GetRowCellIndexBitMask(cellIndex1) | SudokuBoardCellGeometry.GetRowCellIndexBitMask(cellIndex2);
                 }
 
                 static bool IsFormedSkyscraper(
@@ -362,7 +362,7 @@ namespace Game.SudokuSolver.Operations.HardClass
 #if DEBUG
                     System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet1.GetPopCount() == 2);
                     System.Diagnostics.Debug.Assert(keyColumnCellIndexBitSet2.GetPopCount() == 2);
-                    System.Diagnostics.Debug.Assert((keyColumnCellIndexBitSet1 & ~rowHouseMask1) == 0);
+                    System.Diagnostics.Debug.Assert((keyColumnCellIndexBitSet1 & ~rowHouseMask1).IsEmpty());
 #endif
                     // 一本目の柱と二本目の柱の共通の行 (土台) を求める
                     var pillarBaseCellBitSet2 = keyColumnCellIndexBitSet2 & rowHouseMask1;
@@ -386,10 +386,10 @@ namespace Game.SudokuSolver.Operations.HardClass
                     pillarBaseCellIndex2 = pillarBaseCellBitSet2.AsSingleCellIndex();
 
                     // 土台の行を求める。
-                    baseRow = SudokuBoardCellGeometry.GetRow(pillarBaseCellIndex2);
+                    baseRow = pillarBaseCellIndex2.GetRow();
 
                     // 一本目の柱の土台となるセルの位置を求める。
-                    var pillarBaseCellBitSet1 = keyColumnCellIndexBitSet1 & SudokuBoardCellGeometry.GetRowCellIndexBitSet(baseRow);
+                    var pillarBaseCellBitSet1 = keyColumnCellIndexBitSet1 & baseRow.GetRowHouseBitMask();
 #if DEBUG
                     System.Diagnostics.Debug.Assert(pillarBaseCellBitSet1.IsSingleBit());
 #endif
@@ -411,11 +411,11 @@ namespace Game.SudokuSolver.Operations.HardClass
 
                     // 排除可能な他のセルの領域を求める。
                     excludableRegionBitMask =
-                        SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pillarTopCellIndex1)
-                        & SudokuBoardCellGeometry.GetVisibleCellIndexBitSet(pillarTopCellIndex2);
+                        pillarTopCellIndex1.GetVisibleCellIndexBitMask()
+                        & pillarTopCellIndex2.GetVisibleCellIndexBitMask();
 
 #if DEBUG
-                    System.Diagnostics.Debug.Assert(((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarBaseCellIndex2.ToCellIndexBitSet()) & ~SudokuBoardCellGeometry.GetRowCellIndexBitSet(baseRow)) == 0);
+                    System.Diagnostics.Debug.Assert(((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarBaseCellIndex2.ToCellIndexBitSet()) & ~baseRow.GetRowHouseBitMask()).IsEmpty());
                     System.Diagnostics.Debug.Assert((pillarBaseCellIndex1.ToCellIndexBitSet() | pillarTopCellIndex1.ToCellIndexBitSet()) == keyColumnCellIndexBitSet1);
                     System.Diagnostics.Debug.Assert((pillarBaseCellIndex2.ToCellIndexBitSet() | pillarTopCellIndex2.ToCellIndexBitSet()) == keyColumnCellIndexBitSet2);
 #endif
@@ -446,7 +446,7 @@ namespace Game.SudokuSolver.Operations.HardClass
                     | pillarTopCellIndex1.ToCellIndexBitSet()
                     | pillarTopCellIndex2.ToCellIndexBitSet();
                 var excludableCellIndexBitSet = allCellIndexBitSet & excludableRegionBitMask & ~allKeyCellIndexBitSet;
-                if (excludableCellIndexBitSet == 0)
+                if (excludableCellIndexBitSet.IsEmpty())
                     return null;
 
                 // 排除対象の数字の候補が存在する

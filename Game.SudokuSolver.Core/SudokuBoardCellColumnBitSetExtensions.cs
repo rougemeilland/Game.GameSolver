@@ -7,15 +7,57 @@ namespace Game.SudokuSolver
 {
     internal static class SudokuBoardCellColumnBitSetExtensions
     {
-        private static readonly UInt128 _column0BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 0);
-        private static readonly UInt128 _column1BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 1);
-        private static readonly UInt128 _column2BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 2);
-        private static readonly UInt128 _column3BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 3);
-        private static readonly UInt128 _column4BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 4);
-        private static readonly UInt128 _column5BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 5);
-        private static readonly UInt128 _column6BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 6);
-        private static readonly UInt128 _column7BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 7);
-        private static readonly UInt128 _column8BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitSet(SudokuBoardCellColumn.One + 8);
+        private static readonly UInt128 _column0BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 0);
+        private static readonly UInt128 _column1BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 1);
+        private static readonly UInt128 _column2BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 2);
+        private static readonly UInt128 _column3BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 3);
+        private static readonly UInt128 _column4BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 4);
+        private static readonly UInt128 _column5BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 5);
+        private static readonly UInt128 _column6BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 6);
+        private static readonly UInt128 _column7BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 7);
+        private static readonly UInt128 _column8BitMask = SudokuBoardCellGeometry.GetColumnCellIndexBitMask(SudokuBoardCellColumn.One + 8);
+
+        /// <summary>
+        /// 与えられたセルの列のビット集合の要素が存在しないかどうかを調べます。
+        /// </summary>
+        /// <param name="cellColumnBitSet">
+        /// セルの列のビット集合を示す <see cref="SudokuBoardCellColumnBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在しないならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsEmpty(this SudokuBoardCellColumnBitSet cellColumnBitSet)
+        {
+#if DEBUG
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != SudokuBoardCellColumnBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
+#endif
+
+            return cellColumnBitSet == SudokuBoardCellColumnBitSet.None;
+        }
+
+        /// <summary>
+        /// 与えられたセルの列のビット集合の要素が存在するかどうかを調べます。
+        /// </summary>
+        /// <param name="cellColumnBitSet">
+        /// セルの列のビット集合を示す <see cref="SudokuBoardCellColumnBitSet"/> 値です。
+        /// </param>
+        /// <returns>
+        /// ビット集合の要素が存在するならば <see langword="true"/>、そうではないなら <see langword="false"/> を返します。
+        /// </returns>
+        [Pure]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsAny(this SudokuBoardCellColumnBitSet cellColumnBitSet)
+        {
+#if DEBUG
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != SudokuBoardCellColumnBitSet.None)
+                throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
+#endif
+
+            return cellColumnBitSet != SudokuBoardCellColumnBitSet.None;
+        }
 
         /// <summary>
         /// 与えられたセルの列のビット集合の要素が一つだけであるかどうかを調べます。
@@ -30,13 +72,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSingleBit(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
-            var value = (ushort)cellColumnBitSet;
 #if DEBUG
-            if (cellColumnBitSet is SudokuBoardCellColumnBitSet.None or > SudokuBoardCellColumnBitSet.AllColumns)
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != SudokuBoardCellColumnBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
 #endif
 
-            return ushort.IsPow2(value);
+            return ushort.IsPow2((ushort)cellColumnBitSet);
         }
 
         /// <summary>
@@ -52,13 +93,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static ushort GetPopCount(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
-            var value = (ushort)cellColumnBitSet;
 #if DEBUG
-            if (cellColumnBitSet > SudokuBoardCellColumnBitSet.AllColumns)
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != SudokuBoardCellColumnBitSet.None)
                 throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
 #endif
 
-            return ushort.PopCount(value);
+            return ushort.PopCount((ushort)cellColumnBitSet);
         }
 
         /// <summary>
@@ -74,13 +114,12 @@ namespace Game.SudokuSolver
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static SudokuBoardCellColumn GetOneCellColumn(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
-            var value = (ushort)cellColumnBitSet;
 #if DEBUG
-            if (cellColumnBitSet is SudokuBoardCellColumnBitSet.None or > SudokuBoardCellColumnBitSet.AllColumns)
+            if (cellColumnBitSet.IsEmpty())
                 throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
 #endif
 
-            return SudokuBoardCellColumn.One + ushort.TrailingZeroCount(value);
+            return SudokuBoardCellColumn.One + ushort.TrailingZeroCount((ushort)cellColumnBitSet);
         }
 
         /// <summary>
@@ -102,13 +141,13 @@ namespace Game.SudokuSolver
         public static SudokuBoardCellColumn AsSingleCellColumn(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellColumnBitSet != 0 && cellColumnBitSet.IsSingleBit());
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsAny() && cellColumnBitSet.IsSingleBit());
 #endif
 
             var cellColumn = cellColumnBitSet.GetOneCellColumn();
 #if DEBUG
             cellColumnBitSet &= ~cellColumn.ToCellColumnBitSet();
-            System.Diagnostics.Debug.Assert(cellColumnBitSet == SudokuBoardCellColumnBitSet.None);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsEmpty());
 #endif
             return cellColumn;
         }
@@ -132,7 +171,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn) SplitAsPairCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellColumnBitSet != 0 && cellColumnBitSet.GetPopCount() == 2);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsAny() && cellColumnBitSet.GetPopCount() == 2);
 #endif
 
             var cellColumn1 = cellColumnBitSet.GetOneCellColumn();
@@ -140,7 +179,7 @@ namespace Game.SudokuSolver
             var cellColumn2 = cellColumnBitSet.GetOneCellColumn();
 #if DEBUG
             cellColumnBitSet &= ~cellColumn2.ToCellColumnBitSet();
-            System.Diagnostics.Debug.Assert(cellColumnBitSet == SudokuBoardCellColumnBitSet.None);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsEmpty());
 #endif
             return (cellColumn1, cellColumn2);
         }
@@ -164,7 +203,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn, SudokuBoardCellColumn thirdCellColumn) SplitAsTripleCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellColumnBitSet != 0 && cellColumnBitSet.GetPopCount() == 3);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsAny() && cellColumnBitSet.GetPopCount() == 3);
 #endif
 
             var cellColumn1 = cellColumnBitSet.GetOneCellColumn();
@@ -174,7 +213,7 @@ namespace Game.SudokuSolver
             var cellColumn3 = cellColumnBitSet.GetOneCellColumn();
 #if DEBUG
             cellColumnBitSet &= ~cellColumn3.ToCellColumnBitSet();
-            System.Diagnostics.Debug.Assert(cellColumnBitSet == SudokuBoardCellColumnBitSet.None);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsEmpty());
 #endif
             return (cellColumn1, cellColumn2, cellColumn3);
         }
@@ -198,7 +237,7 @@ namespace Game.SudokuSolver
         public static (SudokuBoardCellColumn firstCellColumn, SudokuBoardCellColumn secondCellColumn, SudokuBoardCellColumn thirdCellColumn, SudokuBoardCellColumn fourthCellColumn) SplitAsQuadCellColulmns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            System.Diagnostics.Debug.Assert(cellColumnBitSet != 0 && cellColumnBitSet.GetPopCount() == 4);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsAny() && cellColumnBitSet.GetPopCount() == 4);
 #endif
 
             var cellColumn1 = cellColumnBitSet.GetOneCellColumn();
@@ -210,7 +249,7 @@ namespace Game.SudokuSolver
             var cellColumn4 = cellColumnBitSet.GetOneCellColumn();
 #if DEBUG
             cellColumnBitSet &= ~cellColumn4.ToCellColumnBitSet();
-            System.Diagnostics.Debug.Assert(cellColumnBitSet == SudokuBoardCellColumnBitSet.None);
+            System.Diagnostics.Debug.Assert(cellColumnBitSet.IsEmpty());
 #endif
             return (cellColumn1, cellColumn2, cellColumn3, cellColumn4);
         }
@@ -226,7 +265,7 @@ namespace Game.SudokuSolver
         /// </returns>
         [Pure]
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public static UInt128 ToCellIndexBitSet(this SudokuBoardCellColumnBitSet cellColumnBitSet)
+        public static UInt128 ToHouseCellIndexBitMask(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
             unchecked
             {
@@ -266,11 +305,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<SudokuBoardCellColumn> EnumerateAsCellColumns(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != 0)
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
 #endif
 
-            while (cellColumnBitSet != 0)
+            while (cellColumnBitSet.IsAny())
             {
                 var column = cellColumnBitSet.GetOneCellColumn();
                 yield return column;
@@ -291,11 +330,11 @@ namespace Game.SudokuSolver
         internal static IEnumerable<string> EnumerateAsCellColumnTexts(this SudokuBoardCellColumnBitSet cellColumnBitSet)
         {
 #if DEBUG
-            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns) != 0)
+            if ((cellColumnBitSet & ~SudokuBoardCellColumnBitSet.AllColumns).IsAny())
                 throw new ArgumentOutOfRangeException(nameof(cellColumnBitSet));
 #endif
 
-            while (cellColumnBitSet != 0)
+            while (cellColumnBitSet.IsAny())
             {
                 var column = cellColumnBitSet.GetOneCellColumn();
                 yield return column.ToFriendlyString();

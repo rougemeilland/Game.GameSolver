@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.SudokuSolver.Operations.Helper;
 
 namespace Game.SudokuSolver.Operations.ExtremeClass
 {
@@ -70,7 +71,7 @@ namespace Game.SudokuSolver.Operations.ExtremeClass
                 {
                     // cell13 と cell24 に追加の数字はなく、cell14 と cell23 には追加の数字がある。
 
-                    for (var scanningLockedRectangleDigit = cell13.cellNoteDigitBitSet; scanningLockedRectangleDigit != SudokuBoardCellDigitBitSet.None;)
+                    for (var scanningLockedRectangleDigit = cell13.cellNoteDigitBitSet; scanningLockedRectangleDigit.IsAny();)
                     {
                         var lockedRectangleDigit = scanningLockedRectangleDigit.GetOneCellDigit();
                         var lockedRectangleDigitCellBitSet = ws.GetUndeterminedCellIndexBitSet(lockedRectangleDigit);
